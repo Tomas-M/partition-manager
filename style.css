@@ -62,6 +62,7 @@
 .partitions .pending-status { color:#7d8776; font-size:13px; }
 .partitions-dialog { background:#fbfcf8; -GtkDialog-button-spacing:9; }
 .partitions-dialog headerbar { min-height:52px; padding:0 22px; background:linear-gradient(#f8faf4,#eef2e8); border:0; border-bottom:1px solid #dce2d5; border-radius:8px 8px 0 0; box-shadow:none; }
+.partitions-dialog progressbar text { margin-bottom:12px; }
 .partitions-dialog .modal-title { font-size:16px; font-weight:500; }
 .partitions-dialog .modal-footer { padding:15px 22px; background:#f2f5ed; border-top:1px solid #dce2d5; }
 .partitions-dialog .modal-footer button { min-width:56px; }
