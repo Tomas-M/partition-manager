@@ -31,7 +31,7 @@ typedef enum { CREATE, ADJUST, GROW, FORMAT, RENAME } EditMode;
 typedef struct
 {
     App *app;
-    GtkWidget *dialog, *area, *name, *fs, *capacity;
+    GtkWidget *dialog, *area, *name, *name_row, *name_caption, *fs, *capacity;
     EditMode mode;
     guint number;
     guint64 start, total, offset, size, minimum, saved_offset, saved_size;
@@ -238,11 +238,11 @@ static Item selection(App *app)
     g_array_unref(list); return chosen;
 }
 
-/* Supply a familiar name for unnamed, MBR and whole-device filesystems. */
+/* Prefer the volume label, using the GPT name as a fallback. */
 static char *part_title(const Partition *part)
 {
-    if (*part->name) return g_strdup(part->name);
     if (*part->fslabel) return g_strdup(part->fslabel);
+    if (*part->name) return g_strdup(part->name);
     return part->number?g_strdup_printf("Partition %u", part->number):g_strdup("Whole-device filesystem");
 }
 
@@ -494,7 +494,11 @@ static void render(App *app, gboolean rebuild_rows)
     gtk_widget_set_sensitive(app->create, editable && (missing_table || free_space));
     GtkStyleContext *create_style=gtk_widget_get_style_context(app->create);
     if (editable && (!part || !*disk->label)) gtk_style_context_add_class(create_style,"suggested-action"); else gtk_style_context_remove_class(create_style,"suggested-action");
-    gtk_widget_set_sensitive(app->edit, editable && part && part->number && (!part->origin || !strcmp(disk->label,"gpt")));
+    Filesystem *label_fs=part?partition_filesystem(part):NULL;
+    gboolean can_rename=FALSE;
+    if (label_fs) can_rename=!part->readonly && (*part->format || (!disk->image && label_fs->label_available));
+    else if (part) can_rename=part->number && !strcmp(disk->label,"gpt");
+    gtk_widget_set_sensitive(app->edit, editable && can_rename);
     gboolean planned=part && part->number && !part->origin;
     gtk_widget_set_sensitive(app->resize, editable && (planned || can_grow(disk,part)));
     gtk_widget_set_sensitive(app->format, editable && part && part->number && !part->readonly);
@@ -837,7 +841,18 @@ static gboolean device_event(gint fd, GIOCondition condition, gpointer data)
     schedule_devices(app); return G_SOURCE_CONTINUE;
 }
 
-/* The focused editor keeps geometry visual and fields limited to name and filesystem. */
+/* The selected filesystem determines whether this field labels a volume or names a GPT entry. */
+static void editor_name_changed(GtkComboBox *combo, gpointer data)
+{
+    Editor *editor=data;
+    Disk *disk=editor->app->disks->pdata[editor->app->active];
+    const char *id=gtk_combo_box_get_active_id(combo);
+    gboolean volume=id && *id;
+    gtk_label_set_text(GTK_LABEL(editor->name_caption),volume?"Volume label":"GPT partition name");
+    gtk_widget_set_visible(editor->name_row,volume || !strcmp(disk->label,"gpt"));
+}
+
+/* Keep geometry visual and edit the label associated with the selected filesystem. */
 static void edit_partition(App *app, EditMode mode)
 {
     Disk *disk=app->disks->pdata[app->active]; Partition *part=selected_part(app); Item item=selection(app);
@@ -861,8 +876,11 @@ static void edit_partition(App *app, EditMode mode)
         editor.start=align_up(item.start,1048576/disk->sector);
         editor.total=item.start+item.size-editor.start; editor.size=MIN(editor.total,G_GUINT64_CONSTANT(2147483648)/disk->sector);
     }
-    const char *titles[]={"New partition","Resize new partition","Resize partition","Format partition","Rename partition"};
-    char *target=part?part_path(disk,part):g_strdup(""), *dialog_title=mode==GROW?g_strdup_printf("Resize %s",*part->name?part->name:target):g_strdup(titles[mode]);
+    Filesystem *rename_fs=mode==RENAME?partition_filesystem(part):NULL;
+    const char *titles[]={"New partition","Resize new partition","Resize partition","Format partition",rename_fs?"Change volume label":"Rename GPT partition"};
+    char *target=part?part_path(disk,part):g_strdup("");
+    char *name=mode==GROW?part_title(part):NULL;
+    char *dialog_title=name?g_strdup_printf("Resize %s",name):g_strdup(titles[mode]); g_free(name);
     editor.dialog=make_dialog(app,dialog_title,mode<=GROW?640:500,mode==FORMAT?"Add format to plan":"Add to plan"); g_free(dialog_title);
     GtkWidget *content=g_object_get_data(G_OBJECT(editor.dialog),"body");
     if (mode==FORMAT)
@@ -895,13 +913,6 @@ static void edit_partition(App *app, EditMode mode)
         g_signal_connect(all,"clicked",G_CALLBACK(editor_all),&editor); gtk_box_pack_end(GTK_BOX(legend),all,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(content),legend,FALSE,FALSE,0); editor_update(&editor);
         GtkWidget *instruction=label(mode==GROW?"Drag the right edge to grow. The start stays fixed.":"Drag either edge to resize. Drag the middle to move.","drag-instruction"); gtk_label_set_xalign(GTK_LABEL(instruction),.5); gtk_box_pack_start(GTK_BOX(content),instruction,FALSE,FALSE,0);
     }
-    gboolean name_field=mode==CREATE || mode==ADJUST || mode==RENAME || mode==FORMAT;
-    if (name_field && !strcmp(disk->label,"gpt"))
-    {
-        gtk_box_pack_start(GTK_BOX(content),label(mode==RENAME?"Partition name":"Name","field-label"),FALSE,FALSE,0);
-        editor.name=gtk_entry_new(); gtk_entry_set_text(GTK_ENTRY(editor.name),part?(*part->name?part->name:part->fslabel):"Data"); gtk_entry_set_max_length(GTK_ENTRY(editor.name),36);
-        gtk_box_pack_start(GTK_BOX(content),editor.name,FALSE,FALSE,0);
-    }
     if (mode==CREATE || mode==ADJUST || mode==FORMAT)
     {
         GtkWidget *fs_label=label("Filesystem","field-label"); style(fs_label,"field-next"); gtk_box_pack_start(GTK_BOX(content),fs_label,FALSE,FALSE,0);
@@ -910,6 +921,18 @@ static void edit_partition(App *app, EditMode mode)
         editor.fs=filesystem_combo(current,mode!=FORMAT);
         gtk_box_pack_start(GTK_BOX(content),editor.fs,FALSE,FALSE,0);
         gtk_box_pack_start(GTK_BOX(content),label(mode==FORMAT?"Formatting creates an empty filesystem.":"Choose a filesystem to make the new partition ready for your files.","form-hint"),FALSE,FALSE,0);
+    }
+    if (mode!=GROW)
+    {
+        editor.name_row=gtk_box_new(GTK_ORIENTATION_VERTICAL,6);
+        editor.name_caption=label(rename_fs?"Volume label":"GPT partition name","field-label");
+        editor.name=gtk_entry_new();
+        gboolean volume=rename_fs || mode==FORMAT || (part && *part->format);
+        gtk_entry_set_text(GTK_ENTRY(editor.name),part?(volume?part->fslabel:part->name):"");
+        gtk_box_pack_start(GTK_BOX(editor.name_row),editor.name_caption,FALSE,FALSE,0);
+        gtk_box_pack_start(GTK_BOX(editor.name_row),editor.name,FALSE,FALSE,0);
+        gtk_box_pack_start(GTK_BOX(content),editor.name_row,FALSE,FALSE,0);
+        if (editor.fs) g_signal_connect(editor.fs,"changed",G_CALLBACK(editor_name_changed),&editor);
     }
     if (mode==GROW)
     {
@@ -920,12 +943,20 @@ static void edit_partition(App *app, EditMode mode)
         gtk_box_pack_start(GTK_BOX(result),text,TRUE,TRUE,0); gtk_box_pack_start(GTK_BOX(content),result,FALSE,FALSE,0);
     }
     gtk_widget_show_all(editor.dialog);
-    if (gtk_dialog_run(GTK_DIALOG(editor.dialog))==GTK_RESPONSE_ACCEPT)
+    if (editor.fs) editor_name_changed(GTK_COMBO_BOX(editor.fs),&editor);
+    while (gtk_dialog_run(GTK_DIALOG(editor.dialog))==GTK_RESPONSE_ACCEPT)
     {
         const char *fs=editor.fs?gtk_combo_box_get_active_id(GTK_COMBO_BOX(editor.fs)):NULL;
         const char *type=fs?filesystem_type(disk,fs):NULL;
+        Filesystem *volume_fs=fs && *fs?find_filesystem(fs):rename_fs;
+        const char *new_name=editor.name?gtk_entry_get_text(GTK_ENTRY(editor.name)):"";
+        GError *error=NULL;
         if (fs && (!type || !*fs) && mode==FORMAT) message(app,"No filesystem selected","Install a supported filesystem formatter first.",NULL);
         else if (fs && !type) message(app,"Partition type unavailable","sfdisk did not report a suitable partition type for this filesystem.",NULL);
+        else if (volume_fs && !valid_volume_label(volume_fs,new_name,&error))
+        { message(app,"Invalid volume label",error->message,NULL); g_clear_error(&error); }
+        else if (!volume_fs && editor.name && g_utf8_strlen(new_name,-1)>36)
+            message(app,"Invalid GPT partition name","Use up to 36 characters for a GPT partition name.",NULL);
         else
         {
             remember(app);
@@ -937,14 +968,17 @@ static void edit_partition(App *app, EditMode mode)
                 g_ptr_array_add(disk->parts,part); app->selected=part->number;
             }
             if (mode<=GROW) { part->start=editor.start+editor.offset; part->size=editor.size; }
-            if (editor.name) { g_free(part->name); part->name=g_strdup(gtk_entry_get_text(GTK_ENTRY(editor.name))); }
+            if (volume_fs) { g_free(part->fslabel); part->fslabel=g_strdup(new_name); }
+            else if (editor.name && !strcmp(disk->label,"gpt")) { g_free(part->name); part->name=g_strdup(new_name); }
             if (fs)
             {
+                if (!*fs) { g_free(part->fslabel); part->fslabel=g_strdup(""); }
                 g_free(part->format); part->format=g_strdup(fs);
                 if (mode!=FORMAT) { g_free(part->type); part->type=g_strdup(type); }
             }
             if (mode==GROW) part->grow=*part->fs!=0;
             render(app,TRUE);
+            break;
         }
     }
     gtk_widget_destroy(editor.dialog);
@@ -1167,7 +1201,7 @@ static void activate_selection(App *app)
 {
     if (app->working || !app->disks->len) return;
     Disk *disk=app->disks->pdata[app->active];
-    if (strcmp(disk->label,"gpt") && strcmp(disk->label,"dos")) { new_table_dialog(app); return; }
+    if (strcmp(disk->label,"gpt") && strcmp(disk->label,"dos") && !gtk_widget_is_sensitive(app->edit)) { new_table_dialog(app); return; }
     GtkWidget *target=app->create;
     if (selected_part(app)) target=gtk_widget_is_sensitive(app->resize)?app->resize:app->edit;
     if (gtk_widget_is_sensitive(target)) gtk_button_clicked(GTK_BUTTON(target));

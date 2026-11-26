@@ -212,6 +212,7 @@ static gboolean step(gpointer data)
     if (modal && gtk_widget_get_allocated_width(modal)>1) assert_dialog_buttons(modal);
     if (data)
     {
+        gboolean whole_device=GPOINTER_TO_INT(data)==2;
         if (!list) return FALSE;
         if (phase==0)
         {
@@ -227,6 +228,13 @@ static gboolean step(gpointer data)
             GdkEventButton event={.type=GDK_2BUTTON_PRESS,.button=1,.x=gtk_widget_get_allocated_width(map)/2,.y=30};
             phase=1; g_signal_emit_by_name(map,"button-press-event",&event,&handled); g_assert_true(handled);
         }
+        else if ((whole_device && phase==1) || phase==12)
+        {
+            if (!modal) return FALSE;
+            g_assert_cmpstr(gtk_window_get_title(GTK_WINDOW(modal)),==,"Change volume label");
+            g_assert_cmpstr(gtk_entry_get_text(GTK_ENTRY(find(modal,GTK_TYPE_ENTRY,NULL))),==,"");
+            phase=phase==1?2:13; gtk_dialog_response(GTK_DIALOG(modal),GTK_RESPONSE_CANCEL);
+        }
         else if (phase==1 || phase==3 || phase==10)
         {
             if (!modal) return FALSE;
@@ -239,7 +247,11 @@ static gboolean step(gpointer data)
         {
             if (modal) return FALSE;
             GtkListBoxRow *row=gtk_list_box_get_row_at_index(GTK_LIST_BOX(list),0);
-            phase=3; click_row(row); click_row(row);
+            phase=whole_device?12:3; click_row(row); click_row(row);
+        }
+        else if (phase==13 && !modal)
+        {
+            phase=3; gtk_button_clicked(GTK_BUTTON(find(workspace,GTK_TYPE_BUTTON,"new-table")));
         }
         else if (phase==4 && !modal)
         {
@@ -453,7 +465,9 @@ static gboolean step(gpointer data)
     else if (phase==9)
     {
         if (!modal) return FALSE;
-        g_assert_cmpstr(gtk_window_get_title(GTK_WINDOW(modal)),==,"Rename partition"); capture(modal,"/tmp/partitions-native-rename.png");
+        g_assert_cmpstr(gtk_window_get_title(GTK_WINDOW(modal)),==,"Change volume label");
+        g_assert_cmpstr(gtk_entry_get_text(GTK_ENTRY(find(modal,GTK_TYPE_ENTRY,NULL))),==,"");
+        capture(modal,"/tmp/partitions-native-rename.png");
         phase=10; gtk_dialog_response(GTK_DIALOG(modal),GTK_RESPONSE_CANCEL);
     }
     else if (phase==10)

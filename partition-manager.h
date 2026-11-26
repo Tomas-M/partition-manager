@@ -26,8 +26,8 @@ typedef struct
 
 typedef struct
 {
-    const char *id, *name, *formatter, *grower;
-    gboolean format_available, grow_available;
+    const char *id, *name, *formatter, *grower, *labeler, *format_label_option;
+    gboolean format_available, grow_available, label_available;
 } Filesystem;
 typedef void (*ApplyProgress)(const char *step, guint completed, guint total, gpointer data);
 typedef struct { gboolean allow_busy, reboot_required; ApplyProgress progress; gpointer progress_data; } ApplyOptions;
@@ -47,6 +47,7 @@ GArray *free_regions(const Disk *disk);
 guint64 grow_limit(const Disk *disk, const Partition *part);
 gboolean disk_changed(const Disk *disk);
 gboolean layout_changed(const Disk *disk);
+gboolean label_changed(const Disk *disk, const Partition *part);
 gboolean validate_plan(const Disk *disk, GError **error);
 char *disk_script(const Disk *disk);
 char *plan_description(const Disk *disk);
@@ -54,6 +55,8 @@ char *format_size(guint64 bytes);
 const char *device_icon(const Disk *disk);
 guint64 align_up(guint64 value, guint64 grain);
 Filesystem *find_filesystem(const char *id);
+Filesystem *partition_filesystem(const Partition *part);
+gboolean valid_volume_label(const Filesystem *fs, const char *label, GError **error);
 const char *filesystem_type(const Disk *disk, const char *fs);
 gboolean fail(GError **error, const char *format, ...) G_GNUC_PRINTF(2,3);
 

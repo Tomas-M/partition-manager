@@ -177,14 +177,22 @@ gboolean layout_changed(const Disk *disk)
     return FALSE;
 }
 
-/* Formatting and filesystem-only growth are independent user requests. */
+/* Compare the draft label with the filesystem read before editing. */
+gboolean label_changed(const Disk *disk, const Partition *part)
+{
+    if (*part->format || (!part->origin && part->number)) return FALSE;
+    Partition *old=find_part(disk->base,part->origin);
+    return old && strcmp(old->fslabel,part->fslabel);
+}
+
+/* Filesystem operations can be pending without a partition-table change. */
 gboolean disk_changed(const Disk *disk)
 {
     if (layout_changed(disk)) return TRUE;
     for (guint i=0; i<disk->parts->len; i++)
     {
         Partition *part=disk->parts->pdata[i];
-        if (*part->format || part->grow) return TRUE;
+        if (*part->format || part->grow || label_changed(disk,part)) return TRUE;
     }
     return FALSE;
 }
@@ -193,6 +201,12 @@ gboolean disk_changed(const Disk *disk)
 gboolean validate_plan(const Disk *disk, GError **error)
 {
     if (disk->readonly || disk->unsupported) return fail(error, "This device is read-only or uses an unsupported layout.");
+    /* Reuse the only existing extent when a filesystem occupies the entire device. */
+    if (!*disk->label && disk->parts->len==1 && disk->base->len==1 && !layout_changed(disk))
+    {
+        Partition *whole=disk->parts->pdata[0];
+        if (!whole->number && !whole->readonly && !*whole->format && !whole->grow && label_changed(disk,whole)) return TRUE;
+    }
     if (strcmp(disk->label, "gpt") && strcmp(disk->label, "dos")) return fail(error, "Choose a GPT or MBR partition table first.");
     guint maximum=!strcmp(disk->label, "dos")?4:disk->table_length;
     GPtrArray *sorted=parts_copy(disk->parts);
@@ -207,7 +221,7 @@ gboolean validate_plan(const Disk *disk, GError **error)
             valid=fail(error, "Partitions overlap or extend outside the usable disk space.");
         else if (old && !disk->new_table && (part->start!=old->start || part->size<old->size))
             valid=fail(error, "Existing partitions cannot be moved or shrunk. Delete the partition first.");
-        else if (part->readonly && (*part->format || part->grow)) valid=fail(error, "The selected filesystem is read-only.");
+        else if (part->readonly && (*part->format || part->grow || label_changed(disk,part))) valid=fail(error, "The selected filesystem is read-only.");
         for (guint j=0; j<i && valid; j++)
             if (((Partition *)sorted->pdata[j])->number==part->number) valid=fail(error, "Partition numbers must be unique.");
         end=part->start+part->size;
@@ -278,17 +292,26 @@ char *plan_description(const Disk *disk)
     {
         Partition *part=disk->base->pdata[i];
         Partition *retained=find_part(disk->parts, part->number);
-        if (!disk->new_table && (!retained || retained->origin!=part->number)) g_string_append_printf(text, "Delete partition %u (%s).\n", part->number, *part->name?part->name:part->fs);
+        const char *title=*part->fslabel?part->fslabel:*part->name?part->name:part->fs;
+        if (!disk->new_table && (!retained || retained->origin!=part->number)) g_string_append_printf(text, "Delete partition %u (%s).\n", part->number, title);
     }
     for (guint i=0; i<disk->parts->len; i++)
     {
         Partition *part=disk->parts->pdata[i], *old=(!disk->new_table && part->origin)?find_part(disk->base, part->origin):NULL;
         char *size=format_size(part->size*disk->sector);
-        if (!old) g_string_append_printf(text, "Create partition %u: %s (%s).\n", part->number, *part->name?part->name:"Untitled", size);
-        else if (part->size!=old->size) g_string_append_printf(text, "Grow partition %u to %s.\n", part->number, size);
-        if (old && strcmp(old->name, part->name)) g_string_append_printf(text, "Rename partition %u to %s.\n", part->number, part->name);
+        const char *title=*part->fslabel?part->fslabel:*part->name?part->name:"Untitled";
+        if (!old && part->number) g_string_append_printf(text, "Create partition %u: %s (%s).\n", part->number, title, size);
+        else if (old && part->size!=old->size) g_string_append_printf(text, "Grow partition %u to %s.\n", part->number, size);
+        if (old && strcmp(old->name, part->name)) g_string_append_printf(text, "Change GPT name of partition %u to “%s”.\n", part->number, part->name);
         if (*part->format) g_string_append_printf(text, "Format partition %u as %s. Existing files on this partition will be erased.\n", part->number, part->format);
         else if (part->grow) g_string_append_printf(text, "Grow the %s filesystem on partition %u.\n", part->fs, part->number);
+        if (label_changed(disk,part) || (*part->format && *part->fslabel))
+        {
+            char *target=part->number?g_strdup_printf("partition %u",part->number):g_strdup(disk->path);
+            if (*part->fslabel) g_string_append_printf(text, "Set volume label on %s to “%s”.\n",target,part->fslabel);
+            else g_string_append_printf(text, "Clear volume label on %s.\n",target);
+            g_free(target);
+        }
         g_free(size);
     }
     return g_string_free(text, FALSE);
@@ -315,6 +338,14 @@ Filesystem *find_filesystem(const char *id)
     for (guint i=0; i<filesystem_count; i++)
         if (!strcmp(filesystems[i].id, id)) return &filesystems[i];
     return NULL;
+}
+
+/* ext2 and ext3 use the same label tool as ext4. */
+Filesystem *partition_filesystem(const Partition *part)
+{
+    const char *id=*part->format?part->format:part->fs;
+    if (!strcmp(id,"ext2") || !strcmp(id,"ext3")) id="ext4";
+    return find_filesystem(id);
 }
 
 /* Resolve identifiers from sfdisk's current catalogue, including FAT EFI layouts. */

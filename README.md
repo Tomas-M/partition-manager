@@ -2,7 +2,7 @@
 
 A native C/GTK3 partition manager for Linux.
 It uses `sfdisk` for partition-table operations and the installed filesystem
-utilities for formatting and growth. It does not link libparted or implement
+utilities for formatting, labelling and growth. It does not link libparted or implement
 an on-disk partition-table writer. The application has no Python, browser or
 WebView dependency.
 
@@ -47,8 +47,12 @@ library dependencies derived by `dpkg-shlibdeps`.
   **New partition table** opens the table dialog. Once a table exists or is
   planned, the toolbar action becomes **New partition**.
 - The partition details pane is informational; actions stay in the toolbar.
-- Create, delete, rename GPT partitions, create a new table and repair a
+- Create and delete partitions, create a new table and repair a
   flashed image's GPT to use the full device.
+- Prefer volume labels from the filesystem in the map and partition list.
+  Rename edits the volume label on supported filesystems. For unformatted or
+  unsupported GPT partitions it edits the GPT partition name. Formatting and
+  creating a filesystem can set its volume label in the same plan.
 - Resize edits pending partitions from either edge and moves them within their
   free interval. For existing partitions, Resize only offers supported growth
   to the right; their start stays fixed. Rename remains a separate action.
@@ -96,6 +100,9 @@ device list, partition list and details with overlay scrollbars.
 Filesystem adapters deliberately cover these basic operations. Tool presence
 controls which adapters are offered. GPT/MBR type identifiers come from the
 running `sfdisk --list-types --label …`; no GUID catalogue is embedded.
+Volume label changes require an unmounted filesystem and use `e2label`,
+`xfs_db`, `btrfs filesystem label`, `ntfslabel`, `fatlabel` or `exfatlabel`.
+Label-only changes retain the existing partition table and filesystem UUID.
 Inventory columns are discovered using `lsblk --list-columns --json`.
 Signatures are probed directly with `blkid -p -o json` because udev's cached
 information can be stale immediately after formatting. JSON preserves labels

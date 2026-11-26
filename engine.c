@@ -12,12 +12,12 @@
 #include <unistd.h>
 
 Filesystem filesystems[]={
-    {"ext4", "ext4", "mkfs.ext4", "resize2fs", FALSE, FALSE},
-    {"xfs", "XFS", "mkfs.xfs", "xfs_growfs", FALSE, FALSE},
-    {"btrfs", "Btrfs", "mkfs.btrfs", "btrfs", FALSE, FALSE},
-    {"ntfs", "NTFS", "mkfs.ntfs", "ntfsresize", FALSE, FALSE},
-    {"vfat", "FAT32", "mkfs.fat", NULL, FALSE, FALSE},
-    {"exfat", "exFAT", "mkfs.exfat", NULL, FALSE, FALSE}
+    {"ext4", "ext4", "mkfs.ext4", "resize2fs", "e2label", "-L", FALSE, FALSE, FALSE},
+    {"xfs", "XFS", "mkfs.xfs", "xfs_growfs", "xfs_db", "-L", FALSE, FALSE, FALSE},
+    {"btrfs", "Btrfs", "mkfs.btrfs", "btrfs", "btrfs", "-L", FALSE, FALSE, FALSE},
+    {"ntfs", "NTFS", "mkfs.ntfs", "ntfsresize", "ntfslabel", "-L", FALSE, FALSE, FALSE},
+    {"vfat", "FAT32", "mkfs.fat", NULL, "fatlabel", "-n", FALSE, FALSE, FALSE},
+    {"exfat", "exFAT", "mkfs.exfat", NULL, "exfatlabel", "-L", FALSE, FALSE, FALSE}
 };
 const guint filesystem_count=G_N_ELEMENTS(filesystems);
 static char *lsblk_columns;
@@ -26,7 +26,7 @@ static char *lsblk_columns;
 gboolean command_run(const char *const *argv, const char *input, int fd, char **output, char **diagnostic, GError **error)
 {
     GSubprocessLauncher *launcher=g_subprocess_launcher_new(G_SUBPROCESS_FLAGS_STDIN_PIPE|G_SUBPROCESS_FLAGS_STDOUT_PIPE|G_SUBPROCESS_FLAGS_STDERR_PIPE);
-    g_subprocess_launcher_setenv(launcher, "LC_ALL", "C", TRUE);
+    g_subprocess_launcher_setenv(launcher, "LC_ALL", "C.UTF-8", TRUE);
     if (fd>=0)
     {
         int inherited=dup(fd);
@@ -97,6 +97,8 @@ gboolean engine_init(GError **error)
         filesystems[i].format_available=path!=NULL; g_free(path);
         path=filesystems[i].grower?g_find_program_in_path(filesystems[i].grower):NULL;
         filesystems[i].grow_available=path!=NULL; g_free(path);
+        path=g_find_program_in_path(filesystems[i].labeler);
+        filesystems[i].label_available=path!=NULL; g_free(path);
     }
     const char *argv[]={"lsblk", "--list-columns", "--json", NULL};
     char *output=NULL;
@@ -321,7 +323,7 @@ Disk *engine_read(const char *path, GError **error)
         if (*whole->fs)
         {
             text_set(&disk->label,""); text_set(&disk->id,"");
-            whole->size=disk->bytes/disk->sector; text_set(&whole->name,whole->fslabel);
+            whole->size=disk->bytes/disk->sector;
             g_ptr_array_add(disk->parts,whole);
         }
         else partition_free(whole);
@@ -564,21 +566,112 @@ static gboolean verify_filesystem(Partition *part, int fd, GError **error)
     return result;
 }
 
+/* Check native limits before tools can truncate or reinterpret user input. */
+gboolean valid_volume_label(const Filesystem *fs, const char *label, GError **error)
+{
+    if (!fs || !g_utf8_validate(label,-1,NULL)) return fail(error,"This filesystem does not support that volume label.");
+    for (const char *at=label;*at;at=g_utf8_next_char(at))
+        if (g_unichar_iscntrl(g_utf8_get_char(at))) return fail(error,"A volume label cannot contain control characters.");
+    if (!strcmp(fs->id,"vfat"))
+    {
+        /* dosfstools on this baseline rejects bytes above ASCII after DOS encoding. */
+        if (!g_str_is_ascii(label) || strlen(label)>11) return fail(error,"Use up to 11 ASCII characters for a FAT label.");
+        if (strpbrk(label,"\"*+,./:;<=>?[\\]|") || (*label==' ') || g_str_has_suffix(label," ") || !g_ascii_strcasecmp(label,"NO NAME"))
+            return fail(error,"This label contains a character or name reserved by FAT.");
+    }
+    else if (!strcmp(fs->id,"ntfs") || !strcmp(fs->id,"exfat"))
+    {
+        glong units=0, limit=!strcmp(fs->id,"ntfs")?128:11;
+        if (*label=='-') return fail(error,"The %s label tool cannot set labels beginning with a hyphen.",fs->name);
+        g_free(g_utf8_to_utf16(label,-1,NULL,&units,NULL));
+        if (units>limit) return fail(error,"This volume label is too long for %s.",fs->name);
+    }
+    else
+    {
+        size_t limit=255;
+        if (!strcmp(fs->id,"ext4")) limit=16;
+        if (!strcmp(fs->id,"xfs"))
+        {
+            limit=12;
+            if (strpbrk(label," \t\"\\") || !strcmp(label,"--")) return fail(error,"Use an XFS label without spaces, quotes or backslashes.");
+        }
+        if (strlen(label)>limit) return fail(error,"This volume label is too long for %s.",fs->name);
+    }
+    return TRUE;
+}
+
+/* Read back the label directly from the device, including an intentionally empty label. */
+static gboolean verify_volume_label(int fd, const char *label, GError **error)
+{
+    const char *probe[]={"blkid","-p","-o","json","/proc/self/fd/3",NULL}; char *output=NULL;
+    if (!command_run(probe,NULL,fd,&output,NULL,error)) { g_free(output); return FALSE; }
+    JsonParser *parser=parse_json(output,error); g_free(output);
+    if (!parser) return FALSE;
+    const char *actual=js(json_node_get_object(json_parser_get_root(parser)),"label");
+    gboolean match=!strcmp(actual,label);
+    if (!match) fail(error,"The filesystem reported the label “%s” instead of “%s”.",actual,label);
+    g_object_unref(parser);
+    return match;
+}
+
+/* Keep operations on the pinned device when Btrfs could span other disks. */
+static gboolean single_btrfs_device(int fd, const char *operation, GError **error)
+{
+    const char *probe[]={"btrfs","inspect-internal","dump-super","/proc/self/fd/3",NULL};
+    char *output=NULL;
+    gboolean result=command_run(probe,NULL,fd,&output,NULL,error);
+    if (result)
+    {
+        const char *devices=strstr(output,"num_devices");
+        if (!devices || g_ascii_strtoull(devices+11,NULL,10)!=1)
+            result=fail(error,"%s a multi-device Btrfs filesystem is not supported.",operation);
+    }
+    g_free(output); return result;
+}
+
+/* Label tools operate on an offline filesystem and never rewrite its GPT name. */
+static gboolean relabel_partition(Partition *part, int fd, GString *log, GError **error)
+{
+    Filesystem *fs=partition_filesystem(part);
+    const char *device="/proc/self/fd/3", *value=part->fslabel;
+    const char *argv[8]={fs->labeler,"--",device,value,NULL};
+    char *xfs_command=NULL;
+    if (!strcmp(fs->id,"ext4") || !strcmp(fs->id,"ntfs") || !strcmp(fs->id,"exfat")) { argv[1]=device; argv[2]=value; argv[3]=NULL; }
+    else if (!strcmp(fs->id,"vfat") && !*value) { argv[1]="--reset"; argv[2]=device; argv[3]=NULL; }
+    else if (!strcmp(fs->id,"xfs"))
+    {
+        xfs_command=g_strdup_printf("label %s",*value?value:"--");
+        argv[1]="-x"; argv[2]="-c"; argv[3]=xfs_command; argv[4]=device;
+    }
+    else if (!strcmp(fs->id,"btrfs"))
+    {
+        if (!single_btrfs_device(fd,"Relabeling",error)) return FALSE;
+        argv[1]="filesystem"; argv[2]="label"; argv[3]="--"; argv[4]=device; argv[5]=value;
+    }
+    char *output=NULL;
+    gboolean result=command_run(argv,NULL,fd,&output,NULL,error);
+    if (output) g_string_append(log,output);
+    g_free(output); g_free(xfs_command);
+    return result && verify_volume_label(fd,value,error);
+}
+
 /* Keep the intentionally small formatter adapters separate from runtime tool discovery. */
 static gboolean format_partition(Partition *part, int fd, GString *log, gboolean allow_busy, GError **error)
 {
     Filesystem *fs=find_filesystem(part->format);
     if (!fs || !fs->format_available) return fail(error, "The selected filesystem formatter is not installed.");
     const char *argv[8]={fs->formatter, NULL};
+    guint count=1;
     if (!strcmp(fs->id, "ext4"))
     {
-        argv[1]="-F"; argv[2]="/proc/self/fd/3";
-        if (allow_busy && part->busy) { argv[2]="-F"; argv[3]="/proc/self/fd/3"; }
+        argv[count++]="-F";
+        if (allow_busy && part->busy) argv[count++]="-F";
     }
-    else if (!strcmp(fs->id, "xfs") || !strcmp(fs->id, "btrfs")) { argv[1]="-f"; argv[2]="/proc/self/fd/3"; }
-    else if (!strcmp(fs->id, "ntfs")) { argv[1]="-F"; argv[2]="-Q"; argv[3]="/proc/self/fd/3"; }
-    else if (!strcmp(fs->id, "vfat")) { argv[1]="-F"; argv[2]="32"; argv[3]="/proc/self/fd/3"; }
-    else argv[1]="/proc/self/fd/3";
+    else if (!strcmp(fs->id, "xfs") || !strcmp(fs->id, "btrfs")) argv[count++]="-f";
+    else if (!strcmp(fs->id, "ntfs")) { argv[count++]="-F"; argv[count++]="-Q"; }
+    else if (!strcmp(fs->id, "vfat")) { argv[count++]="-F"; argv[count++]="32"; }
+    if (*part->fslabel) { argv[count++]=fs->format_label_option; argv[count++]=part->fslabel; }
+    argv[count++]="/proc/self/fd/3"; argv[count]=NULL;
     char *output=NULL;
     gboolean result=command_run(argv, NULL, fd, &output, NULL, error);
     if (output) g_string_append(log, output);
@@ -587,7 +680,8 @@ static gboolean format_partition(Partition *part, int fd, GString *log, gboolean
     const char *probe[]={"blkid", "-p", "-s", "TYPE", "-o", "value", "/proc/self/fd/3", NULL};
     if (!command_run(probe, NULL, fd, &output, NULL, error)) return FALSE;
     result=!strcmp(g_strstrip(output), fs->id); g_free(output);
-    return result?TRUE:fail(error, "Formatting finished but the resulting filesystem could not be verified.");
+    if (!result) return fail(error,"Formatting finished but the resulting filesystem could not be verified.");
+    return !*part->fslabel || verify_volume_label(fd,part->fslabel,error);
 }
 
 /* Filesystem checks accept e2fsck's corrected-success status, never its error bits. */
@@ -615,16 +709,7 @@ static gboolean grow_partition(Partition *part, int fd, GString *log, GError **e
         if (output) g_string_append(log, output);
         g_free(output); return result;
     }
-    if (!strcmp(id, "btrfs"))
-    {
-        const char *probe[]={"btrfs", "inspect-internal", "dump-super", "/proc/self/fd/3", NULL};
-        char *output=NULL;
-        if (!command_run(probe, NULL, fd, &output, NULL, error)) return FALSE;
-        char *devices=strstr(output, "num_devices");
-        gboolean single=devices && g_ascii_strtoull(devices+11, NULL, 10)==1;
-        g_free(output);
-        if (!single) return fail(error, "Growing a multi-device Btrfs filesystem is not supported.");
-    }
+    if (!strcmp(id,"btrfs") && !single_btrfs_device(fd,"Growing",error)) return FALSE;
     gboolean temporary=!*part->mount;
     char *directory=NULL;
     if (!temporary)
@@ -758,7 +843,7 @@ gboolean engine_apply(Disk *disk, const char *backup_root, GString *log, ApplyOp
     guint completed=0, total=3+layout_changed(disk);
     for (guint i=0; i<disk->parts->len; i++)
     {
-        Partition *part=disk->parts->pdata[i]; total+=*part->format || part->grow;
+        Partition *part=disk->parts->pdata[i]; total+=*part->format || part->grow || label_changed(disk,part);
     }
     apply_progress(options,"Checking device",completed,total);
     if (!validate_plan(disk, error)) return FALSE;
@@ -774,6 +859,14 @@ gboolean engine_apply(Disk *disk, const char *backup_root, GString *log, ApplyOp
         for (guint i=0;i<disk->parts->len;i++)
         {
             Partition *part=disk->parts->pdata[i], *live=find_part(current->parts,part->number);
+            if (label_changed(disk,part))
+            {
+                Partition *original=find_part(disk->base,part->origin);
+                if (!live || strcmp(live->fslabel,original->fslabel))
+                { result=fail(error,"The volume label changed since this plan was created. Refresh and review it again."); break; }
+                if (live->busy || *live->mount || live->readonly)
+                { result=fail(error,"The filesystem must be unmounted and writable before changing its volume label."); break; }
+            }
             if (!live) continue;
             part->busy=live->busy; text_set(&part->mount,live->mount);
         }
@@ -781,13 +874,14 @@ gboolean engine_apply(Disk *disk, const char *backup_root, GString *log, ApplyOp
     for (guint i=0; result && i<disk->parts->len; i++)
     {
         Partition *part=disk->parts->pdata[i];
-        const char *id=*part->format?part->format:part->fs;
-        if (g_str_has_prefix(id,"ext")) id="ext4";
-        Filesystem *fs=find_filesystem(id);
+        Filesystem *fs=partition_filesystem(part);
+        gboolean relabel=label_changed(disk,part);
         if (*part->format && (!fs || !fs->format_available)) result=fail(error, "The requested filesystem formatter is unavailable.");
         if (part->grow && (!fs || !fs->grow_available)) result=fail(error, "The requested filesystem grower is unavailable.");
+        if (relabel && (!fs || !fs->label_available)) result=fail(error,"The requested volume label tool is unavailable.");
+        if (result && (*part->format || relabel)) result=valid_volume_label(fs,part->fslabel,error);
         /* Reject mounted or unhealthy NTFS before enlarging its partition on disk. */
-        if (result && part->grow && !strcmp(id,"ntfs"))
+        if (result && part->grow && !strcmp(fs->id,"ntfs"))
         {
             Partition *original=find_part(disk->base,part->origin); int part_fd=open_partition(disk,original,O_RDWR,TRUE,error);
             result=part_fd>=0 && verify_filesystem(original,part_fd,error);
@@ -822,17 +916,23 @@ gboolean engine_apply(Disk *disk, const char *backup_root, GString *log, ApplyOp
     for (guint i=0; result && i<disk->parts->len; i++)
     {
         Partition *part=disk->parts->pdata[i];
-        if (!*part->format && !part->grow) continue;
-        char *step=g_strdup_printf("%s partition %u",*part->format?"Formatting":"Growing",part->number);
+        gboolean relabel=label_changed(disk,part);
+        if (!*part->format && !part->grow && !relabel) continue;
+        const char *action="Growing";
+        if (*part->format) action="Formatting";
+        else if (relabel && !part->grow) action="Changing volume label on";
+        char *target=part->number?g_strdup_printf("partition %u",part->number):g_strdup(disk->path);
+        char *step=g_strdup_printf("%s %s",action,target); g_free(target);
         apply_progress(options,step,++completed,total); g_free(step);
         result=same_identity(disk, fd, error);
         gboolean needs_mount=part->grow && (!strcmp(part->fs, "xfs") || !strcmp(part->fs, "btrfs"));
-        gboolean exclusive=!needs_mount && !(options->allow_busy && part->busy);
+        gboolean exclusive=relabel || (!needs_mount && !(options->allow_busy && part->busy));
         int part_fd=result?open_partition(disk, part, O_RDWR, exclusive, error):-1;
         if (part_fd<0) { result=FALSE; break; }
         result=verify_filesystem(part, part_fd, error) && same_identity(disk, fd, error);
         if (result && *part->format) result=format_partition(part, part_fd, log, options->allow_busy, error);
         else if (result && part->grow) result=grow_partition(part, part_fd, log, error);
+        if (result && relabel) result=relabel_partition(part,part_fd,log,error);
         if (result && fsync(part_fd)<0) result=fail(error, "Filesystem changes could not be flushed to the device.");
         close(part_fd);
     }

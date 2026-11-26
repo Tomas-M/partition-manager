@@ -213,6 +213,12 @@ static int integration(const char *path)
     add_partition(disk,1,1,128,"ext4"); add_partition(disk,2,257,512,"vfat");
     add_partition(disk,3,800,320,"xfs"); add_partition(disk,4,1200,256,"btrfs");
     add_partition(disk,5,1664,64,"ntfs"); add_partition(disk,6,1800,128,"exfat");
+    for (guint i=0;i<disk->parts->len;i++)
+    {
+        Partition *part=disk->parts->pdata[i];
+        g_free(part->name); part->name=g_strdup("GPT name");
+        g_free(part->fslabel); part->fslabel=g_strdup("INITIAL");
+    }
     GString *log=g_string_new(NULL); char *backup=g_dir_make_tmp("partitions-test-backups-XXXXXX",&error);
     if (!engine_apply(disk,backup,log,&options,&error)) g_error("Initial format: %s\n%s",error->message,log->str);
     g_assert_true(progress.finished); g_assert_cmpuint(progress.calls,>=,11);
@@ -223,6 +229,28 @@ static int integration(const char *path)
     g_assert_cmpstr(find_part(disk->parts,4)->fs,==,"btrfs");
     g_assert_cmpstr(find_part(disk->parts,5)->fs,==,"ntfs");
     g_assert_cmpstr(find_part(disk->parts,6)->fs,==,"exfat");
+    const char *labels[]={"Práce 1","My Data","XFS-DATA","Data Btrfs","Données NTFS","資料"};
+    Disk *before_label=disk_copy(disk);
+    for (guint pass=0;pass<2;pass++)
+    {
+        for (guint i=0;i<disk->parts->len;i++)
+        {
+            Partition *part=disk->parts->pdata[i];
+            g_assert_cmpstr(part->fslabel,==,pass?labels[i]:"INITIAL");
+            g_free(part->fslabel); part->fslabel=g_strdup(pass?"":labels[i]);
+        }
+        g_assert_true(disk_changed(disk)); g_assert_false(layout_changed(disk));
+        if (!engine_apply(disk,backup,log,&options,&error)) g_error("Volume labels: %s\n%s",error->message,log->str);
+        disk_free(disk); disk=engine_read(path,&error); g_assert_nonnull(disk);
+        g_assert_cmpstr(disk->snapshot,==,before_label->snapshot);
+        for (guint i=0;i<disk->parts->len;i++)
+        {
+            Partition *part=disk->parts->pdata[i], *previous=before_label->parts->pdata[i];
+            g_assert_cmpstr(part->fslabel,==,pass?"":labels[i]);
+            g_assert_cmpstr(part->fsuuid,==,previous->fsuuid);
+        }
+    }
+    disk_free(before_label);
     char *mount=g_dir_make_tmp("partitions-test-mount-XXXXXX",&error), *node=g_strdup_printf("%sp1",path), *marker=g_build_filename(mount,"keep-this-file.txt",NULL);
     const char *mount_argv[]={"mount",node,mount,NULL}, *umount[]={"umount",mount,NULL}; run(mount_argv);
     g_assert_true(g_file_set_contents(marker,"Data survives filesystem growth.\n",-1,&error)); run(umount);
@@ -310,11 +338,11 @@ static void test_whole_fat_filesystem(void)
     g_assert_cmpstr(disk->label,==,""); g_assert_cmpuint(disk->parts->len,==,1);
     Partition *whole=disk->parts->pdata[0]; g_assert_cmpuint(whole->number,==,0);
     g_assert_cmpstr(whole->fs,==,"vfat"); g_assert_cmpuint(whole->size,==,disk->bytes/disk->sector);
-    g_assert_cmpstr(whole->fslabel,==,"NEW VOLUME"); g_assert_cmpstr(whole->name,==,"NEW VOLUME");
+    g_assert_cmpstr(whole->fslabel,==,"NEW VOLUME"); g_assert_cmpstr(whole->name,==,"");
     disk_free(disk); fd=open(path,O_TRUNC|O_RDWR); g_assert_cmpint(fd,>=,0); g_assert_cmpint(ftruncate(fd,128*1048576),==,0); close(fd);
     const char *label="数据 \\Disk", *ext4[]={"mkfs.ext4","-F","-L",label,path,NULL}; run(ext4);
     disk=engine_read(path,&error); g_assert_nonnull(disk); whole=disk->parts->pdata[0];
-    g_assert_cmpstr(whole->fslabel,==,label); g_assert_cmpstr(whole->name,==,label);
+    g_assert_cmpstr(whole->fslabel,==,label); g_assert_cmpstr(whole->name,==,"");
     disk_free(disk); g_assert_cmpint(unlink(path),==,0); g_assert_cmpint(rmdir(directory),==,0); g_free(path); g_free(directory);
 }
 
