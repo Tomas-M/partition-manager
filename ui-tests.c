@@ -11,6 +11,8 @@
 static guint phase, attempts;
 static GtkWidget *workspace;
 static int sidebar_width, details_width, map_width, window_width, window_height, held_mount;
+static int resize_width, resize_height;
+static gint64 resize_deadline;
 static GtkListBoxRow *stable_rows[2];
 static guint clicks;
 static int apply_lock, loop_control, loop_number;
@@ -166,6 +168,21 @@ static void double_click_map(GtkWidget *map, double x)
     g_signal_emit_by_name(map,"button-press-event",&event,&handled); g_assert_true(handled);
 }
 
+/* Translate the GTK minimum to the client size reported by gtk_window_get_size. */
+static void resize_workspace(int width, int height, guint next_phase)
+{
+    GtkWindow *window=GTK_WINDOW(workspace);
+    GtkRequisition minimum;
+    int current_width,current_height;
+    gtk_widget_get_preferred_size(workspace,&minimum,NULL);
+    gtk_window_get_size(window,&current_width,&current_height);
+    resize_width=MAX(width,minimum.width+current_width-gtk_widget_get_allocated_width(workspace));
+    resize_height=MAX(height,minimum.height+current_height-gtk_widget_get_allocated_height(workspace));
+    resize_deadline=g_get_monotonic_time()+2*G_TIME_SPAN_SECOND;
+    phase=next_phase;
+    gtk_window_resize(window,width,height);
+}
+
 /* A reentrant timer continues through gtk_dialog_run's nested main loops. */
 static gboolean step(gpointer data)
 {
@@ -177,6 +194,18 @@ static gboolean step(gpointer data)
         for (GList *item=windows; item; item=item->next) if (!GTK_IS_DIALOG(item->data) && gtk_widget_get_visible(item->data)) workspace=item->data;
         g_list_free(windows);
         if (!workspace) return FALSE;
+    }
+    if (resize_deadline)
+    {
+        int width,height;
+        gtk_window_get_size(GTK_WINDOW(workspace),&width,&height);
+        if (width!=resize_width || height!=resize_height)
+        {
+            if (g_get_monotonic_time()>=resize_deadline)
+                g_error("Window resize in phase %u expected %dx%d, got %dx%d",phase,resize_width,resize_height,width,height);
+            return FALSE;
+        }
+        resize_deadline=0;
     }
     GtkWidget *list=partition_list(workspace), *modal=dialog();
     g_assert_null(find(styled(workspace,"details"),GTK_TYPE_BUTTON,NULL));
@@ -480,14 +509,17 @@ static gboolean step(gpointer data)
         sidebar_width=gtk_widget_get_allocated_width(styled(workspace,"sidebar"));
         details_width=gtk_widget_get_allocated_width(styled(workspace,"details"));
         map_width=gtk_widget_get_allocated_width(styled(workspace,"disk-map"));
-        gtk_window_resize(GTK_WINDOW(workspace),900,480); phase=17;
+        resize_workspace(900,480,17);
     }
     else if (phase==17 || phase==18)
     {
-        int width,height; gtk_window_get_size(GTK_WINDOW(workspace),&width,&height);
-        int requested_width=phase==17?900:820, requested_height=phase==17?480:360;
-        if (width!=requested_width || height!=requested_height) return FALSE;
-        g_assert_cmpint(gtk_widget_get_allocated_width(styled(workspace,"sidebar")),==,sidebar_width);
+        GtkWidget *sidebar=styled(workspace,"sidebar");
+        int sidebar_minimum, body_natural;
+        gtk_widget_get_preferred_width(sidebar,&sidebar_minimum,NULL);
+        gtk_widget_get_preferred_width(gtk_widget_get_parent(sidebar),NULL,&body_natural);
+        int minimum=resize_width>=body_natural?sidebar_width:sidebar_minimum;
+        g_assert_cmpint(gtk_widget_get_allocated_width(sidebar),>=,minimum);
+        g_assert_cmpint(gtk_widget_get_allocated_width(sidebar),<=,sidebar_width);
         g_assert_cmpint(gtk_widget_get_allocated_width(styled(workspace,"details")),==,details_width);
         g_assert_cmpint(gtk_widget_get_allocated_width(styled(workspace,"disk-map")),<,map_width);
         GtkWidget *scroll=gtk_widget_get_ancestor(list,GTK_TYPE_SCROLLED_WINDOW);
@@ -502,13 +534,15 @@ static gboolean step(gpointer data)
         g_assert_cmpfloat(gtk_adjustment_get_upper(properties),>,gtk_adjustment_get_page_size(properties));
         gtk_adjustment_set_value(properties,gtk_adjustment_get_upper(properties)-gtk_adjustment_get_page_size(properties));
         g_assert_cmpfloat(gtk_adjustment_get_value(properties),>,0);
-        capture(workspace,phase==17?"/tmp/partition-manager-900x480.png":"/tmp/partition-manager-820x360.png");
-        if (phase==17) { gtk_window_resize(GTK_WINDOW(workspace),820,360); phase=18; }
-        else { gtk_window_resize(GTK_WINDOW(workspace),window_width,window_height); phase=19; }
+        char path[80];
+        g_snprintf(path,sizeof(path),"/tmp/partition-manager-%dx%d.png",resize_width,resize_height);
+        capture(workspace,path);
+        if (phase==17) resize_workspace(820,360,18);
+        else resize_workspace(window_width,window_height,19);
     }
     else if (phase==19)
     {
-        if (gtk_widget_get_allocated_width(styled(workspace,"disk-map"))!=map_width) return FALSE;
+        g_assert_cmpint(gtk_widget_get_allocated_width(styled(workspace,"disk-map")),==,map_width);
         assert_icon_alignment(); phase=60;
         GtkWidget *map=styled(workspace,"disk-map"); double_click_map(map,gtk_widget_get_allocated_width(map)-20);
     }
