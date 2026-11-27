@@ -999,23 +999,31 @@ static void save_layout(App *app)
     gtk_widget_destroy(dialog);
 }
 
-/* All destructive intent is reviewed together before the asynchronous write job. */
-static void acknowledge_busy(GtkToggleButton *checkbox, gpointer data)
-{
-    gtk_widget_set_sensitive(data,gtk_toggle_button_get_active(checkbox) && !g_object_get_data(G_OBJECT(data),"read-only"));
-}
-
 typedef struct
 {
     App *app;
     GtkWidget *dialog, *apply, *status, *feedback, *scroll, *plan, *ack, *unmount, *spinner;
-    gboolean ready, busy;
+    gboolean ready;
+    guint usage;
 } Review;
+
+/* An acknowledgement only permits changes that can actually be applied to a busy device. */
+static gboolean review_can_apply(const Review *review)
+{
+    if (!review->ready || review->app->working || review->app->readonly || (review->usage&PLAN_LABEL_UNMOUNT)) return FALSE;
+    return !(review->usage&PLAN_IN_USE) || gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(review->ack));
+}
+
+static void acknowledge_busy(GtkToggleButton *checkbox, gpointer data)
+{
+    (void)checkbox; Review *review=data;
+    gtk_widget_set_sensitive(review->apply,review_can_apply(review));
+}
 
 /* Restore usage labels without replacing any pending edits or undo history. */
 static void update_usage(Disk *disk, Disk *current)
 {
-    disk->busy=current->busy;
+    disk->busy=current->busy; disk->untracked_busy=current->untracked_busy;
     GPtrArray *lists[]={disk->base,disk->parts};
     for (guint n=0; n<G_N_ELEMENTS(lists); n++)
         for (guint i=0; i<lists[n]->len; i++)
@@ -1054,13 +1062,12 @@ static void review_done(GObject *source, GAsyncResult *result, gpointer data)
 {
     (void)data; Review *review=g_object_get_data(source,"review"); App *app=review->app;
     Job *job=g_task_get_task_data(G_TASK(result)); GError *error=NULL;
-    GPtrArray *disks=g_task_propagate_pointer(G_TASK(result),&error); gboolean mounted=FALSE;
+    GPtrArray *disks=g_task_propagate_pointer(G_TASK(result),&error);
     app->working=FALSE; gtk_widget_set_sensitive(app->body,TRUE); schedule_devices(app);
-    review->busy=FALSE; review->ready=disks!=NULL;
+    review->usage=0; review->ready=disks!=NULL;
     for (guint i=0; disks && i<disks->len; i++)
     {
-        Disk *current=disks->pdata[i]; review->busy|=current->busy;
-        for (guint n=0; n<current->parts->len; n++) mounted|=((Partition *)current->parts->pdata[n])->mount[0]=='/';
+        Disk *current=disks->pdata[i]; review->usage|=engine_plan_usage(job->plans->pdata[i],current);
         for (guint n=0; n<app->disks->len; n++)
             if (!strcmp(((Disk *)app->disks->pdata[n])->path,current->path)) update_usage(app->disks->pdata[n],current);
     }
@@ -1069,16 +1076,18 @@ static void review_done(GObject *source, GAsyncResult *result, gpointer data)
     {
         GtkStyleContext *context=gtk_widget_get_style_context(review->feedback);
         gtk_style_context_remove_class(context,"disk-checking");
-        style(review->feedback,error || review->busy?"in-use-warning":"disk-ready");
-        const char *text="Disk is ready. No mounted filesystems or other active uses were detected.";
-        if (review->busy) text="This disk is in use. Changes affecting mounted filesystems can destroy data or stop the running system. Nothing will be unmounted automatically. Some changes may require a restart.";
+        gboolean busy=review->usage&PLAN_IN_USE, offline_label=review->usage&PLAN_LABEL_UNMOUNT;
+        style(review->feedback,error || busy?"in-use-warning":"disk-ready");
+        const char *text="The planned changes are ready to apply.";
+        if (offline_label) text="Unmount the filesystem before changing its volume label.";
+        else if (busy) text="The plan affects a device in use. Applying changes can damage data or require a restart.";
         char *detail=g_strdup_printf("%s%s%s",error?error->message:text,job->log->len?"\n\n":"",job->log->str);
         gtk_label_set_text(GTK_LABEL(review->status),detail); g_free(detail);
         gtk_spinner_stop(GTK_SPINNER(review->spinner)); gtk_widget_hide(review->spinner);
-        gtk_widget_set_visible(review->ack,review->ready && review->busy);
-        gtk_button_set_label(GTK_BUTTON(review->unmount),error?"Check again":"Unmount partitions");
-        gtk_widget_set_visible(review->unmount,error || (mounted && !app->readonly)); gtk_widget_set_sensitive(review->unmount,TRUE);
-        gtk_widget_set_sensitive(review->apply,review->ready && !review->busy && !app->readonly);
+        gtk_widget_set_visible(review->ack,review->ready && busy && !offline_label);
+        gtk_button_set_label(GTK_BUTTON(review->unmount),error?"Check again":"Unmount affected partitions");
+        gtk_widget_set_visible(review->unmount,error || ((review->usage&PLAN_MOUNTED) && !app->readonly)); gtk_widget_set_sensitive(review->unmount,TRUE);
+        gtk_widget_set_sensitive(review->apply,review_can_apply(review));
         review_size(review);
     }
     if (disks) g_ptr_array_unref(disks);
@@ -1107,12 +1116,12 @@ static void review_check(GtkButton *button, gpointer data)
     g_task_run_in_thread(task,worker); g_object_unref(task);
 }
 
-/* Present the exact plan and require an explicit acknowledgement for in-use disks. */
+/* Present the plan and require acknowledgement when it affects devices in use. */
 static void review(App *app)
 {
     GtkWidget *dialog=make_dialog(app,"Review changes",680,"Apply changes"), *body=g_object_get_data(G_OBJECT(dialog),"body");
     GtkWidget *apply=gtk_dialog_get_widget_for_response(GTK_DIALOG(dialog),GTK_RESPONSE_ACCEPT);
-    g_object_set_data(G_OBJECT(apply),"read-only",GINT_TO_POINTER(app->readonly)); gtk_widget_set_sensitive(apply,!app->readonly);
+    gtk_widget_set_sensitive(apply,!app->readonly);
     GtkWidget *scroll=gtk_scrolled_window_new(NULL,NULL), *box=gtk_box_new(GTK_ORIENTATION_VERTICAL,16);
     gtk_container_add(GTK_CONTAINER(scroll),box); gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(scroll),GTK_POLICY_NEVER,GTK_POLICY_AUTOMATIC);
     gtk_scrolled_window_set_propagate_natural_height(GTK_SCROLLED_WINDOW(scroll),TRUE);
@@ -1132,21 +1141,20 @@ static void review(App *app)
     review->status=label("",NULL); gtk_label_set_line_wrap(GTK_LABEL(review->status),TRUE); gtk_label_set_max_width_chars(GTK_LABEL(review->status),70);
     review->feedback=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,12); gtk_box_pack_start(GTK_BOX(body),review->feedback,FALSE,FALSE,0);
     gtk_widget_set_hexpand(review->status,TRUE);
-    review->unmount=gtk_button_new_with_label("Unmount partitions"); g_object_set_data(G_OBJECT(review->unmount),"action","unmount");
+    review->unmount=gtk_button_new_with_label("Unmount affected partitions"); g_object_set_data(G_OBJECT(review->unmount),"action","unmount");
     review->spinner=gtk_spinner_new(); gtk_widget_set_size_request(review->spinner,16,16); gtk_widget_set_valign(review->spinner,GTK_ALIGN_CENTER);
     gtk_box_pack_start(GTK_BOX(review->feedback),review->spinner,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(review->feedback),review->status,TRUE,TRUE,0);
     gtk_widget_set_halign(review->unmount,GTK_ALIGN_START); gtk_box_pack_start(GTK_BOX(body),review->unmount,FALSE,FALSE,0);
     g_signal_connect(review->unmount,"clicked",G_CALLBACK(review_check),review);
-    review->ack=gtk_check_button_new_with_label("I accept the risk of changing disks that are in use.");
-    g_signal_connect(review->ack,"toggled",G_CALLBACK(acknowledge_busy),apply); gtk_box_pack_start(GTK_BOX(body),review->ack,FALSE,FALSE,0);
+    review->ack=gtk_check_button_new_with_label("I accept the risk of changing devices that are in use.");
+    g_signal_connect(review->ack,"toggled",G_CALLBACK(acknowledge_busy),review); gtk_box_pack_start(GTK_BOX(body),review->ack,FALSE,FALSE,0);
     gtk_widget_show_all(gtk_bin_get_child(GTK_BIN(dialog))); gtk_widget_realize(dialog);
     review_check(NULL,review);
     /* Keep the plan at its beginning rather than scrolling a selectable label into focus. */
     gtk_widget_grab_focus(gtk_dialog_get_widget_for_response(GTK_DIALOG(dialog),GTK_RESPONSE_CANCEL));
     int response=gtk_dialog_run(GTK_DIALOG(dialog));
-    gboolean accepted=response==GTK_RESPONSE_ACCEPT && review->ready && !app->working && !app->readonly;
-    gboolean busy=review->busy;
-    if (busy && !gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(review->ack))) accepted=FALSE;
+    gboolean accepted=response==GTK_RESPONSE_ACCEPT && review_can_apply(review);
+    gboolean busy=review->usage&PLAN_IN_USE;
     gtk_widget_destroy(dialog);
     if (accepted) start_job(app,APPLY,busy);
 }
@@ -1305,7 +1313,7 @@ static void worker(GTask *task, gpointer source, gpointer data, GCancellable *ca
             Disk *disk=job->plans->pdata[i];
             if (job->type==UNMOUNT && !engine_unmount(disk,&error))
             {
-                g_string_append_printf(job->log,"%s%s: %s",job->log->len?"\n":"",disk->path,error->message); g_clear_error(&error);
+                g_string_append_printf(job->log,"%s%s",job->log->len?"\n":"",error->message); g_clear_error(&error);
             }
             Disk *current=engine_recheck(disk,&error);
             if (!current) { g_ptr_array_unref(disks); g_task_return_error(task,error); return; }

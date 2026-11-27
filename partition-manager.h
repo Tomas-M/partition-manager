@@ -19,7 +19,7 @@ typedef struct
     char *label, *id, *snapshot, *warning;
     guint64 bytes, first, last, original_last;
     guint sector, table_length;
-    gboolean readonly, busy, image, repair, unsupported, new_table;
+    gboolean readonly, busy, untracked_busy, image, repair, unsupported, new_table;
     struct stat identity;
     GPtrArray *parts, *base, *types;
 } Disk;
@@ -31,6 +31,7 @@ typedef struct
 } Filesystem;
 typedef void (*ApplyProgress)(const char *step, guint completed, guint total, gpointer data);
 typedef struct { gboolean allow_busy, reboot_required; ApplyProgress progress; gpointer progress_data; } ApplyOptions;
+enum { PLAN_IN_USE=1, PLAN_MOUNTED=2, PLAN_LABEL_UNMOUNT=4 };
 
 extern Filesystem filesystems[];
 extern const guint filesystem_count;
@@ -67,6 +68,7 @@ guint64 capacity_last(const Disk *disk);
 GPtrArray *engine_scan(const char *only, gboolean include_loop, GError **error);
 Disk *engine_read(const char *path, GError **error);
 Disk *engine_recheck(Disk *disk, GError **error);
+guint engine_plan_usage(const Disk *disk, const Disk *current);
 gboolean engine_unmount(Disk *disk, GError **error);
 gboolean engine_apply(Disk *disk, const char *backup_root, GString *log, ApplyOptions *options, GError **error);
 gboolean engine_check(Disk *disk, char **output, GError **error);

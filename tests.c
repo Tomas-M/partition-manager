@@ -279,7 +279,7 @@ static int integration(const char *path)
     g_assert_cmpint(inotify_add_watch(events,node,IN_CLOSE_WRITE),>=,0);
     /* A process using the mount must prevent unmount; retrying preserves the plan. */
     int held=open(marker,O_RDONLY); g_assert_cmpint(held,>=,0);
-    g_assert_false(engine_unmount(disk,&error)); g_assert_nonnull(error); g_clear_error(&error);
+    g_assert_false(engine_unmount(disk,&error)); g_assert_nonnull(strstr(error->message,node)); g_clear_error(&error);
     Disk *usage=engine_recheck(disk,&error); g_assert_nonnull(usage); g_assert_true(usage->busy); disk_free(usage); close(held);
     char *bind=g_dir_make_tmp("partitions-test-mount-é space-XXXXXX",&error);
     const char *bind_argv[]={"mount","--bind",mount,bind,NULL}; run(bind_argv);
@@ -307,21 +307,53 @@ static int integration(const char *path)
         const char *attach[]={"mount",fsnode,fsmount,NULL}, *detach[]={"umount",fsmount,NULL}; run(attach);
         disk_free(disk); disk=engine_read(path,&error); Partition *grown=find_part(disk->parts,number);
         grown->size=(guint64)(number==3?392:416)*1048576/disk->sector; grown->grow=TRUE;
+        g_free(grown->fslabel); grown->fslabel=g_strdup("Online");
         if (!engine_apply(disk,backup,log,&options,&error)) g_error("Mounted filesystem growth: %s\n%s",error->message,log->str);
         run(detach); rmdir(fsmount); g_free(fsnode); g_free(fsmount);
         disk_free(disk); disk=engine_read(path,&error);
         g_assert_cmpuint(find_part(disk->parts,number)->fsbytes,==,(guint64)(number==3?392:416)*1048576);
+        g_assert_cmpstr(find_part(disk->parts,number)->fslabel,==,"Online");
     }
+
+    /* A label-only change to a mounted ext4 volume needs no acknowledgement. */
+    options.allow_busy=FALSE;
+    part=find_part(disk->parts,1);
+    g_free(part->fslabel); part->fslabel=g_strdup("Práce live");
+    if (!engine_apply(disk,backup,log,&options,&error)) g_error("Mounted ext4 label: %s\n%s",error->message,log->str);
+    disk_free(disk); disk=engine_read(path,&error);
+    g_assert_cmpstr(find_part(disk->parts,1)->fslabel,==,"Práce live");
+    g_assert_true(find_part(disk->parts,1)->busy);
+
+    /* An offline label operation can unmount only its own target. */
+    char *fat_node=g_strdup_printf("%sp2",path), *fat_mount=g_dir_make_tmp("partitions-test-mount-XXXXXX",&error);
+    const char *mount_fat[]={"mount",fat_node,fat_mount,NULL}; run(mount_fat);
+    part=find_part(disk->parts,2);
+    g_free(part->fslabel); part->fslabel=g_strdup("FAT NEW");
+    g_assert_false(engine_apply(disk,backup,log,&options,&error)); g_assert_nonnull(strstr(error->message,"Unmount")); g_clear_error(&error);
+    g_assert_true(engine_unmount(disk,&error)); g_assert_no_error(error);
+    if (!engine_apply(disk,backup,log,&options,&error)) g_error("Offline FAT label: %s\n%s",error->message,log->str);
+    rmdir(fat_mount); g_free(fat_mount); g_free(fat_node);
+    disk_free(disk); disk=engine_read(path,&error);
+    g_assert_cmpstr(find_part(disk->parts,2)->fslabel,==,"FAT NEW");
+
+    /* Reuse the deleted number with new boundaries beside the live ext4 partition. */
+    g_assert_true(g_ptr_array_remove(disk->parts,find_part(disk->parts,2)));
+    add_partition(disk,2,260,512,"vfat");
     add_partition(disk,7,225,16,"ext4");
-    if (!engine_apply(disk,backup,log,&options,&error)) g_error("Create beside mounted source: %s\n%s",error->message,log->str);
+    g_assert_true(engine_unmount(disk,&error)); g_assert_no_error(error);
+    if (!engine_apply(disk,backup,log,&options,&error)) g_error("Recreate beside mounted source: %s\n%s",error->message,log->str);
+    g_assert_false(options.reboot_required);
     g_assert_true(g_file_get_contents(marker,&contents,NULL,&error)); g_assert_cmpstr(contents,==,"Data survives filesystem growth.\n"); g_free(contents);
     disk_free(disk); disk=engine_read(path,&error);
+    g_assert_cmpuint(find_part(disk->parts,2)->start,==,260*1048576/disk->sector);
+    g_assert_cmpstr(find_part(disk->parts,2)->fs,==,"vfat");
     g_assert_cmpstr(find_part(disk->parts,7)->fs,==,"ext4");
     for (guint i=0;i<disk->parts->len;i++) if (((Partition *)disk->parts->pdata[i])->number==1) { g_ptr_array_remove_index(disk->parts,i); break; }
+    options.allow_busy=TRUE;
     if (!engine_apply(disk,backup,log,&options,&error)) g_error("Delete mounted entry: %s\n%s",error->message,log->str);
     g_assert_true(options.reboot_required);
     g_assert_true(g_file_get_contents(marker,&contents,NULL,&error)); g_free(contents); run(umount);
-    g_print("PASS: GPT, all six formatters, ext4/XFS/Btrfs/NTFS growth, preserved data, mounted ext4 online growth, creating beside a mounted source, deleting a mounted entry with restart required, lock and stale-plan rejection.\n%s",log->str);
+    g_print("PASS: native formatters, growth, online labels, targeted unmount, partition replacement beside a mounted source, restart deferral, locks and stale-plan checks.\n%s",log->str);
     disk_free(disk); g_string_free(log,TRUE); rmdir(mount);
     const char *remove[]={"rm","-rf","--",backup,NULL}; run(remove);
     g_free(backup); g_free(mount); g_free(node); g_free(marker); return 0;

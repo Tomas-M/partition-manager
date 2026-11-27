@@ -354,44 +354,12 @@ static gboolean step(gpointer data)
         if (!modal || gtk_widget_get_visible(find(modal,GTK_TYPE_SPINNER,NULL))) return FALSE;
         g_assert_cmpstr(gtk_window_get_title(GTK_WINDOW(modal)),==,"Review changes");
         GtkWidget *apply=gtk_dialog_get_widget_for_response(GTK_DIALOG(modal),GTK_RESPONSE_ACCEPT), *checkbox=find(modal,GTK_TYPE_CHECK_BUTTON,NULL);
-        g_assert_true(gtk_widget_get_visible(checkbox)); g_assert_false(gtk_widget_is_sensitive(apply));
-        assert_review_plan(modal);
-        gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(checkbox),TRUE); g_assert_true(gtk_widget_is_sensitive(apply));
-        gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(checkbox),FALSE); g_assert_false(gtk_widget_is_sensitive(apply));
-        held_mount=open(fixture_mount,O_RDONLY); g_assert_cmpint(held_mount,>=,0);
-        capture(modal,"/tmp/partitions-native-review.png"); phase=69;
-        gtk_button_clicked(GTK_BUTTON(find(modal,GTK_TYPE_BUTTON,"unmount")));
-    }
-    else if (phase==69)
-    {
-        if (gtk_widget_get_visible(find(modal,GTK_TYPE_SPINNER,NULL))) return FALSE;
-        g_assert_nonnull(styled(modal,"in-use-warning")); g_assert_true(gtk_widget_get_visible(find(modal,GTK_TYPE_CHECK_BUTTON,NULL)));
-        g_assert_false(gtk_widget_is_sensitive(gtk_dialog_get_widget_for_response(GTK_DIALOG(modal),GTK_RESPONSE_ACCEPT)));
-        capture(modal,"/tmp/partition-manager-unmount-busy.png"); close(held_mount); phase=70;
-        gtk_button_clicked(GTK_BUTTON(find(modal,GTK_TYPE_BUTTON,"unmount")));
-    }
-    else if (phase==70)
-    {
-        if (gtk_widget_get_visible(find(modal,GTK_TYPE_SPINNER,NULL))) return FALSE;
         g_assert_nonnull(styled(modal,"disk-ready"));
         assert_review_plan(modal);
-        g_assert_false(gtk_widget_get_visible(find(modal,GTK_TYPE_CHECK_BUTTON,NULL)));
-        g_assert_true(gtk_widget_is_sensitive(gtk_dialog_get_widget_for_response(GTK_DIALOG(modal),GTK_RESPONSE_ACCEPT)));
-        GError *error=NULL; Disk *live=engine_read(fixture_path,&error); g_assert_nonnull(live); g_assert_false(live->busy); disk_free(live);
-        capture(modal,"/tmp/partition-manager-disk-ready.png"); phase=71; gtk_dialog_response(GTK_DIALOG(modal),GTK_RESPONSE_CANCEL);
-    }
-    else if (phase==71)
-    {
-        if (modal) return FALSE;
-        char *node=g_strdup_printf("%sp1",fixture_path); const char *argv[]={"mount",node,fixture_mount,NULL}; GError *error=NULL;
-        g_assert_true(command_run(argv,NULL,-1,NULL,NULL,&error)); g_free(node);
-        phase=72; gtk_button_clicked(GTK_BUTTON(find(workspace,GTK_TYPE_BUTTON,"review")));
-    }
-    else if (phase==72)
-    {
-        if (!modal || gtk_widget_get_visible(find(modal,GTK_TYPE_SPINNER,NULL))) return FALSE;
-        g_assert_nonnull(styled(modal,"in-use-warning")); g_assert_true(gtk_widget_get_visible(find(modal,GTK_TYPE_CHECK_BUTTON,NULL)));
-        g_assert_false(gtk_widget_is_sensitive(gtk_dialog_get_widget_for_response(GTK_DIALOG(modal),GTK_RESPONSE_ACCEPT)));
+        g_assert_false(gtk_widget_get_visible(checkbox)); g_assert_true(gtk_widget_is_sensitive(apply));
+        g_assert_false(gtk_widget_get_visible(find(modal,GTK_TYPE_BUTTON,"unmount")));
+        GError *error=NULL; Disk *live=engine_read(fixture_path,&error); g_assert_nonnull(live); g_assert_true(live->busy); disk_free(live);
+        capture(modal,"/tmp/partitions-native-review.png");
         phase=74; gtk_dialog_response(GTK_DIALOG(modal),GTK_RESPONSE_CANCEL);
     }
     else if (phase==74)

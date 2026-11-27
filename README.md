@@ -100,9 +100,11 @@ device list, partition list and details with overlay scrollbars.
 Filesystem adapters deliberately cover these basic operations. Tool presence
 controls which adapters are offered. GPT/MBR type identifiers come from the
 running `sfdisk --list-types --label …`; no GUID catalogue is embedded.
-Volume label changes require an unmounted filesystem and use `e2label`,
-`xfs_db`, `btrfs filesystem label`, `ntfslabel`, `fatlabel` or `exfatlabel`.
-Label-only changes retain the existing partition table and filesystem UUID.
+Mounted writable ext4, XFS and single-device Btrfs volumes can be relabeled
+through the kernel. Unmounted volumes use `e2label`, `xfs_db`,
+`btrfs filesystem label`, `ntfslabel`, `fatlabel` or `exfatlabel`. FAT32, exFAT
+and NTFS need to be unmounted for a label change. Label-only changes retain
+the partition table and filesystem UUID.
 Inventory columns are discovered using `lsblk --list-columns --json`.
 Signatures are probed directly with `blkid -p -o json` because udev's cached
 information can be stale immediately after formatting. JSON preserves labels
@@ -116,24 +118,19 @@ not treated as a machine-readable description of every possible operation.
 
 ## Applying changes and in-use disks
 
-Changes are held in memory until review. Each opening of Review reads current
-usage and checks that the device and partition table still match the plan.
-If a disk is mounted, used as swap,
-or has active device-mapper/RAID users, review shows a specific warning and
-requires an acknowledgement. The user may then change its table, including
-deleting mounted partition entries. The application does not automatically
-unmount filesystems or deactivate mappings. Affecting a mounted filesystem
-can corrupt its data or stop the running system.
+Changes are held in memory until review. Review checks the original table and
+current usage of the partitions affected by the plan. A mounted sibling can
+stay in use while another partition is created, deleted, or formatted. Review
+requires acknowledgement when table or filesystem changes affect a device in
+use, including a mounted partition, swap or an active mapping. Volume label
+changes that require an offline tool wait for the target to be unmounted.
 
-Review offers **Unmount partitions** for mounted filesystems. This explicit
-action opens partitions read-only, avoiding write-close notifications that
-trigger automounters. It uses ordinary unmounts, including bind mounts of the same filesystem;
-it never forces or lazily detaches a busy mount, disables swap, or deactivates
-mappings. A new usage check shows a green ready confirmation only when no
-active uses remain. Otherwise the warning and acknowledgement remain. Pending
-edits are preserved, and applying still rechecks usage immediately before writes.
+**Unmount affected partitions** uses ordinary unmounts on the relevant
+partitions and their bind mounts. It opens partition devices read-only to avoid
+write-close notifications. Errors identify the partition and show the unmount
+diagnostic. Applying rechecks usage immediately before writing.
 
-For an acknowledged in-use disk, sfdisk receives `--no-reread` and
+When any partition on the disk is in use, sfdisk receives `--no-reread` and
 `--no-tell-kernel`. Individual entries are updated with `partx`, leaving
 unrelated mounted partitions alone. If the kernel refuses a change, the
 on-disk table is retained and the application reports that a restart is

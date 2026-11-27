@@ -140,6 +140,13 @@ static gboolean has_holders(const char *majmin)
     return result;
 }
 
+/* Kernel node names put a separator before partition numbers on numbered disks. */
+static char *partition_path(const char *disk, guint number)
+{
+    if (!number) return g_strdup(disk);
+    return g_strdup_printf("%s%s%u",disk,g_ascii_isdigit(disk[strlen(disk)-1])?"p":"",number);
+}
+
 /* Mountpoint arrays include swap and all bind mounts, not only the last mount. */
 static char *mounts(JsonObject *entry)
 {
@@ -334,6 +341,7 @@ Disk *engine_read(const char *path, GError **error)
         JsonParser *parser=inventory(path, error);
         if (!parser) { close(fd); disk_free(disk); return NULL; }
         JsonArray *array=json_object_get_array_member(json_node_get_object(json_parser_get_root(parser)), "blockdevices");
+        const char *basename=strrchr(path,'/'); basename=basename?basename+1:path;
         for (guint i=0; i<json_array_get_length(array); i++)
         {
             JsonObject *entry=json_array_get_object_element(array, i);
@@ -341,7 +349,17 @@ Disk *engine_read(const char *path, GError **error)
             const char *node=canonical?canonical:js(entry, "path"), *kind=js(entry, "type");
             char *mount=mounts(entry);
             gboolean busy=*mount || has_holders(js(entry, "maj:min"));
-            if (!strcmp(node, path))
+            gboolean whole=!strcmp(node,path), listed=FALSE;
+            const char *parent=js(entry,"pkname");
+            gboolean child=!strcmp(kind,"part") && (!strcmp(parent,path) || !strcmp(parent,basename));
+            /* An exclusive claim also detects users such as other Btrfs mounts of this device. */
+            if (!busy && child)
+            {
+                int claim=open(node,O_RDONLY|O_CLOEXEC|O_NOFOLLOW|O_EXCL);
+                busy=claim<0 && errno==EBUSY;
+                if (claim>=0) close(claim);
+            }
+            if (whole)
             {
                 text_set(&disk->kind, kind); text_set(&disk->transport, js(entry, "tran"));
                 text_set(&disk->serial, js(entry, "serial")); text_set(&disk->wwn, js(entry, "wwn"));
@@ -353,9 +371,10 @@ Disk *engine_read(const char *path, GError **error)
             for (guint j=0; j<disk->parts->len; j++)
             {
                 Partition *part=disk->parts->pdata[j];
-                char *expected=part->number?g_strdup_printf("%s%s%u", path, g_ascii_isdigit(path[strlen(path)-1])?"p":"", part->number):g_strdup(path);
+                char *expected=partition_path(path,part->number);
                 if (!strcmp(expected, node))
                 {
+                    listed=TRUE;
                     text_set(&part->fs, js(entry, "fstype")); text_set(&part->fsuuid, js(entry, "uuid"));
                     text_set(&part->fslabel, js(entry, "label"));
                     text_set(&part->mount, mount); part->busy=busy;
@@ -364,6 +383,7 @@ Disk *engine_read(const char *path, GError **error)
                 }
                 g_free(expected);
             }
+            if (busy && !listed && (whole || child)) disk->untracked_busy=TRUE;
             g_free(mount); free(canonical);
         }
         g_object_unref(parser);
@@ -456,6 +476,38 @@ Disk *engine_recheck(Disk *disk, GError **error)
     close(fd); return current;
 }
 
+/* These mounted filesystems implement the kernel volume-label operation. */
+static gboolean can_relabel_online(const Partition *part)
+{
+    if (part->mount[0]!='/' || part->readonly) return FALSE;
+    return !strcmp(part->fs,"ext4") || !strcmp(part->fs,"xfs") || !strcmp(part->fs,"btrfs");
+}
+
+/* Compare the live partition with its surviving draft entry, including number reuse. */
+static guint partition_usage(const Disk *disk, const Partition *live)
+{
+    if (!live->busy) return 0;
+    const Partition *part=find_part(disk->parts,live->number);
+    gboolean replaced=disk->new_table || !part || part->origin!=live->number;
+    gboolean offline_label=!replaced && label_changed(disk,part) && !can_relabel_online(live);
+    gboolean changed=replaced;
+    if (!replaced)
+        changed=part->start!=live->start || part->size!=live->size || strcmp(part->type,live->type) || *part->format || part->grow;
+    if (!changed && !offline_label) return 0;
+    guint usage=PLAN_IN_USE;
+    if (live->mount[0]=='/') usage|=PLAN_MOUNTED;
+    if (offline_label) usage|=PLAN_LABEL_UNMOUNT;
+    return usage;
+}
+
+/* Review, unmount and Apply use the same scope of affected partitions. */
+guint engine_plan_usage(const Disk *disk, const Disk *current)
+{
+    guint usage=current->untracked_busy?PLAN_IN_USE:0;
+    for (guint i=0;i<current->parts->len;i++) usage|=partition_usage(disk,current->parts->pdata[i]);
+    return usage;
+}
+
 /* Write to a private backup directory before modifying any table or filesystem. */
 static char *make_backup(Disk *disk, const char *root, int fd, GString *log, GError **error)
 {
@@ -501,7 +553,7 @@ static gboolean verify_layout(Disk *wanted, Disk *actual, GError **error)
 static int open_partition(Disk *disk, Partition *part, int mode, gboolean exclusive, GError **error)
 {
     if (disk->image) { fail(error, "Filesystem operations require a loop or block device, not a regular image file."); return -1; }
-    char *path=part->number?g_strdup_printf("%s%s%u", disk->path, g_ascii_isdigit(disk->path[strlen(disk->path)-1])?"p":"", part->number):g_strdup(disk->path);
+    char *path=partition_path(disk->path,part->number);
     int fd=open(path, mode|O_CLOEXEC|O_NOFOLLOW|(exclusive?O_EXCL:0));
     if (fd<0) { fail(error, "Cannot open %s for this operation: %s", path, g_strerror(errno)); g_free(path); return -1; }
     /* Let the native tool acquire its own exclusive claim, keeping a pinned descriptor. */
@@ -529,7 +581,7 @@ static int open_partition(Disk *disk, Partition *part, int mode, gboolean exclus
     return fd;
 }
 
-/* Try ordinary unmounts on verified partitions, retaining busy mounts and other uses. */
+/* Try ordinary unmounts only on the mounted partitions affected by the plan. */
 gboolean engine_unmount(Disk *disk, GError **error)
 {
     Disk *current=engine_recheck(disk,error); if (!current) return FALSE;
@@ -539,14 +591,21 @@ gboolean engine_unmount(Disk *disk, GError **error)
     GString *errors=g_string_new(NULL);
     for (guint i=current->parts->len; i>0; i--)
     {
-        Partition *part=current->parts->pdata[i-1]; if (part->mount[0]!='/') continue;
-        GError *local=NULL; int fd=open_partition(current,part,O_RDONLY,FALSE,&local);
+        Partition *part=current->parts->pdata[i-1]; if (!(partition_usage(disk,part)&PLAN_MOUNTED)) continue;
+        GError *local=NULL; char *diagnostic=NULL; int fd=open_partition(current,part,O_RDONLY,FALSE,&local);
         if (fd>=0)
         {
             const char *argv[]={"umount","--all-targets","--","/proc/self/fd/3",NULL};
-            command_run(argv,NULL,fd,NULL,NULL,&local); close(fd);
+            command_run(argv,NULL,fd,NULL,&diagnostic,&local); close(fd);
         }
-        if (local) { g_string_append_printf(errors,"%s%s",errors->len?"\n":"",local->message); g_clear_error(&local); }
+        if (local)
+        {
+            char *path=partition_path(current->path,part->number);
+            const char *detail=diagnostic && *diagnostic?g_strchomp(diagnostic):local->message;
+            g_string_append_printf(errors,"%sCould not unmount %s.\n%s",errors->len?"\n":"",path,detail);
+            g_free(path); g_clear_error(&local);
+        }
+        g_free(diagnostic);
     }
     close(device); disk_free(current);
     gboolean result=!errors->len;
@@ -627,6 +686,52 @@ static gboolean single_btrfs_device(int fd, const char *operation, GError **erro
             result=fail(error,"%s a multi-device Btrfs filesystem is not supported.",operation);
     }
     g_free(output); return result;
+}
+
+/* Find a mount of the pinned block device, including sources mounted by an alias. */
+static char *mounted_directory(int fd, const char *id, guint64 *mount_id, GError **error)
+{
+    const char *find[]={"findmnt","--json","--first-only","--evaluate","--nofsroot","--source","/proc/self/fd/3","--output","TARGET,SOURCE,FSTYPE,ID",NULL};
+    char *output=NULL;
+    if (!command_run(find,NULL,fd,&output,NULL,error)) { g_free(output); return NULL; }
+    JsonParser *parser=parse_json(output,error); g_free(output);
+    if (!parser) return NULL;
+    JsonArray *array=json_object_get_array_member(json_node_get_object(json_parser_get_root(parser)),"filesystems");
+    JsonObject *mount=json_array_get_object_element(array,0);
+    struct stat identity,source;
+    gboolean correct=fstat(fd,&identity)==0 && stat(js(mount,"source"),&source)==0 && S_ISBLK(source.st_mode);
+    correct=correct && source.st_rdev==identity.st_rdev && !strcmp(js(mount,"fstype"),id);
+    char *directory=correct?g_strdup(js(mount,"target")):NULL;
+    if (correct && mount_id) *mount_id=jn(mount,"id");
+    g_object_unref(parser);
+    if (!correct) fail(error,"The mounted filesystem no longer matches the selected partition.");
+    return directory;
+}
+
+/* Change a live label through a verified mount held open for the entire operation. */
+static gboolean relabel_online(Partition *part, int fd, GError **error)
+{
+    if (!strcmp(part->fs,"btrfs") && !single_btrfs_device(fd,"Relabeling",error)) return FALSE;
+    guint64 mount_id=0;
+    char *directory=mounted_directory(fd,part->fs,&mount_id,error);
+    if (!directory) return FALSE;
+    int mount_fd=open(directory,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
+    if (mount_fd<0) fail(error,"Cannot open the filesystem at %s: %s",directory,g_strerror(errno));
+    g_free(directory);
+    if (mount_fd<0) return FALSE;
+    struct statx mount;
+    gboolean result=mount_id && statx(mount_fd,"",AT_EMPTY_PATH,STATX_MNT_ID,&mount)==0;
+    if (!result || !(mount.stx_mask&STATX_MNT_ID) || mount.stx_mnt_id!=mount_id)
+        result=fail(error,"The mounted filesystem changed before its volume label could be updated.");
+    char value[FSLABEL_MAX]={0}; g_strlcpy(value,part->fslabel,sizeof(value));
+    if (result && ioctl(mount_fd,FS_IOC_SETFSLABEL,value)<0)
+    {
+        if (errno==ENOTTY || errno==EOPNOTSUPP) result=fail(error,"This kernel requires the filesystem to be unmounted before changing its volume label.");
+        else result=fail(error,"Could not change the mounted filesystem's volume label: %s",g_strerror(errno));
+    }
+    if (result && syncfs(mount_fd)<0) result=fail(error,"The updated volume label could not be flushed: %s",g_strerror(errno));
+    close(mount_fd);
+    return result && verify_volume_label(fd,part->fslabel,error);
 }
 
 /* Label tools operate on an offline filesystem and never rewrite its GPT name. */
@@ -711,24 +816,7 @@ static gboolean grow_partition(Partition *part, int fd, GString *log, GError **e
     }
     if (!strcmp(id,"btrfs") && !single_btrfs_device(fd,"Growing",error)) return FALSE;
     gboolean temporary=!*part->mount;
-    char *directory=NULL;
-    if (!temporary)
-    {
-        const char *find[]={"findmnt","--json","--first-only","--evaluate","--nofsroot","--source","/proc/self/fd/3","--output","TARGET,SOURCE,FSTYPE",NULL};
-        char *output=NULL;
-        if (!command_run(find,NULL,fd,&output,NULL,error)) return FALSE;
-        JsonParser *parser=parse_json(output,error); g_free(output);
-        if (!parser) return FALSE;
-        JsonArray *array=json_object_get_array_member(json_node_get_object(json_parser_get_root(parser)),"filesystems");
-        JsonObject *mount=json_array_get_object_element(array,0); struct stat identity,source; fstat(fd,&identity);
-        /* Btrfs mounts have an anonymous filesystem device ID; verify their block source. */
-        gboolean correct=stat(js(mount,"source"),&source)==0 && source.st_rdev==identity.st_rdev;
-        correct=correct && !strcmp(js(mount,"fstype"),id);
-        if (correct) directory=g_strdup(js(mount,"target"));
-        g_object_unref(parser);
-        if (!correct) return fail(error,"The mounted filesystem no longer matches the selected partition.");
-    }
-    else directory=g_dir_make_tmp("partitions-mount-XXXXXX", error);
+    char *directory=temporary?g_dir_make_tmp("partitions-mount-XXXXXX",error):mounted_directory(fd,id,NULL,error);
     if (!directory) return FALSE;
     const char *mount[]={"mount", "--no-mtab", "-t", id, "-o", "rw,nosuid,nodev,noexec", "/proc/self/fd/3", directory, NULL};
     gboolean result=!temporary || command_run(mount, NULL, fd, NULL, NULL, error);
@@ -754,7 +842,7 @@ static gboolean grow_partition(Partition *part, int fd, GString *log, GError **e
     g_free(directory); return result;
 }
 
-/* On an acknowledged in-use disk, write metadata without a global kernel reread. */
+/* Keep active kernel entries in place while writing the on-disk table. */
 static gboolean write_table(const char *script, int fd, gboolean busy, gboolean dry, GString *log, GError **error)
 {
     const char *argv[12]={"sfdisk","--lock=no","--wipe=never","--wipe-partitions=never",NULL}; guint count=4;
@@ -854,7 +942,10 @@ gboolean engine_apply(Disk *disk, const char *backup_root, GString *log, ApplyOp
     Disk *current=result?engine_recheck(disk,error):NULL;
     if (result && !current) result=FALSE;
     gboolean active=current && current->busy;
-    if (result && active && !options->allow_busy) result=fail(error,"This disk is in use. Review and explicitly acknowledge the risk before applying changes.");
+    guint usage=current?engine_plan_usage(disk,current):0;
+    if (result && (usage&PLAN_LABEL_UNMOUNT)) result=fail(error,"Unmount the filesystem before changing its volume label.");
+    if (result && (usage&PLAN_IN_USE) && !options->allow_busy)
+        result=fail(error,"The plan affects a device in use. Review and explicitly acknowledge the risk before applying changes.");
     if (result)
         for (guint i=0;i<disk->parts->len;i++)
         {
@@ -862,10 +953,9 @@ gboolean engine_apply(Disk *disk, const char *backup_root, GString *log, ApplyOp
             if (label_changed(disk,part))
             {
                 Partition *original=find_part(disk->base,part->origin);
-                if (!live || strcmp(live->fslabel,original->fslabel))
-                { result=fail(error,"The volume label changed since this plan was created. Refresh and review it again."); break; }
-                if (live->busy || *live->mount || live->readonly)
-                { result=fail(error,"The filesystem must be unmounted and writable before changing its volume label."); break; }
+                if (!live || strcmp(live->fslabel,original->fslabel) || strcmp(live->fsuuid,original->fsuuid) || strcmp(live->fs,original->fs))
+                { result=fail(error,"The filesystem or its volume label changed since this plan was created. Refresh and review it again."); break; }
+                if (live->readonly) { result=fail(error,"The selected filesystem is read-only."); break; }
             }
             if (!live) continue;
             part->busy=live->busy; text_set(&part->mount,live->mount);
@@ -926,13 +1016,14 @@ gboolean engine_apply(Disk *disk, const char *backup_root, GString *log, ApplyOp
         apply_progress(options,step,++completed,total); g_free(step);
         result=same_identity(disk, fd, error);
         gboolean needs_mount=part->grow && (!strcmp(part->fs, "xfs") || !strcmp(part->fs, "btrfs"));
-        gboolean exclusive=relabel || (!needs_mount && !(options->allow_busy && part->busy));
+        gboolean online_label=relabel && can_relabel_online(part);
+        gboolean exclusive=!online_label && (relabel || (!needs_mount && !(options->allow_busy && part->busy)));
         int part_fd=result?open_partition(disk, part, O_RDWR, exclusive, error):-1;
         if (part_fd<0) { result=FALSE; break; }
         result=verify_filesystem(part, part_fd, error) && same_identity(disk, fd, error);
         if (result && *part->format) result=format_partition(part, part_fd, log, options->allow_busy, error);
         else if (result && part->grow) result=grow_partition(part, part_fd, log, error);
-        if (result && relabel) result=relabel_partition(part,part_fd,log,error);
+        if (result && relabel) result=online_label?relabel_online(part,part_fd,error):relabel_partition(part,part_fd,log,error);
         if (result && fsync(part_fd)<0) result=fail(error, "Filesystem changes could not be flushed to the device.");
         close(part_fd);
     }
