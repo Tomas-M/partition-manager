@@ -1,4 +1,5 @@
 #include "partition-manager.h"
+#include "ui-language.h"
 #include <gtk/gtk.h>
 #include <glib-unix.h>
 #include <libudev.h>
@@ -134,7 +135,7 @@ static GtkWidget *make_dialog(App *app, const char *title, int width, const char
     GtkWidget *footer=gtk_dialog_get_action_area(GTK_DIALOG(dialog)); style(footer,"modal-footer"); gtk_button_box_set_layout(GTK_BUTTON_BOX(footer),GTK_BUTTONBOX_END);
     if (accept)
     {
-        GtkWidget *cancel=gtk_dialog_add_button(GTK_DIALOG(dialog),"Cancel",GTK_RESPONSE_CANCEL);
+        GtkWidget *cancel=gtk_dialog_add_button(GTK_DIALOG(dialog),tr("Cancel"),GTK_RESPONSE_CANCEL);
         GtkWidget *apply=gtk_dialog_get_widget_for_response(GTK_DIALOG(dialog),GTK_RESPONSE_ACCEPT); style(apply,"suggested-action");
         gtk_button_box_set_child_non_homogeneous(GTK_BUTTON_BOX(footer),cancel,TRUE);
         gtk_button_box_set_child_non_homogeneous(GTK_BUTTON_BOX(footer),apply,TRUE);
@@ -163,7 +164,7 @@ static void clear(GtkWidget *container)
 /* Errors and command logs remain selectable in a bounded native dialog. */
 static void message(App *app, const char *title, const char *text, const char *details)
 {
-    GtkWidget *dialog=make_dialog(app,title,details && *details?680:500,"Close"), *body=g_object_get_data(G_OBJECT(dialog),"body");
+    GtkWidget *dialog=make_dialog(app,title,details && *details?680:500,tr("Close")), *body=g_object_get_data(G_OBJECT(dialog),"body");
     GtkWidget *cancel=gtk_dialog_get_widget_for_response(GTK_DIALOG(dialog),GTK_RESPONSE_CANCEL); gtk_widget_hide(cancel); gtk_widget_set_no_show_all(cancel,TRUE);
     GtkWidget *description=label(text,NULL); gtk_label_set_line_wrap(GTK_LABEL(description),TRUE); gtk_label_set_max_width_chars(GTK_LABEL(description),70); gtk_label_set_selectable(GTK_LABEL(description),TRUE);
     gtk_box_pack_start(GTK_BOX(body),description,FALSE,FALSE,0);
@@ -243,7 +244,7 @@ static char *part_title(const Partition *part)
 {
     if (*part->fslabel) return g_strdup(part->fslabel);
     if (*part->name) return g_strdup(part->name);
-    return part->number?g_strdup_printf("Partition %u", part->number):g_strdup("Whole-device filesystem");
+    return part->number?g_strdup_printf(tr("Partition %u"), part->number):g_strdup(tr("Whole-device filesystem"));
 }
 
 /* Use the expected kernel partition naming convention only for presentation. */
@@ -257,7 +258,7 @@ static const char *fs_name(const Partition *part)
 {
     const char *id=*part->format?part->format:part->fs;
     Filesystem *fs=find_filesystem(id);
-    return fs?fs->name:*id?id:"Unformatted";
+    return fs?fs->name:*id?id:tr("Unformatted");
 }
 
 /* Disable unsupported growth while keeping retry of an incomplete filesystem grow. */
@@ -364,8 +365,8 @@ static gboolean map_draw(GtkWidget *widget, cairo_t *cr, gpointer data)
         else if (selected) cairo_set_source_rgb(cr,75/255.,131/255.,93/255.);
         else cairo_set_source_rgba(cr,0,0,0,.05);
         rounded(cr,tile.x+.5,6.5,tile.width-1,55,3); cairo_stroke(cr);
-        char *title=part?part_title(part):g_strdup(tile.item.number==-2?"Needs GPT repair":"Unallocated");
-        if (missing_table) { g_free(title); title=g_strdup("Missing partition table"); }
+        char *title=part?part_title(part):g_strdup(tile.item.number==-2?tr("GPT repair needed"):tr("Unallocated space"));
+        if (missing_table) { g_free(title); title=g_strdup(tr("Missing partition table")); }
         char *size=format_size(missing_table?disk->bytes:tile.item.size*disk->sector);
         if (missing_table) cairo_set_source_rgb(cr,.38,.38,.38);
         else if (part) cairo_set_source_rgb(cr,foreground[0],foreground[1],foreground[2]); else cairo_set_source_rgb(cr,101/255.,115/255.,91/255.);
@@ -464,13 +465,13 @@ static void render(App *app, gboolean rebuild_rows)
     g_signal_handlers_block_by_func(app->sidebar,disk_selected,app);
     gtk_list_box_select_row(GTK_LIST_BOX(app->sidebar),gtk_list_box_get_row_at_index(GTK_LIST_BOX(app->sidebar),app->active));
     g_signal_handlers_unblock_by_func(app->sidebar,disk_selected,app);
-    char *title=g_strdup_printf("%s · %s — Partition Manager", disk->title, disk->path);
+    char *title=g_strdup_printf("%s · %s — %s", disk->title, disk->path, tr("Partition Manager"));
     gtk_window_set_title(GTK_WINDOW(app->window), title); g_free(title);
     gtk_label_set_text(GTK_LABEL(app->heading), disk->title);
     char *header_title=g_strdup_printf("%s · %s",disk->title,disk->path);
     gtk_label_set_text(GTK_LABEL(app->header_device),header_title); g_free(header_title);
     clear(app->header_icon); gtk_container_add(GTK_CONTAINER(app->header_icon),image(device_icon(disk),16)); gtk_widget_show_all(app->header_icon);
-    char *size=format_size(disk->bytes), *subtitle=g_strdup_printf("%s   ·   %s   ·   %s", disk->path, size, !strcmp(disk->label,"dos")?"MBR":*disk->label?"GPT":"No partition table");
+    char *size=format_size(disk->bytes), *subtitle=g_strdup_printf("%s   ·   %s   ·   %s", disk->path, size, !strcmp(disk->label,"dos")?"MBR":*disk->label?"GPT":tr("Missing partition table"));
     gtk_label_set_text(GTK_LABEL(app->subtitle), subtitle); g_free(size); g_free(subtitle);
     clear(app->notice);
     if (!strcmp(disk->label, "gpt") && disk->last<capacity_last(disk))
@@ -479,18 +480,18 @@ static void render(App *app, gboolean rebuild_rows)
         GtkWidget *note=label("This image's GPT describes a smaller disk. Repair it to use the remaining space.", NULL);
         gtk_label_set_line_wrap(GTK_LABEL(note), TRUE);
         gtk_box_pack_start(GTK_BOX(box), note, TRUE, TRUE, 0);
-        gtk_box_pack_start(GTK_BOX(box), button(app,"Repair layout",NULL,"repair"), FALSE,FALSE,0);
+        gtk_box_pack_start(GTK_BOX(box), button(app,tr("Repair layout"),NULL,"repair"), FALSE,FALSE,0);
         gtk_container_add(GTK_CONTAINER(app->notice), box);
     }
     if (disk->unsupported || disk->readonly)
     {
-        GtkWidget *note=label(disk->readonly?"This device is read-only.":disk->warning,"muted");
+        GtkWidget *note=label(disk->readonly?tr("This device is read-only."):disk->warning,"muted");
         gtk_label_set_line_wrap(GTK_LABEL(note), TRUE); gtk_container_add(GTK_CONTAINER(app->notice), note);
     }
     gtk_widget_show_all(app->notice);
     gboolean editable=!disk->readonly && !disk->unsupported && !app->working;
     gboolean free_space=chosen.number==-1 && chosen.size*disk->sector>=4194304;
-    gtk_label_set_text(GTK_LABEL(g_object_get_data(G_OBJECT(app->create),"caption")),missing_table?"New partition table":"New partition");
+    gtk_label_set_text(GTK_LABEL(g_object_get_data(G_OBJECT(app->create),"caption")),missing_table?tr("New partition table"):tr("New partition"));
     gtk_widget_set_sensitive(app->create, editable && (missing_table || free_space));
     GtkStyleContext *create_style=gtk_widget_get_style_context(app->create);
     if (editable && (!part || !*disk->label)) gtk_style_context_add_class(create_style,"suggested-action"); else gtk_style_context_remove_class(create_style,"suggested-action");
@@ -517,12 +518,12 @@ static void render(App *app, gboolean rebuild_rows)
         }
         GtkWidget *row=gtk_list_box_row_new(), *box=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,12), *text=gtk_box_new(GTK_ORIENTATION_VERTICAL,2);
         style(row,"partition-row"); gtk_widget_set_size_request(row,-1,57);
-        char *name=entry?part_title(entry):g_strdup(item.number==-2?"Unaddressed space":"Unallocated space");
-        char *path=entry?part_path(disk,entry):g_strdup(item.number==-2?"Repair GPT to address this space":"Available for a new partition");
+        char *name=entry?part_title(entry):g_strdup(item.number==-2?tr("Unaddressed space"):tr("Unallocated space"));
+        char *path=entry?part_path(disk,entry):g_strdup(item.number==-2?tr("Repair GPT to use this space."):tr("Available for a new partition"));
         if (missing_table && !entry)
         {
-            g_free(name); name=g_strdup("Missing partition table");
-            g_free(path); path=g_strdup("Create a partition table to add partitions");
+            g_free(name); name=g_strdup(tr("Missing partition table"));
+            g_free(path); path=g_strdup(tr("Create a partition table to add partitions."));
         }
         GtkWidget *heading=label(name,"row-name"), *sub=label(path,"row-subtitle"); ellipsize(heading); ellipsize(sub);
         gtk_box_pack_start(GTK_BOX(text),heading,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(text),sub,FALSE,FALSE,0);
@@ -531,7 +532,7 @@ static void render(App *app, gboolean rebuild_rows)
         char *color=entry?g_strdup_printf("color%u",(MAX(1,entry->number)-1)%4):g_strdup("free-dot"); style(dot,color); g_free(color);
         gtk_widget_set_size_request(dot,10,10); gtk_widget_set_valign(dot,GTK_ALIGN_CENTER);
         gtk_box_pack_start(GTK_BOX(name_cell),dot,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(name_cell),text,TRUE,TRUE,0);
-        GtkWidget *fs=label(entry?fs_name(entry):item.number==-2?"Needs repair":"Unpartitioned","row-type"); ellipsize(fs);
+        GtkWidget *fs=label(entry?fs_name(entry):item.number==-2?tr("GPT repair needed"):tr("Unpartitioned"),"row-type"); ellipsize(fs);
         gtk_box_pack_start(GTK_BOX(box),table_columns(name_cell,fs),TRUE,TRUE,0);
         char *capacity=format_size(missing_table && !entry?disk->bytes:item.size*disk->sector);
         GtkWidget *capacity_label=label(capacity,"row-size"); gtk_size_group_add_widget(app->size_group,capacity_label); gtk_label_set_xalign(GTK_LABEL(capacity_label),1);
@@ -546,52 +547,52 @@ static void render(App *app, gboolean rebuild_rows)
     for (guint i=0;i<regions->len;i++) total_free+=g_array_index(regions,Region,i).size*disk->sector;
     for (guint i=0;i<disk->parts->len;i++) total_allocated+=((Partition *)disk->parts->pdata[i])->size*disk->sector;
     g_array_unref(regions);
-    char *used=format_size(total_allocated), *left=format_size(total_free), *caption=g_strdup_printf("%u %s  ·  %s allocated",disk->parts->len,disk->parts->len==1?"partition":"partitions",used), *available=g_strdup_printf("%s unallocated",left);
+    char *used=format_size(total_allocated), *left=format_size(total_free), *caption=g_strdup_printf(tr("Partitions: %u · Allocated: %s"),disk->parts->len,used), *available=g_strdup_printf(tr("%s unallocated"),left);
     gboolean needs_repair=!strcmp(disk->label,"gpt") && disk->last<capacity_last(disk);
-    gtk_label_set_text(GTK_LABEL(app->allocated),missing_table?"Missing partition table":caption);
+    gtk_label_set_text(GTK_LABEL(app->allocated),missing_table?tr("Missing partition table"):caption);
     if (missing_table) gtk_label_set_text(GTK_LABEL(app->available),"");
-    else gtk_label_set_text(GTK_LABEL(app->available),needs_repair?"GPT repair needed":available);
+    else gtk_label_set_text(GTK_LABEL(app->available),needs_repair?tr("GPT repair needed"):available);
     g_free(used); g_free(left); g_free(caption); g_free(available);
     clear(app->details);
-    char *name=part?part_title(part):g_strdup(chosen.number==-2?"GPT needs repair":"Unallocated space"), *capacity=format_size(chosen.size*disk->sector);
+    char *name=part?part_title(part):g_strdup(chosen.number==-2?tr("GPT repair needed"):tr("Unallocated space")), *capacity=format_size(chosen.size*disk->sector);
     if (missing_table && !part)
     {
-        g_free(name); name=g_strdup("Missing partition table"); g_free(capacity); capacity=format_size(disk->bytes);
+        g_free(name); name=g_strdup(tr("Missing partition table")); g_free(capacity); capacity=format_size(disk->bytes);
     }
     gtk_box_pack_start(GTK_BOX(app->details),label(name,"detail-title"),FALSE,FALSE,0);
     GtkWidget *metric=label(capacity,"capacity"); gtk_widget_set_margin_top(metric,13); gtk_widget_set_margin_bottom(metric,20);
     gtk_box_pack_start(GTK_BOX(app->details),metric,FALSE,FALSE,0);
-    const char *hint=part?"Existing partitions stay in place.":"Create a partition here to make room for your files.";
-    if (missing_table) hint="Create a partition table before adding partitions.";
-    if (chosen.number==-2) hint="Repair the GPT layout to use the rest of this disk.";
+    const char *hint=part?tr("Existing partitions stay in place."):tr("Create a partition here to make room for your files.");
+    if (missing_table) hint=tr("Create a partition table to add partitions.");
+    if (chosen.number==-2) hint=tr("Repair GPT to use this space.");
     GtkWidget *note=label(hint,"detail-hint"); gtk_label_set_line_wrap(GTK_LABEL(note),TRUE); gtk_label_set_max_width_chars(GTK_LABEL(note),26);
     gtk_widget_set_margin_bottom(note,17); gtk_box_pack_start(GTK_BOX(app->details),note,FALSE,FALSE,0);
     GtkWidget *device=gtk_box_new(GTK_ORIENTATION_VERTICAL,3); style(device,"detail-field");
-    gtk_box_pack_start(GTK_BOX(device),label("Device","detail-key"),FALSE,FALSE,0);
+    gtk_box_pack_start(GTK_BOX(device),label(tr("Device"),"detail-key"),FALSE,FALSE,0);
     char *device_path=part?part_path(disk,part):g_strdup(disk->path); GtkWidget *device_value=label(device_path,NULL); ellipsize(device_value); g_free(device_path);
     gtk_box_pack_start(GTK_BOX(device),device_value,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(app->details),device,FALSE,FALSE,0);
     if (part)
     {
         GtkWidget *filesystem=gtk_box_new(GTK_ORIENTATION_VERTICAL,3), *status=gtk_box_new(GTK_ORIENTATION_VERTICAL,3);
         style(filesystem,"detail-field"); style(status,"detail-field");
-        gtk_box_pack_start(GTK_BOX(filesystem),label("Filesystem","detail-key"),FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(filesystem),label(fs_name(part),NULL),FALSE,FALSE,0);
-        const char *state="Not mounted";
-        if (part->busy) state="In use";
-        if (*part->mount) state="Mounted";
-        if (part->number && !part->origin) state="Will be created";
-        gtk_box_pack_start(GTK_BOX(status),label("Status","detail-key"),FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(status),label(state,NULL),FALSE,FALSE,0);
+        gtk_box_pack_start(GTK_BOX(filesystem),label(tr("Filesystem"),"detail-key"),FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(filesystem),label(fs_name(part),NULL),FALSE,FALSE,0);
+        const char *state=tr("Not mounted");
+        if (part->busy) state=tr("In use");
+        if (*part->mount) state=tr("Mounted");
+        if (part->number && !part->origin) state=tr("Will be created");
+        gtk_box_pack_start(GTK_BOX(status),label(tr("Status"),"detail-key"),FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(status),label(state,NULL),FALSE,FALSE,0);
         gtk_box_pack_start(GTK_BOX(app->details),filesystem,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(app->details),status,FALSE,FALSE,0);
         if (part->fsbytes && part->fsbytes<part->size*disk->sector)
         {
-            char *fs_size=format_size(part->fsbytes), *text=g_strdup_printf("Filesystem: %s",fs_size);
+            char *fs_size=format_size(part->fsbytes), *text=g_strdup_printf(tr("Filesystem: %s"),fs_size);
             gtk_box_pack_start(GTK_BOX(app->details),label(text,"muted"),FALSE,FALSE,6); g_free(fs_size); g_free(text);
         }
     }
     gtk_widget_show_all(app->details); g_free(name); g_free(capacity);
     guint pending=0;
     for (guint i=0; i<app->disks->len; i++) if (disk_changed(app->disks->pdata[i])) pending++;
-    char *status=pending?g_strdup_printf("Pending changes on %u %s",pending,pending==1?"device":"devices"):g_strdup("No pending changes. Your disks are unchanged.");
-    gtk_label_set_text(GTK_LABEL(app->status),app->readonly?"Read-only session. Run as administrator to apply changes.":status); g_free(status);
+    char *status=pending?g_strdup_printf(tr("Devices with pending changes: %u"),pending):g_strdup(tr("No pending changes. Your disks are unchanged."));
+    gtk_label_set_text(GTK_LABEL(app->status),app->readonly?tr("Read-only session. Run as administrator to apply changes."):status); g_free(status);
     gtk_widget_set_sensitive(app->undo,app->history->len && !app->working);
     gtk_widget_set_sensitive(app->review,pending && !app->working);
     clear(app->status_icon); gtk_container_add(GTK_CONTAINER(app->status_icon),image(pending?"pen-to-square":"check",17)); gtk_widget_show_all(app->status_icon);
@@ -639,7 +640,7 @@ static gboolean editor_draw(GtkWidget *widget, cairo_t *cr, gpointer data)
         GdkPixbuf *glyph=g_object_get_data(G_OBJECT(widget),"glyph");
         cairo_push_group(cr); gdk_cairo_set_source_pixbuf(cr,glyph,x+(size-17)/2,29); cairo_paint(cr); cairo_pattern_t *mask=cairo_pop_group(cr);
         cairo_set_source_rgb(cr,60/255.,111/255.,67/255.); cairo_mask(cr,mask); cairo_pattern_destroy(mask);
-        Partition *part=selected_part(editor->app); char *name=part?part_title(part):g_strdup("New partition");
+        Partition *part=selected_part(editor->app); char *name=part?part_title(part):g_strdup(tr("New partition"));
         PangoLayout *layout=gtk_widget_create_pango_layout(widget,name); g_free(name); pango_layout_set_width(layout,(size-32)*PANGO_SCALE); pango_layout_set_alignment(layout,PANGO_ALIGN_CENTER); pango_layout_set_ellipsize(layout,PANGO_ELLIPSIZE_END);
         cairo_move_to(cr,x+16,54); pango_cairo_show_layout(cr,layout); g_object_unref(layout);
     }
@@ -723,10 +724,10 @@ static void show_devices(App *app, gboolean rebuild_rows)
     gtk_stack_set_visible_child_name(GTK_STACK(app->content),app->disks->len?"disk":"empty");
     if (app->disks->len) { render(app,rebuild_rows); return; }
     clear(app->rows); clear(app->details); clear(app->header_icon); clear(app->status_icon);
-    gtk_window_set_title(GTK_WINDOW(app->window),"Partition Manager");
+    gtk_window_set_title(GTK_WINDOW(app->window),tr("Partition Manager"));
     gtk_label_set_text(GTK_LABEL(app->header_device),"");
-    gtk_label_set_text(GTK_LABEL(gtk_stack_get_child_by_name(GTK_STACK(app->content),"empty")),"No disks were found.");
-    gtk_label_set_text(GTK_LABEL(app->status),"No disks were found.");
+    gtk_label_set_text(GTK_LABEL(gtk_stack_get_child_by_name(GTK_STACK(app->content),"empty")),tr("No disks were found."));
+    gtk_label_set_text(GTK_LABEL(app->status),tr("No disks were found."));
     gtk_widget_set_sensitive(app->undo,FALSE); gtk_widget_set_sensitive(app->review,FALSE);
 }
 
@@ -848,7 +849,7 @@ static void editor_name_changed(GtkComboBox *combo, gpointer data)
     Disk *disk=editor->app->disks->pdata[editor->app->active];
     const char *id=gtk_combo_box_get_active_id(combo);
     gboolean volume=id && *id;
-    gtk_label_set_text(GTK_LABEL(editor->name_caption),volume?"Volume label":"GPT partition name");
+    gtk_label_set_text(GTK_LABEL(editor->name_caption),volume?tr("Volume label"):tr("GPT partition name"));
     gtk_widget_set_visible(editor->name_row,volume || !strcmp(disk->label,"gpt"));
 }
 
@@ -877,26 +878,26 @@ static void edit_partition(App *app, EditMode mode)
         editor.total=item.start+item.size-editor.start; editor.size=MIN(editor.total,G_GUINT64_CONSTANT(2147483648)/disk->sector);
     }
     Filesystem *rename_fs=mode==RENAME?partition_filesystem(part):NULL;
-    const char *titles[]={"New partition","Resize new partition","Resize partition","Format partition",rename_fs?"Change volume label":"Rename GPT partition"};
+    const char *titles[]={tr("New partition"),"Resize new partition","Resize partition","Format partition",rename_fs?"Change volume label":"Rename GPT partition"};
     char *target=part?part_path(disk,part):g_strdup("");
     char *name=mode==GROW?part_title(part):NULL;
-    char *dialog_title=name?g_strdup_printf("Resize %s",name):g_strdup(titles[mode]); g_free(name);
-    editor.dialog=make_dialog(app,dialog_title,mode<=GROW?640:500,mode==FORMAT?"Add format to plan":"Add to plan"); g_free(dialog_title);
+    char *dialog_title=name?g_strdup_printf(tr("Resize %s"),name):g_strdup(titles[mode]); g_free(name);
+    editor.dialog=make_dialog(app,dialog_title,mode<=GROW?640:500,mode==FORMAT?tr("Add format to plan"):tr("Add to plan")); g_free(dialog_title);
     GtkWidget *content=g_object_get_data(G_OBJECT(editor.dialog),"body");
     if (mode==FORMAT)
     {
         GtkWidget *warning=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,12), *text=gtk_box_new(GTK_ORIENTATION_VERTICAL,4); style(warning,"format-warning");
         GtkWidget *symbol=image("triangle-exclamation",17); gtk_widget_set_valign(symbol,GTK_ALIGN_START); gtk_box_pack_start(GTK_BOX(warning),symbol,FALSE,FALSE,0);
-        char *description=g_strdup_printf("All files on %s will be erased.",target);
+        char *description=g_strdup_printf(tr("All files on %s will be erased."),target);
         GtkWidget *title=label(description,NULL); gtk_label_set_line_wrap(GTK_LABEL(title),TRUE); gtk_label_set_max_width_chars(GTK_LABEL(title),42); g_free(description);
-        gtk_box_pack_start(GTK_BOX(text),title,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(text),label("The other partitions will be kept.","format-note"),FALSE,FALSE,0);
+        gtk_box_pack_start(GTK_BOX(text),title,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(text),label(tr("The other partitions will be kept."),"format-note"),FALSE,FALSE,0);
         gtk_box_pack_start(GTK_BOX(warning),text,TRUE,TRUE,0); gtk_box_pack_start(GTK_BOX(content),warning,FALSE,FALSE,0);
     }
     g_free(target);
     if (mode<=GROW)
     {
         GtkWidget *summary=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,20); style(summary,"placement-summary");
-        gtk_box_pack_start(GTK_BOX(summary),label(mode==GROW?"Grow into the available space":"Choose your partition size",NULL),TRUE,TRUE,0);
+        gtk_box_pack_start(GTK_BOX(summary),label(mode==GROW?tr("Grow into the available space"):tr("Choose your partition size"),NULL),TRUE,TRUE,0);
         editor.capacity=label("","capacity"); style(editor.capacity,"editor-capacity"); gtk_box_pack_end(GTK_BOX(summary),editor.capacity,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(content),summary,FALSE,FALSE,0);
         editor.area=gtk_drawing_area_new(); gtk_widget_set_size_request(editor.area,580,104); gtk_widget_set_can_focus(editor.area,TRUE);
         const char *glyph=mode==GROW?"/org/slax/partition-manager/icons/up-right-and-down-left-from-center.svg":"/org/slax/partition-manager/icons/hard-drive.svg";
@@ -908,24 +909,24 @@ static void edit_partition(App *app, EditMode mode)
         g_signal_connect(editor.area,"button-release-event",G_CALLBACK(editor_release),&editor);
         g_signal_connect(editor.area,"key-press-event",G_CALLBACK(editor_key),&editor);
         gtk_box_pack_start(GTK_BOX(content),editor.area,FALSE,FALSE,0);
-        GtkWidget *legend=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,10); style(legend,"placement-legend"); gtk_box_pack_start(GTK_BOX(legend),label("Unallocated space",NULL),TRUE,TRUE,0);
-        GtkWidget *all=gtk_button_new_with_label("Use all space"); style(all,"link-button");
+        GtkWidget *legend=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,10); style(legend,"placement-legend"); gtk_box_pack_start(GTK_BOX(legend),label(tr("Unallocated space"),NULL),TRUE,TRUE,0);
+        GtkWidget *all=gtk_button_new_with_label(tr("Use all space")); style(all,"link-button");
         g_signal_connect(all,"clicked",G_CALLBACK(editor_all),&editor); gtk_box_pack_end(GTK_BOX(legend),all,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(content),legend,FALSE,FALSE,0); editor_update(&editor);
-        GtkWidget *instruction=label(mode==GROW?"Drag the right edge to grow. The start stays fixed.":"Drag either edge to resize. Drag the middle to move.","drag-instruction"); gtk_label_set_xalign(GTK_LABEL(instruction),.5); gtk_box_pack_start(GTK_BOX(content),instruction,FALSE,FALSE,0);
+        GtkWidget *instruction=label(mode==GROW?tr("Drag the right edge to grow. The start stays fixed."):tr("Drag either edge to resize. Drag the middle to move."),"drag-instruction"); gtk_label_set_xalign(GTK_LABEL(instruction),.5); gtk_box_pack_start(GTK_BOX(content),instruction,FALSE,FALSE,0);
     }
     if (mode==CREATE || mode==ADJUST || mode==FORMAT)
     {
-        GtkWidget *fs_label=label("Filesystem","field-label"); style(fs_label,"field-next"); gtk_box_pack_start(GTK_BOX(content),fs_label,FALSE,FALSE,0);
+        GtkWidget *fs_label=label(tr("Filesystem"),"field-label"); style(fs_label,"field-next"); gtk_box_pack_start(GTK_BOX(content),fs_label,FALSE,FALSE,0);
         const char *current="ext4";
         if (part) current=*part->format?part->format:part->fs;
         editor.fs=filesystem_combo(current,mode!=FORMAT);
         gtk_box_pack_start(GTK_BOX(content),editor.fs,FALSE,FALSE,0);
-        gtk_box_pack_start(GTK_BOX(content),label(mode==FORMAT?"Formatting creates an empty filesystem.":"Choose a filesystem to make the new partition ready for your files.","form-hint"),FALSE,FALSE,0);
+        gtk_box_pack_start(GTK_BOX(content),label(mode==FORMAT?tr("Formatting creates an empty filesystem."):tr("Choose a filesystem to make the new partition ready for your files."),"form-hint"),FALSE,FALSE,0);
     }
     if (mode!=GROW)
     {
         editor.name_row=gtk_box_new(GTK_ORIENTATION_VERTICAL,6);
-        editor.name_caption=label(rename_fs?"Volume label":"GPT partition name","field-label");
+        editor.name_caption=label(rename_fs?tr("Volume label"):tr("GPT partition name"),"field-label");
         editor.name=gtk_entry_new();
         gboolean volume=rename_fs || mode==FORMAT || (part && *part->format);
         gtk_entry_set_text(GTK_ENTRY(editor.name),part?(volume?part->fslabel:part->name):"");
@@ -938,8 +939,8 @@ static void edit_partition(App *app, EditMode mode)
     {
         GtkWidget *result=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,12), *text=gtk_box_new(GTK_ORIENTATION_VERTICAL,4); style(result,"growth-result");
         GtkWidget *check=image("check",18); gtk_widget_set_valign(check,GTK_ALIGN_START); gtk_box_pack_start(GTK_BOX(result),check,FALSE,FALSE,0);
-        char *summary=*part->fs?g_strdup_printf("%s will grow with the partition.",fs_name(part)):g_strdup("The unformatted partition will grow."); gtk_box_pack_start(GTK_BOX(text),label(summary,NULL),FALSE,FALSE,0); g_free(summary);
-        GtkWidget *note=label("Your files stay in place. Existing partitions are never moved.","growth-note"); gtk_label_set_line_wrap(GTK_LABEL(note),TRUE); gtk_box_pack_start(GTK_BOX(text),note,FALSE,FALSE,0);
+        char *summary=*part->fs?g_strdup_printf(tr("%s will grow with the partition."),fs_name(part)):g_strdup(tr("The unformatted partition will grow.")); gtk_box_pack_start(GTK_BOX(text),label(summary,NULL),FALSE,FALSE,0); g_free(summary);
+        GtkWidget *note=label(tr("Your files stay in place. Existing partitions are never moved."),"growth-note"); gtk_label_set_line_wrap(GTK_LABEL(note),TRUE); gtk_box_pack_start(GTK_BOX(text),note,FALSE,FALSE,0);
         gtk_box_pack_start(GTK_BOX(result),text,TRUE,TRUE,0); gtk_box_pack_start(GTK_BOX(content),result,FALSE,FALSE,0);
     }
     gtk_widget_show_all(editor.dialog);
@@ -987,7 +988,7 @@ static void edit_partition(App *app, EditMode mode)
 /* File exports are explicit and preserve the exact script used by the backend. */
 static void save_layout(App *app)
 {
-    GtkWidget *dialog=gtk_file_chooser_dialog_new("Save partition layout",GTK_WINDOW(app->window),GTK_FILE_CHOOSER_ACTION_SAVE,"Cancel",GTK_RESPONSE_CANCEL,"Save",GTK_RESPONSE_ACCEPT,NULL);
+    GtkWidget *dialog=gtk_file_chooser_dialog_new(tr("Save partition layout"),GTK_WINDOW(app->window),GTK_FILE_CHOOSER_ACTION_SAVE,tr("Cancel"),GTK_RESPONSE_CANCEL,tr("Save"),GTK_RESPONSE_ACCEPT,NULL);
     g_object_set_data(G_OBJECT(dialog),"disk",app->disks->pdata[app->active]);
     gtk_file_chooser_set_current_name(GTK_FILE_CHOOSER(dialog),"layout.sfdisk"); gtk_file_chooser_set_do_overwrite_confirmation(GTK_FILE_CHOOSER(dialog),TRUE);
     if (gtk_dialog_run(GTK_DIALOG(dialog))==GTK_RESPONSE_ACCEPT)
@@ -1078,14 +1079,14 @@ static void review_done(GObject *source, GAsyncResult *result, gpointer data)
         gtk_style_context_remove_class(context,"disk-checking");
         gboolean busy=review->usage&PLAN_IN_USE, offline_label=review->usage&PLAN_LABEL_UNMOUNT;
         style(review->feedback,error || busy?"in-use-warning":"disk-ready");
-        const char *text="The planned changes are ready to apply.";
-        if (offline_label) text="Unmount the filesystem before changing its volume label.";
-        else if (busy) text="The plan affects a device in use. Applying changes can damage data or require a restart.";
+        const char *text=tr("The planned changes are ready to apply.");
+        if (offline_label) text=tr("Unmount the filesystem before changing its volume label.");
+        else if (busy) text=tr("The plan affects a device in use. Applying changes can damage data or require a restart.");
         char *detail=g_strdup_printf("%s%s%s",error?error->message:text,job->log->len?"\n\n":"",job->log->str);
         gtk_label_set_text(GTK_LABEL(review->status),detail); g_free(detail);
         gtk_spinner_stop(GTK_SPINNER(review->spinner)); gtk_widget_hide(review->spinner);
         gtk_widget_set_visible(review->ack,review->ready && busy && !offline_label);
-        gtk_button_set_label(GTK_BUTTON(review->unmount),error?"Check again":"Unmount affected partitions");
+        gtk_button_set_label(GTK_BUTTON(review->unmount),error?tr("Check again"):tr("Unmount affected partitions"));
         gtk_widget_set_visible(review->unmount,error || ((review->usage&PLAN_MOUNTED) && !app->readonly)); gtk_widget_set_sensitive(review->unmount,TRUE);
         gtk_widget_set_sensitive(review->apply,review_can_apply(review));
         review_size(review);
@@ -1107,7 +1108,7 @@ static void review_check(GtkButton *button, gpointer data)
     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(review->ack),FALSE); gtk_widget_hide(review->ack);
     gtk_widget_set_sensitive(review->apply,FALSE); gtk_widget_set_sensitive(review->unmount,FALSE);
     if (!button) gtk_widget_hide(review->unmount);
-    gtk_label_set_text(GTK_LABEL(review->status),job->type==UNMOUNT?"Unmounting partitions safely…":"Checking disk use…");
+    gtk_label_set_text(GTK_LABEL(review->status),job->type==UNMOUNT?tr("Unmounting partitions safely…"):tr("Checking disk use…"));
     GtkStyleContext *context=gtk_widget_get_style_context(review->feedback);
     gtk_style_context_remove_class(context,"in-use-warning"); gtk_style_context_remove_class(context,"disk-ready"); style(review->feedback,"disk-checking");
     gtk_widget_show(review->spinner); gtk_spinner_start(GTK_SPINNER(review->spinner));
@@ -1119,7 +1120,7 @@ static void review_check(GtkButton *button, gpointer data)
 /* Present the plan and require acknowledgement when it affects devices in use. */
 static void review(App *app)
 {
-    GtkWidget *dialog=make_dialog(app,"Review changes",680,"Apply changes"), *body=g_object_get_data(G_OBJECT(dialog),"body");
+    GtkWidget *dialog=make_dialog(app,tr("Review changes"),680,tr("Apply changes")), *body=g_object_get_data(G_OBJECT(dialog),"body");
     GtkWidget *apply=gtk_dialog_get_widget_for_response(GTK_DIALOG(dialog),GTK_RESPONSE_ACCEPT);
     gtk_widget_set_sensitive(apply,!app->readonly);
     GtkWidget *scroll=gtk_scrolled_window_new(NULL,NULL), *box=gtk_box_new(GTK_ORIENTATION_VERTICAL,16);
@@ -1141,12 +1142,13 @@ static void review(App *app)
     review->status=label("",NULL); gtk_label_set_line_wrap(GTK_LABEL(review->status),TRUE); gtk_label_set_max_width_chars(GTK_LABEL(review->status),70);
     review->feedback=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,12); gtk_box_pack_start(GTK_BOX(body),review->feedback,FALSE,FALSE,0);
     gtk_widget_set_hexpand(review->status,TRUE);
-    review->unmount=gtk_button_new_with_label("Unmount affected partitions"); g_object_set_data(G_OBJECT(review->unmount),"action","unmount");
+    review->unmount=gtk_button_new_with_label(tr("Unmount affected partitions")); g_object_set_data(G_OBJECT(review->unmount),"action","unmount");
     review->spinner=gtk_spinner_new(); gtk_widget_set_size_request(review->spinner,16,16); gtk_widget_set_valign(review->spinner,GTK_ALIGN_CENTER);
     gtk_box_pack_start(GTK_BOX(review->feedback),review->spinner,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(review->feedback),review->status,TRUE,TRUE,0);
     gtk_widget_set_halign(review->unmount,GTK_ALIGN_START); gtk_box_pack_start(GTK_BOX(body),review->unmount,FALSE,FALSE,0);
     g_signal_connect(review->unmount,"clicked",G_CALLBACK(review_check),review);
-    review->ack=gtk_check_button_new_with_label("I accept the risk of changing devices that are in use.");
+    review->ack=gtk_check_button_new_with_label(tr("I accept the risk of changing devices that are in use."));
+    gtk_label_set_line_wrap(GTK_LABEL(gtk_bin_get_child(GTK_BIN(review->ack))),TRUE);
     g_signal_connect(review->ack,"toggled",G_CALLBACK(acknowledge_busy),review); gtk_box_pack_start(GTK_BOX(body),review->ack,FALSE,FALSE,0);
     gtk_widget_show_all(gtk_bin_get_child(GTK_BIN(dialog))); gtk_widget_realize(dialog);
     review_check(NULL,review);
@@ -1162,7 +1164,7 @@ static void review(App *app)
 /* Properties use aligned metadata rows rather than an unstructured message box. */
 static void properties(App *app, Disk *disk)
 {
-    GtkWidget *dialog=make_dialog(app,"Disk properties",500,"Close"), *body=g_object_get_data(G_OBJECT(dialog),"body");
+    GtkWidget *dialog=make_dialog(app,tr("Disk properties"),500,tr("Close")), *body=g_object_get_data(G_OBJECT(dialog),"body");
     GtkWidget *cancel=gtk_dialog_get_widget_for_response(GTK_DIALOG(dialog),GTK_RESPONSE_CANCEL); gtk_widget_hide(cancel); gtk_widget_set_no_show_all(cancel,TRUE);
     GtkWidget *grid=gtk_grid_new(); gtk_grid_set_row_spacing(GTK_GRID(grid),14); gtk_grid_set_column_spacing(GTK_GRID(grid),24);
     char *size=format_size(disk->bytes), *sector=g_strdup_printf("%u bytes",disk->sector), *table=g_ascii_strup(disk->label,-1);
@@ -1180,9 +1182,9 @@ static void properties(App *app, Disk *disk)
 /* Discarding a plan never claims to undo operations already written to a disk. */
 static gboolean discard_plan(App *app, const char *accept)
 {
-    GtkWidget *dialog=make_dialog(app,"Discard pending changes?",500,accept), *body=g_object_get_data(G_OBJECT(dialog),"body");
-    gtk_button_set_label(GTK_BUTTON(gtk_dialog_get_widget_for_response(GTK_DIALOG(dialog),GTK_RESPONSE_CANCEL)),"Keep editing");
-    GtkWidget *text=label("The pending plan will be discarded. Your disks will remain unchanged.",NULL); gtk_label_set_line_wrap(GTK_LABEL(text),TRUE); gtk_label_set_max_width_chars(GTK_LABEL(text),50); gtk_box_pack_start(GTK_BOX(body),text,FALSE,FALSE,0);
+    GtkWidget *dialog=make_dialog(app,tr("Discard pending changes?"),500,accept), *body=g_object_get_data(G_OBJECT(dialog),"body");
+    gtk_button_set_label(GTK_BUTTON(gtk_dialog_get_widget_for_response(GTK_DIALOG(dialog),GTK_RESPONSE_CANCEL)),tr("Keep editing"));
+    GtkWidget *text=label(tr("The pending plan will be discarded. Your disks will remain unchanged."),NULL); gtk_label_set_line_wrap(GTK_LABEL(text),TRUE); gtk_label_set_max_width_chars(GTK_LABEL(text),50); gtk_box_pack_start(GTK_BOX(body),text,FALSE,FALSE,0);
     gtk_widget_show_all(dialog); int response=gtk_dialog_run(GTK_DIALOG(dialog)); gtk_widget_destroy(dialog); return response==GTK_RESPONSE_ACCEPT;
 }
 
@@ -1190,10 +1192,12 @@ static gboolean discard_plan(App *app, const char *accept)
 static void new_table_dialog(App *app)
 {
     Disk *disk=app->disks->pdata[app->active];
-    GtkWidget *dialog=make_dialog(app,"New partition table",500,"Add to plan");
+    GtkWidget *dialog=make_dialog(app,tr("New partition table"),500,tr("Add to plan"));
     GtkWidget *box=g_object_get_data(G_OBJECT(dialog),"body"), *combo=gtk_combo_box_text_new(); gtk_box_set_spacing(GTK_BOX(box),12);
-    gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(combo),"gpt","GPT — Modern systems"); gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(combo),"dos","MBR — Legacy systems"); gtk_combo_box_set_active(GTK_COMBO_BOX(combo),0);
-    gtk_box_pack_start(GTK_BOX(box),label("This replaces all existing partitions on the selected device.",NULL),FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(box),combo,FALSE,FALSE,0);
+    gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(combo),"gpt",tr("GPT — Modern systems")); gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(combo),"dos",tr("MBR — Legacy systems")); gtk_combo_box_set_active(GTK_COMBO_BOX(combo),0);
+    GtkWidget *warning=label(tr("This replaces all existing partitions on the selected device."),NULL);
+    gtk_label_set_line_wrap(GTK_LABEL(warning),TRUE); gtk_label_set_max_width_chars(GTK_LABEL(warning),55);
+    gtk_box_pack_start(GTK_BOX(box),warning,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(box),combo,FALSE,FALSE,0);
     gtk_widget_show_all(dialog);
     if (gtk_dialog_run(GTK_DIALOG(dialog))==GTK_RESPONSE_ACCEPT)
     {
@@ -1381,9 +1385,9 @@ static void job_done(GObject *source, GAsyncResult *result, gpointer data)
     {
         g_object_set_data(G_OBJECT(app->progress),"progress-bar",NULL); g_object_set_data(G_OBJECT(app->progress),"progress-label",NULL);
         gtk_widget_destroy(app->progress); app->progress=NULL;
-        const char *title=job->options.reboot_required?"Changes written — restart required":"Changes applied";
-        const char *note=job->options.reboot_required?"The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions.":"The requested disk and filesystem changes are complete.";
-        message(app,error?"Disk operations stopped":title,error?error->message:note,job->log->str);
+        const char *title=job->options.reboot_required?tr("Changes written — restart required"):tr("Changes applied");
+        const char *note=job->options.reboot_required?tr("The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."):tr("The requested disk and filesystem changes are complete.");
+        message(app,error?tr("Disk operations stopped"):title,error?error->message:note,job->log->str);
         g_ptr_array_set_size(app->disks,0); g_ptr_array_set_size(app->history,0);
         clear(app->sidebar); clear(app->rows); clear(app->details); gtk_widget_queue_draw(app->map);
         g_clear_error(&error); start_job(app,SCAN,FALSE); return;
@@ -1417,21 +1421,21 @@ static void launch_job(App *app, Job *job)
     JobType type=job->type;
     if (type==SCAN) gtk_stack_set_visible_child_name(GTK_STACK(app->content),"loading");
     app->working=TRUE; gtk_widget_set_sensitive(app->body,FALSE); gtk_widget_set_sensitive(app->undo,FALSE); gtk_widget_set_sensitive(app->review,FALSE);
-    const char *status="Reading disks…";
-    if (type==APPLY) status="Applying changes. Keep the disk connected…";
+    const char *status=tr("Reading disks…");
+    if (type==APPLY) status=tr("Applying changes. Keep the disk connected…");
     if (type==CHECK) status="Checking partition table…";
     gtk_widget_hide(app->status_icon); gtk_label_set_text(GTK_LABEL(app->status),status);
     if (type==APPLY)
     {
-        app->progress=make_dialog(app,"Applying changes",560,NULL);
+        app->progress=make_dialog(app,tr("Applying changes"),560,NULL);
         gtk_window_set_deletable(GTK_WINDOW(app->progress),FALSE);
         g_signal_connect(app->progress,"delete-event",G_CALLBACK(progress_close),NULL);
         gtk_header_bar_set_show_close_button(GTK_HEADER_BAR(gtk_window_get_titlebar(GTK_WINDOW(app->progress))),FALSE);
         GtkWidget *body=g_object_get_data(G_OBJECT(app->progress),"body");
-        GtkWidget *caption=label("Checking device",NULL), *bar=gtk_progress_bar_new(); gtk_progress_bar_set_show_text(GTK_PROGRESS_BAR(bar),TRUE);
+        GtkWidget *caption=label(tr("Checking device"),NULL), *bar=gtk_progress_bar_new(); gtk_progress_bar_set_show_text(GTK_PROGRESS_BAR(bar),TRUE);
         gtk_label_set_line_wrap(GTK_LABEL(caption),TRUE); gtk_box_set_spacing(GTK_BOX(body),16);
         gtk_box_pack_start(GTK_BOX(body),caption,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(body),bar,FALSE,FALSE,0);
-        gtk_box_pack_start(GTK_BOX(body),label("Keep the disk connected until the operation finishes.","muted"),FALSE,FALSE,0);
+        gtk_box_pack_start(GTK_BOX(body),label(tr("Keep the disk connected until the operation finishes."),"muted"),FALSE,FALSE,0);
         g_object_set_data(G_OBJECT(app->progress),"progress-label",caption); g_object_set_data(G_OBJECT(app->progress),"progress-bar",bar);
         gtk_widget_show_all(app->progress);
     }
@@ -1448,7 +1452,7 @@ static gboolean close_window(GtkWidget *widget, GdkEvent *event, gpointer data)
     for (guint i=0; i<app->disks->len; i++) pending|=disk_changed(app->disks->pdata[i]);
     if (pending)
     {
-        if (!discard_plan(app,"Discard and close")) return TRUE;
+        if (!discard_plan(app,tr("Discard and close"))) return TRUE;
     }
     gtk_main_quit(); return FALSE;
 }
@@ -1462,7 +1466,7 @@ int ui_run(int argc, char **argv, const char *only, gboolean readonly, gboolean 
     GtkCssProvider *css=gtk_css_provider_new(); gtk_css_provider_load_from_resource(css,"/org/slax/partition-manager/style.css");
     gtk_style_context_add_provider_for_screen(gdk_screen_get_default(),GTK_STYLE_PROVIDER(css),GTK_STYLE_PROVIDER_PRIORITY_APPLICATION); g_object_unref(css);
     app.window=gtk_window_new(GTK_WINDOW_TOPLEVEL); gtk_window_set_wmclass(GTK_WINDOW(app.window),"partition-manager","PartitionManager");
-    gtk_window_set_title(GTK_WINDOW(app.window),"Partition Manager"); gtk_window_set_default_size(GTK_WINDOW(app.window),999,666); gtk_window_set_position(GTK_WINDOW(app.window),GTK_WIN_POS_CENTER);
+    gtk_window_set_title(GTK_WINDOW(app.window),tr("Partition Manager")); gtk_window_set_default_size(GTK_WINDOW(app.window),999,666); gtk_window_set_position(GTK_WINDOW(app.window),GTK_WIN_POS_CENTER);
     GdkPixbuf *mark=gdk_pixbuf_new_from_resource_at_scale("/org/slax/partition-manager/app-icon.png",128,128,TRUE,NULL);
     gtk_window_set_default_icon(mark); g_clear_object(&mark); style(app.window,"partitions");
     app.size_group=gtk_size_group_new(GTK_SIZE_GROUP_HORIZONTAL);
@@ -1470,7 +1474,7 @@ int ui_run(int argc, char **argv, const char *only, gboolean readonly, gboolean 
     GtkWidget *brand=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,10);
     GdkPixbuf *brand_icon=gdk_pixbuf_new_from_resource_at_scale("/org/slax/partition-manager/app-icon.png",30,30,TRUE,NULL);
     gtk_box_pack_start(GTK_BOX(brand),gtk_image_new_from_pixbuf(brand_icon),FALSE,FALSE,0); g_object_unref(brand_icon);
-    gtk_box_pack_start(GTK_BOX(brand),label("Partition Manager","app-title"),FALSE,FALSE,0); gtk_widget_set_size_request(brand,160,-1); gtk_header_bar_pack_start(GTK_HEADER_BAR(header),brand);
+    gtk_box_pack_start(GTK_BOX(brand),label(tr("Partition Manager"),"app-title"),FALSE,FALSE,0); gtk_widget_set_size_request(brand,160,-1); gtk_header_bar_pack_start(GTK_HEADER_BAR(header),brand);
     GtkWidget *header_device=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,8); style(header_device,"title-center");
     app.header_icon=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,0); app.header_device=label("",NULL); ellipsize(app.header_device); gtk_widget_set_size_request(app.header_device,240,-1);
     gtk_box_pack_start(GTK_BOX(header_device),app.header_icon,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(header_device),app.header_device,FALSE,FALSE,0);
@@ -1479,40 +1483,40 @@ int ui_run(int argc, char **argv, const char *only, gboolean readonly, gboolean 
     app.body=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,0); gtk_box_pack_start(GTK_BOX(outer),app.body,TRUE,TRUE,0);
     GtkWidget *sidebar=gtk_box_new(GTK_ORIENTATION_VERTICAL,0); style(sidebar,"sidebar"); style(sidebar,"sidebar-inner"); gtk_widget_set_size_request(sidebar,206,-1);
     GtkWidget *side_heading=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,8); style(side_heading,"sidebar-label");
-    gtk_box_pack_start(GTK_BOX(side_heading),label("DEVICES",NULL),TRUE,TRUE,0);
-    GtkWidget *refresh=button(&app,NULL,"hard-drive","refresh"); style(refresh,"link-button"); gtk_widget_set_tooltip_text(refresh,"Refresh devices"); gtk_box_pack_end(GTK_BOX(side_heading),refresh,FALSE,FALSE,0);
+    gtk_box_pack_start(GTK_BOX(side_heading),label(tr("DEVICES"),NULL),TRUE,TRUE,0);
+    GtkWidget *refresh=button(&app,NULL,"hard-drive","refresh"); style(refresh,"link-button"); gtk_widget_set_tooltip_text(refresh,tr("Refresh devices")); gtk_box_pack_end(GTK_BOX(side_heading),refresh,FALSE,FALSE,0);
     gtk_box_pack_start(GTK_BOX(sidebar),side_heading,FALSE,FALSE,0);
     GtkWidget *side_scroll=gtk_scrolled_window_new(NULL,NULL); gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(side_scroll),GTK_POLICY_NEVER,GTK_POLICY_AUTOMATIC);
     app.sidebar=gtk_list_box_new(); style(app.sidebar,"device-list"); gtk_list_box_set_selection_mode(GTK_LIST_BOX(app.sidebar),GTK_SELECTION_SINGLE); gtk_container_add(GTK_CONTAINER(side_scroll),app.sidebar); gtk_box_pack_start(GTK_BOX(sidebar),side_scroll,TRUE,TRUE,0);
-    GtkWidget *footnote=label("Select a disk, then a partition or an unallocated area.","sidebar-footnote"); gtk_label_set_line_wrap(GTK_LABEL(footnote),TRUE); gtk_label_set_max_width_chars(GTK_LABEL(footnote),22); gtk_box_pack_start(GTK_BOX(sidebar),footnote,FALSE,FALSE,0);
+    GtkWidget *footnote=label(tr("Select a disk, then a partition or an unallocated area."),"sidebar-footnote"); gtk_label_set_line_wrap(GTK_LABEL(footnote),TRUE); gtk_label_set_max_width_chars(GTK_LABEL(footnote),22); gtk_box_pack_start(GTK_BOX(sidebar),footnote,FALSE,FALSE,0);
     gtk_box_pack_start(GTK_BOX(app.body),sidebar,FALSE,FALSE,0);
     app.content=gtk_stack_new(); gtk_box_pack_start(GTK_BOX(app.body),app.content,TRUE,TRUE,0);
     /* Discovery is asynchronous; reserve the empty result for a completed scan. */
     GtkWidget *loading=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,10); gtk_widget_set_halign(loading,GTK_ALIGN_CENTER); gtk_widget_set_valign(loading,GTK_ALIGN_CENTER);
     GtkWidget *scan_spinner=gtk_spinner_new(); gtk_widget_set_size_request(scan_spinner,24,24); gtk_spinner_start(GTK_SPINNER(scan_spinner));
-    gtk_box_pack_start(GTK_BOX(loading),scan_spinner,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(loading),label("Reading disks…","muted"),FALSE,FALSE,0);
+    gtk_box_pack_start(GTK_BOX(loading),scan_spinner,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(loading),label(tr("Reading disks…"),"muted"),FALSE,FALSE,0);
     gtk_stack_add_named(GTK_STACK(app.content),loading,"loading");
-    GtkWidget *empty=gtk_label_new("No disks were found."); style(empty,"muted"); gtk_stack_add_named(GTK_STACK(app.content),empty,"empty");
+    GtkWidget *empty=gtk_label_new(tr("No disks were found.")); style(empty,"muted"); gtk_stack_add_named(GTK_STACK(app.content),empty,"empty");
     GtkWidget *main_clip=gtk_scrolled_window_new(NULL,NULL); gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(main_clip),GTK_POLICY_NEVER,GTK_POLICY_EXTERNAL); gtk_stack_add_named(GTK_STACK(app.content),main_clip,"disk");
     GtkWidget *main=gtk_box_new(GTK_ORIENTATION_VERTICAL,0); style(main,"disk-main"); gtk_container_add(GTK_CONTAINER(main_clip),main);
     GtkWidget *heading=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,20), *titles=gtk_box_new(GTK_ORIENTATION_VERTICAL,6); style(heading,"disk-heading");
-    app.heading=label("Partition Manager","disk-title"); app.subtitle=label("Select a device to begin.","muted");
+    app.heading=label(tr("Partition Manager"),"disk-title"); app.subtitle=label(tr("Select a device to begin."),"muted");
     ellipsize(app.heading);
     gtk_box_pack_start(GTK_BOX(titles),app.heading,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(titles),app.subtitle,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(heading),titles,TRUE,TRUE,0);
     GtkWidget *tools=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,7); gtk_widget_set_valign(tools,GTK_ALIGN_CENTER);
-    gtk_box_pack_start(GTK_BOX(tools),button(&app,"Check","check","check"),FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(tools),button(&app,NULL,"circle-info","info"),FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(tools),button(&app,NULL,"floppy-disk","save"),FALSE,FALSE,0); gtk_box_pack_end(GTK_BOX(heading),tools,FALSE,FALSE,0);
+    gtk_box_pack_start(GTK_BOX(tools),button(&app,tr("Check"),"check","check"),FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(tools),button(&app,NULL,"circle-info","info"),FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(tools),button(&app,NULL,"floppy-disk","save"),FALSE,FALSE,0); gtk_box_pack_end(GTK_BOX(heading),tools,FALSE,FALSE,0);
     gtk_box_pack_start(GTK_BOX(main),heading,FALSE,FALSE,0); app.notice=gtk_box_new(GTK_ORIENTATION_VERTICAL,8); gtk_box_pack_start(GTK_BOX(main),app.notice,FALSE,FALSE,0);
     GtkWidget *toolbar=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,6); style(toolbar,"toolbar");
-    app.create=button(&app,"New partition","plus","create"); app.edit=button(&app,"Rename","pen-to-square","edit"); app.resize=button(&app,"Resize","up-right-and-down-left-from-center","resize"); app.format=button(&app,"Format","eraser","format"); app.remove=button(&app,NULL,"trash-can","delete");
+    app.create=button(&app,tr("New partition"),"plus","create"); app.edit=button(&app,tr("Rename"),"pen-to-square","edit"); app.resize=button(&app,tr("Resize"),"up-right-and-down-left-from-center","resize"); app.format=button(&app,tr("Format"),"eraser","format"); app.remove=button(&app,NULL,"trash-can","delete");
     gtk_box_pack_start(GTK_BOX(toolbar),app.create,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(toolbar),app.edit,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(toolbar),app.resize,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(toolbar),app.format,FALSE,FALSE,0);
     GtkWidget *divider=gtk_separator_new(GTK_ORIENTATION_VERTICAL); style(divider,"toolbar-divider"); gtk_box_pack_start(GTK_BOX(toolbar),divider,FALSE,FALSE,5);
-    gtk_box_pack_start(GTK_BOX(toolbar),app.remove,FALSE,FALSE,0); GtkWidget *new_table=button(&app,"New table…",NULL,"new-table"); style(new_table,"link-button"); gtk_box_pack_end(GTK_BOX(toolbar),new_table,FALSE,FALSE,0);
+    gtk_box_pack_start(GTK_BOX(toolbar),app.remove,FALSE,FALSE,0); GtkWidget *new_table=button(&app,tr("New table…"),NULL,"new-table"); style(new_table,"link-button"); gtk_box_pack_end(GTK_BOX(toolbar),new_table,FALSE,FALSE,0);
     gtk_box_pack_start(GTK_BOX(main),toolbar,FALSE,FALSE,0);
     app.map=gtk_drawing_area_new(); style(app.map,"disk-map"); gtk_widget_set_size_request(app.map,-1,68); gtk_widget_add_events(app.map,GDK_BUTTON_PRESS_MASK); gtk_box_pack_start(GTK_BOX(main),app.map,FALSE,FALSE,0);
     GtkWidget *map_caption=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,15); style(map_caption,"map-caption"); app.allocated=label("",NULL); app.available=label("","free-count"); gtk_box_pack_start(GTK_BOX(map_caption),app.allocated,TRUE,TRUE,0); gtk_box_pack_end(GTK_BOX(map_caption),app.available,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(main),map_caption,FALSE,FALSE,0);
     GtkWidget *editing=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,22), *column=gtk_box_new(GTK_ORIENTATION_VERTICAL,0);
     GtkWidget *table_header=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,12); style(table_header,"table-header");
-    GtkWidget *name_header=label("Partition",NULL), *fs_header=label("Filesystem",NULL), *size_header=label("Size",NULL); gtk_label_set_xalign(GTK_LABEL(size_header),1); gtk_widget_set_size_request(size_header,85,-1);
+    GtkWidget *name_header=label(tr("Partition"),NULL), *fs_header=label(tr("Filesystem"),NULL), *size_header=label(tr("Size"),NULL); gtk_label_set_xalign(GTK_LABEL(size_header),1); gtk_widget_set_size_request(size_header,85,-1);
     ellipsize(fs_header); gtk_size_group_add_widget(app.size_group,size_header);
     gtk_box_pack_start(GTK_BOX(table_header),table_columns(name_header,fs_header),TRUE,TRUE,0); gtk_box_pack_start(GTK_BOX(table_header),size_header,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(column),table_header,FALSE,FALSE,0);
     app.row_scroll=gtk_scrolled_window_new(NULL,NULL); gtk_scrolled_window_set_propagate_natural_height(GTK_SCROLLED_WINDOW(app.row_scroll),TRUE); gtk_scrolled_window_set_max_content_height(GTK_SCROLLED_WINDOW(app.row_scroll),342);
@@ -1522,8 +1526,8 @@ int ui_run(int argc, char **argv, const char *only, gboolean readonly, gboolean 
     app.details=gtk_box_new(GTK_ORIENTATION_VERTICAL,0); style(app.details,"details"); gtk_widget_set_size_request(app.details,238,-1); gtk_container_add(GTK_CONTAINER(details_clip),app.details); gtk_box_pack_start(GTK_BOX(editing),details_clip,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(main),editing,TRUE,TRUE,0);
     GtkWidget *footer=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,9); style(footer,"footer");
     app.status_icon=gtk_box_new(GTK_ORIENTATION_HORIZONTAL,0); gtk_box_pack_start(GTK_BOX(footer),app.status_icon,FALSE,FALSE,0);
-    app.spinner=gtk_spinner_new(); gtk_widget_set_size_request(app.spinner,17,17); gtk_box_pack_start(GTK_BOX(footer),app.spinner,FALSE,FALSE,0); app.status=label("Reading disks…","pending-status"); gtk_label_set_ellipsize(GTK_LABEL(app.status),PANGO_ELLIPSIZE_END); gtk_box_pack_start(GTK_BOX(footer),app.status,TRUE,TRUE,0);
-    app.undo=button(&app,"Undo","arrow-rotate-left","undo"); app.review=button(&app,"Review changes",NULL,"review"); style(app.review,"suggested-action");
+    app.spinner=gtk_spinner_new(); gtk_widget_set_size_request(app.spinner,17,17); gtk_box_pack_start(GTK_BOX(footer),app.spinner,FALSE,FALSE,0); app.status=label(tr("Reading disks…"),"pending-status"); gtk_label_set_ellipsize(GTK_LABEL(app.status),PANGO_ELLIPSIZE_END); gtk_box_pack_start(GTK_BOX(footer),app.status,TRUE,TRUE,0);
+    app.undo=button(&app,tr("Undo"),"arrow-rotate-left","undo"); app.review=button(&app,tr("Review changes"),NULL,"review"); style(app.review,"suggested-action");
     gtk_box_pack_start(GTK_BOX(footer),app.undo,FALSE,FALSE,0); gtk_box_pack_start(GTK_BOX(footer),app.review,FALSE,FALSE,0); gtk_box_pack_end(GTK_BOX(outer),footer,FALSE,FALSE,0);
     g_signal_connect(app.sidebar,"row-selected",G_CALLBACK(disk_selected),&app); g_signal_connect(app.rows,"row-selected",G_CALLBACK(row_selected),&app);
     g_signal_connect(app.rows,"row-activated",G_CALLBACK(row_activated),&app);

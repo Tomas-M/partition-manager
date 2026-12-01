@@ -1,6 +1,6 @@
 #define _XOPEN_SOURCE 700
 #include "partition-manager.h"
-#include <locale.h>
+#include "ui-language.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -8,8 +8,8 @@
 /* Keep the installed application native and allow an explicitly restricted device view. */
 int main(int argc, char **argv)
 {
-    setlocale(LC_ALL, "");
-    g_set_prgname("partition-manager"); g_set_application_name("Partition Manager");
+    init_translations();
+    g_set_prgname("partition-manager"); g_set_application_name(tr("Partition Manager"));
     g_setenv("PATH", "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", TRUE);
     char *device=NULL; gboolean readonly=FALSE, include_loop=FALSE;
     GOptionEntry options[]={

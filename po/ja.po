@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Partition Manager\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: Partition Manager contributors\n"
+"Language-Team: ja\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Partition Manager"
+msgstr "パーティション管理"
+
+msgid "DEVICES"
+msgstr "デバイス"
+
+msgid "Refresh devices"
+msgstr "デバイスを更新"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "ディスクを選び、パーティションか未割り当て領域を選びます。"
+
+msgid "Reading disks…"
+msgstr "ディスクを読み込み中…"
+
+msgid "No disks were found."
+msgstr "ディスクが見つかりません。"
+
+msgid "Select a device to begin."
+msgstr "デバイスを選択してください。"
+
+msgid "Check"
+msgstr "検査"
+
+msgid "New partition"
+msgstr "新規パーティション"
+
+msgid "Resize"
+msgstr "サイズ変更"
+
+msgid "Format"
+msgstr "フォーマット"
+
+msgid "New table…"
+msgstr "新規テーブル…"
+
+msgid "Partition"
+msgstr "パーティション"
+
+msgid "Filesystem"
+msgstr "ファイルシステム"
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Undo"
+msgstr "元に戻す"
+
+msgid "Review changes"
+msgstr "変更を確認"
+
+msgid "Apply changes"
+msgstr "変更を適用"
+
+msgid "Add to plan"
+msgstr "計画に追加"
+
+msgid "Use all space"
+msgstr "空き領域をすべて使用"
+
+msgid "Unmount affected partitions"
+msgstr "対象パーティションをアンマウント"
+
+msgid "Disk properties"
+msgstr "ディスクのプロパティ"
+
+msgid "New partition table"
+msgstr "新規パーティションテーブル"
+
+msgid "Save partition layout"
+msgstr "パーティション構成を保存"
+
+msgid "Checking device"
+msgstr "デバイスを検査中"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Rename"
+msgstr "名前を変更"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Refresh"
+msgstr "更新"
+
+#, c-format
+msgid "Partition %u"
+msgstr "パーティション %u"
+
+msgid "Whole-device filesystem"
+msgstr "デバイス全体のファイルシステム"
+
+msgid "Unformatted"
+msgstr "未フォーマット"
+
+msgid "Unallocated space"
+msgstr "未割り当て領域"
+
+msgid "GPT repair needed"
+msgstr "GPT の修復が必要"
+
+msgid "Missing partition table"
+msgstr "パーティションテーブルがありません"
+
+msgid "Repair layout"
+msgstr "レイアウトを修復"
+
+msgid "This device is read-only."
+msgstr "このデバイスは読み取り専用です。"
+
+msgid "Unaddressed space"
+msgstr "使用できない領域"
+
+msgid "Repair GPT to use this space."
+msgstr "この領域を使うには GPT を修復してください。"
+
+msgid "Available for a new partition"
+msgstr "新しいパーティションに使用可能"
+
+msgid "Create a partition table to add partitions."
+msgstr "パーティションを追加するにはテーブルを作成してください。"
+
+msgid "Unpartitioned"
+msgstr "パーティションなし"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "パーティション: %u · 割り当て済み: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "%s 未割り当て"
+
+msgid "Existing partitions stay in place."
+msgstr "既存のパーティションは移動しません。"
+
+msgid "Create a partition here to make room for your files."
+msgstr "ファイル用のパーティションをここに作成できます。"
+
+msgid "Device"
+msgstr "デバイス"
+
+msgid "Status"
+msgstr "状態"
+
+msgid "Not mounted"
+msgstr "未マウント"
+
+msgid "In use"
+msgstr "使用中"
+
+msgid "Mounted"
+msgstr "マウント済み"
+
+msgid "Will be created"
+msgstr "作成予定"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "ファイルシステム: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "変更待ちのデバイス: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "保留中の変更はありません。ディスクは変更されていません。"
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "読み取り専用です。変更を適用するには管理者として起動してください。"
+
+msgid "Resize new partition"
+msgstr "新しいパーティションのサイズを変更"
+
+msgid "Resize partition"
+msgstr "パーティションのサイズを変更"
+
+msgid "Format partition"
+msgstr "パーティションをフォーマット"
+
+msgid "Change volume label"
+msgstr "ボリュームラベルを変更"
+
+msgid "Rename GPT partition"
+msgstr "GPT パーティション名を変更"
+
+#, c-format
+msgid "Resize %s"
+msgstr "%s のサイズを変更"
+
+msgid "Add format to plan"
+msgstr "フォーマットを計画に追加"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "%s のファイルはすべて消去されます。"
+
+msgid "The other partitions will be kept."
+msgstr "他のパーティションは保持されます。"
+
+msgid "Grow into the available space"
+msgstr "空き領域まで拡張"
+
+msgid "Choose your partition size"
+msgstr "パーティションのサイズを選択"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "右端をドラッグすると拡張できます。開始位置は固定です。"
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "端をドラッグしてサイズを変更し、中央をドラッグして移動します。"
+
+msgid "Formatting creates an empty filesystem."
+msgstr "フォーマットすると空のファイルシステムが作成されます。"
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "新しいパーティションのファイルシステムを選択してください。"
+
+msgid "Volume label"
+msgstr "ボリュームラベル"
+
+msgid "GPT partition name"
+msgstr "GPT パーティション名"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s はパーティションとともに拡張されます。"
+
+msgid "The unformatted partition will grow."
+msgstr "未フォーマットのパーティションが拡張されます。"
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "ファイルと既存のパーティションは移動しません。"
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "使用中のデバイスを変更するリスクを承諾します。"
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "選択したデバイスの既存パーティションがすべて置き換えられます。"
+
+msgid "GPT — Modern systems"
+msgstr "GPT — 新しいシステム向け"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — 従来のシステム向け"
+
+msgid "Discard pending changes?"
+msgstr "保留中の変更を破棄しますか？"
+
+msgid "Keep editing"
+msgstr "編集を続ける"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "保留中の計画が破棄されます。ディスクは変更されません。"
+
+msgid "Discard and close"
+msgstr "破棄して閉じる"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "%s パーティションテーブルを作成します。既存のパーティションはすべて削除されます。\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "ディスク全体の容量を使えるように GPT を修復します。\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "パーティション %u（%s）を削除します。\n"
+
+msgid "Untitled"
+msgstr "名前なし"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "パーティション %u: %s（%s）を作成します。\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "パーティション %u を %s に拡張します。\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "パーティション %u の GPT 名を「%s」に変更します。\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "パーティション %u を %s でフォーマットします。このパーティションのファイルは消去されます。\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "%2$u のパーティション上の %1$s ファイルシステムを拡張します。\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "パーティション %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "%s のボリュームラベルを「%s」に設定します。\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "%s のボリュームラベルを消去します。\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "予定した変更を適用できます。"
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "ボリュームラベルを変更する前にファイルシステムをアンマウントしてください。"
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "使用中のデバイスが対象です。変更を適用するとデータが破損したり、再起動が必要になったりすることがあります。"
+
+msgid "Check again"
+msgstr "再確認"
+
+msgid "Unmounting partitions safely…"
+msgstr "パーティションを安全にアンマウント中…"
+
+msgid "Checking disk use…"
+msgstr "ディスクの使用状況を確認中…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "変更を適用中。ディスクを接続したままにしてください…"
+
+msgid "Applying changes"
+msgstr "変更を適用中"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "操作が終わるまでディスクを接続したままにしてください。"
+
+msgid "Changes written — restart required"
+msgstr "変更を書き込みました — 再起動が必要です"
+
+msgid "Changes applied"
+msgstr "変更を適用しました"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "ディスク上のレイアウトが変わりました。Linux は一部の古いパーティション情報を使用しています。変更したパーティションを使う前に再起動してください。"
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "ディスクとファイルシステムの変更が完了しました。"
+
+msgid "Disk operations stopped"
+msgstr "ディスク操作を停止しました"
+
+msgid "Backing up partition table"
+msgstr "パーティションテーブルをバックアップ中"
+
+msgid "Writing partition table"
+msgstr "パーティションテーブルを書き込み中"
+
+msgid "Verifying partition table"
+msgstr "パーティションテーブルを検証中"
+
+msgid "Changes complete"
+msgstr "変更完了"
+
+#, c-format
+msgid "Growing %s"
+msgstr "%s を拡張中"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "%s をフォーマット中"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "%s のボリュームラベルを変更中"

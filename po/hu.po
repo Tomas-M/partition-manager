@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Partition Manager\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: Partition Manager contributors\n"
+"Language-Team: hu\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Partition Manager"
+msgstr "Partíciókezelő"
+
+msgid "DEVICES"
+msgstr "ESZKÖZÖK"
+
+msgid "Refresh devices"
+msgstr "Eszközök frissítése"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "Válasszon lemezt, majd partíciót vagy lefoglalatlan területet."
+
+msgid "Reading disks…"
+msgstr "Lemezek beolvasása…"
+
+msgid "No disks were found."
+msgstr "Nem található lemez."
+
+msgid "Select a device to begin."
+msgstr "A kezdéshez válasszon eszközt."
+
+msgid "Check"
+msgstr "Ellenőrzés"
+
+msgid "New partition"
+msgstr "Új partíció"
+
+msgid "Resize"
+msgstr "Átméretezés"
+
+msgid "Format"
+msgstr "Formázás"
+
+msgid "New table…"
+msgstr "Új tábla…"
+
+msgid "Partition"
+msgstr "Partíció"
+
+msgid "Filesystem"
+msgstr "Fájlrendszer"
+
+msgid "Size"
+msgstr "Méret"
+
+msgid "Undo"
+msgstr "Visszavonás"
+
+msgid "Review changes"
+msgstr "Módosítások áttekintése"
+
+msgid "Apply changes"
+msgstr "Módosítások alkalmazása"
+
+msgid "Add to plan"
+msgstr "Hozzáadás a tervhez"
+
+msgid "Use all space"
+msgstr "Teljes terület használata"
+
+msgid "Unmount affected partitions"
+msgstr "Érintett partíciók leválasztása"
+
+msgid "Disk properties"
+msgstr "Lemez tulajdonságai"
+
+msgid "New partition table"
+msgstr "Új partíciós tábla"
+
+msgid "Save partition layout"
+msgstr "Partíciókiosztás mentése"
+
+msgid "Checking device"
+msgstr "Eszköz ellenőrzése"
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Close"
+msgstr "Bezárás"
+
+msgid "Save"
+msgstr "Mentés"
+
+msgid "Rename"
+msgstr "Átnevezés"
+
+msgid "Delete"
+msgstr "Törlés"
+
+msgid "Refresh"
+msgstr "Frissítés"
+
+#, c-format
+msgid "Partition %u"
+msgstr "%u. partíció"
+
+msgid "Whole-device filesystem"
+msgstr "Fájlrendszer a teljes eszközön"
+
+msgid "Unformatted"
+msgstr "Formázatlan"
+
+msgid "Unallocated space"
+msgstr "Lefoglalatlan terület"
+
+msgid "GPT repair needed"
+msgstr "GPT-javítás szükséges"
+
+msgid "Missing partition table"
+msgstr "Hiányzik a partíciós tábla"
+
+msgid "Repair layout"
+msgstr "Kiosztás javítása"
+
+msgid "This device is read-only."
+msgstr "Ez az eszköz csak olvasható."
+
+msgid "Unaddressed space"
+msgstr "Nem címezhető terület"
+
+msgid "Repair GPT to use this space."
+msgstr "A terület használatához javítsa a GPT-t."
+
+msgid "Available for a new partition"
+msgstr "Új partícióhoz elérhető"
+
+msgid "Create a partition table to add partitions."
+msgstr "A partíciók hozzáadásához hozzon létre partíciós táblát."
+
+msgid "Unpartitioned"
+msgstr "Nincs particionálva"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "Partíciók: %u · Lefoglalva: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "%s lefoglalatlan"
+
+msgid "Existing partitions stay in place."
+msgstr "A meglévő partíciók a helyükön maradnak."
+
+msgid "Create a partition here to make room for your files."
+msgstr "Hozzon létre itt partíciót a fájljaihoz."
+
+msgid "Device"
+msgstr "Eszköz"
+
+msgid "Status"
+msgstr "Állapot"
+
+msgid "Not mounted"
+msgstr "Nincs csatolva"
+
+msgid "In use"
+msgstr "Használatban"
+
+msgid "Mounted"
+msgstr "Csatolva"
+
+msgid "Will be created"
+msgstr "Létrejön"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "Fájlrendszer: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "Függő módosítással érintett eszközök: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "Nincs függő módosítás. A lemezek változatlanok."
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "Írásvédett munkamenet. A módosításokhoz futtassa rendszergazdaként."
+
+msgid "Resize new partition"
+msgstr "Új partíció átméretezése"
+
+msgid "Resize partition"
+msgstr "Partíció átméretezése"
+
+msgid "Format partition"
+msgstr "Partíció formázása"
+
+msgid "Change volume label"
+msgstr "Kötetcímke módosítása"
+
+msgid "Rename GPT partition"
+msgstr "GPT-partíció átnevezése"
+
+#, c-format
+msgid "Resize %s"
+msgstr "Átméretezés: %s"
+
+msgid "Add format to plan"
+msgstr "Formázás hozzáadása a tervhez"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "A(z) %s összes fájlja törlődik."
+
+msgid "The other partitions will be kept."
+msgstr "A többi partíció megmarad."
+
+msgid "Grow into the available space"
+msgstr "Bővítés a szabad területre"
+
+msgid "Choose your partition size"
+msgstr "Válasszon partícióméretet"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "Bővítéshez húzza a jobb szélt. A kezdőpont rögzített."
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "Méretezéshez húzza a szélt, mozgatáshoz a közepet."
+
+msgid "Formatting creates an empty filesystem."
+msgstr "A formázással üres fájlrendszer jön létre."
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "Válasszon fájlrendszert az új partícióhoz."
+
+msgid "Volume label"
+msgstr "Kötetcímke"
+
+msgid "GPT partition name"
+msgstr "GPT-partíció neve"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "A(z) %s a partícióval együtt nő."
+
+msgid "The unformatted partition will grow."
+msgstr "A formázatlan partíció nagyobb lesz."
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "A fájlok és a meglévő partíciók a helyükön maradnak."
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "Elfogadom a használatban lévő eszközök módosításának kockázatát."
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "Ez lecseréli a kijelölt eszköz összes meglévő partícióját."
+
+msgid "GPT — Modern systems"
+msgstr "GPT — Modern rendszerek"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — Régebbi rendszerek"
+
+msgid "Discard pending changes?"
+msgstr "Elveti a függő módosításokat?"
+
+msgid "Keep editing"
+msgstr "Szerkesztés folytatása"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "A terv elvész. A lemezek változatlanok maradnak."
+
+msgid "Discard and close"
+msgstr "Elvetés és bezárás"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "%s partíciós tábla létrehozása. Minden meglévő partíció törlődik.\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "A GPT javítása a lemez teljes kapacitásának használatához.\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "A(z) %u. partíció (%s) törlése.\n"
+
+msgid "Untitled"
+msgstr "Névtelen"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "A(z) %u. partíció létrehozása: %s (%s).\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "A(z) %u. partíció növelése %s méretűre.\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "A(z) %u. partíció GPT-nevének módosítása erre: „%s”.\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "A(z) %u. partíció formázása erre: %s. A partíció fájljai törlődnek.\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "A(z) %s fájlrendszer növelése a(z) %u. partíción.\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "%u. partíció"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "Kötetcímke beállítása itt: %s, erre: „%s”.\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "Kötetcímke törlése innen: %s.\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "A tervezett módosítások alkalmazhatók."
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "A kötetcímke módosítása előtt válassza le a fájlrendszert."
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "A terv használatban lévő eszközt érint. A módosítás adatkárral járhat vagy újraindítást igényelhet."
+
+msgid "Check again"
+msgstr "Újraellenőrzés"
+
+msgid "Unmounting partitions safely…"
+msgstr "Partíciók biztonságos leválasztása…"
+
+msgid "Checking disk use…"
+msgstr "Lemezhasználat ellenőrzése…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "Módosítások alkalmazása. A lemez maradjon csatlakoztatva…"
+
+msgid "Applying changes"
+msgstr "Módosítások alkalmazása"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "A művelet végéig ne húzza ki a lemezt."
+
+msgid "Changes written — restart required"
+msgstr "A módosítások kiírva — Újraindítás szükséges"
+
+msgid "Changes applied"
+msgstr "Módosítások alkalmazva"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "A lemez kiosztása változott. A Linux még használ régi partíciós bejegyzéseket. A módosított partíciók használata előtt indítsa újra a gépet."
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "A kért lemez- és fájlrendszer-módosítások elkészültek."
+
+msgid "Disk operations stopped"
+msgstr "A lemezműveletek leálltak"
+
+msgid "Backing up partition table"
+msgstr "Partíciós tábla mentése"
+
+msgid "Writing partition table"
+msgstr "Partíciós tábla írása"
+
+msgid "Verifying partition table"
+msgstr "Partíciós tábla ellenőrzése"
+
+msgid "Changes complete"
+msgstr "Módosítások kész"
+
+#, c-format
+msgid "Growing %s"
+msgstr "Bővítés: %s"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "Formázás: %s"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "Kötetcímke módosítása: %s"

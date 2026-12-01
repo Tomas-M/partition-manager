@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Partition Manager\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: Partition Manager contributors\n"
+"Language-Team: ca\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Partition Manager"
+msgstr "Gestor de particions"
+
+msgid "DEVICES"
+msgstr "DISPOSITIUS"
+
+msgid "Refresh devices"
+msgstr "Actualitza els dispositius"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "Tria un disc i després una partició o un espai sense assignar."
+
+msgid "Reading disks…"
+msgstr "Llegint els discs…"
+
+msgid "No disks were found."
+msgstr "No s'ha trobat cap disc."
+
+msgid "Select a device to begin."
+msgstr "Tria un dispositiu per començar."
+
+msgid "Check"
+msgstr "Comprova"
+
+msgid "New partition"
+msgstr "Partició nova"
+
+msgid "Resize"
+msgstr "Canvia la mida"
+
+msgid "Format"
+msgstr "Formata"
+
+msgid "New table…"
+msgstr "Taula nova…"
+
+msgid "Partition"
+msgstr "Partició"
+
+msgid "Filesystem"
+msgstr "Sistema de fitxers"
+
+msgid "Size"
+msgstr "Mida"
+
+msgid "Undo"
+msgstr "Desfés"
+
+msgid "Review changes"
+msgstr "Revisa els canvis"
+
+msgid "Apply changes"
+msgstr "Aplica els canvis"
+
+msgid "Add to plan"
+msgstr "Afegeix al pla"
+
+msgid "Use all space"
+msgstr "Fes servir tot l'espai"
+
+msgid "Unmount affected partitions"
+msgstr "Desmunta les particions afectades"
+
+msgid "Disk properties"
+msgstr "Propietats del disc"
+
+msgid "New partition table"
+msgstr "Taula de particions nova"
+
+msgid "Save partition layout"
+msgstr "Desa la disposició de les particions"
+
+msgid "Checking device"
+msgstr "Comprovant el dispositiu"
+
+msgid "Cancel"
+msgstr "Cancel·la"
+
+msgid "Close"
+msgstr "Tanca"
+
+msgid "Save"
+msgstr "Desa"
+
+msgid "Rename"
+msgstr "Canvia el nom"
+
+msgid "Delete"
+msgstr "Elimina"
+
+msgid "Refresh"
+msgstr "Actualitza"
+
+#, c-format
+msgid "Partition %u"
+msgstr "Partició %u"
+
+msgid "Whole-device filesystem"
+msgstr "Sistema de fitxers de tot el dispositiu"
+
+msgid "Unformatted"
+msgstr "Sense format"
+
+msgid "Unallocated space"
+msgstr "Espai sense assignar"
+
+msgid "GPT repair needed"
+msgstr "Cal reparar la GPT"
+
+msgid "Missing partition table"
+msgstr "Falta la taula de particions"
+
+msgid "Repair layout"
+msgstr "Repara la disposició"
+
+msgid "This device is read-only."
+msgstr "Aquest dispositiu és de només lectura."
+
+msgid "Unaddressed space"
+msgstr "Espai no accessible"
+
+msgid "Repair GPT to use this space."
+msgstr "Repara la GPT per utilitzar aquest espai."
+
+msgid "Available for a new partition"
+msgstr "Disponible per a una partició nova"
+
+msgid "Create a partition table to add partitions."
+msgstr "Crea una taula per afegir particions."
+
+msgid "Unpartitioned"
+msgstr "Sense particionar"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "Particions: %u · Assignat: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "%s sense assignar"
+
+msgid "Existing partitions stay in place."
+msgstr "Les particions existents es mantenen al seu lloc."
+
+msgid "Create a partition here to make room for your files."
+msgstr "Crea una partició aquí per emmagatzemar fitxers."
+
+msgid "Device"
+msgstr "Dispositiu"
+
+msgid "Status"
+msgstr "Estat"
+
+msgid "Not mounted"
+msgstr "No muntat"
+
+msgid "In use"
+msgstr "En ús"
+
+msgid "Mounted"
+msgstr "Muntat"
+
+msgid "Will be created"
+msgstr "Es crearà"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "Sistema de fitxers: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "Dispositius amb canvis pendents: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "No hi ha canvis pendents. Els discs no s'han modificat."
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "Sessió de només lectura. Executa l'aplicació com a administrador per aplicar canvis."
+
+msgid "Resize new partition"
+msgstr "Canvia la mida de la partició nova"
+
+msgid "Resize partition"
+msgstr "Canvia la mida de la partició"
+
+msgid "Format partition"
+msgstr "Formata la partició"
+
+msgid "Change volume label"
+msgstr "Canvia l'etiqueta del volum"
+
+msgid "Rename GPT partition"
+msgstr "Canvia el nom GPT"
+
+#, c-format
+msgid "Resize %s"
+msgstr "Canvia la mida de %s"
+
+msgid "Add format to plan"
+msgstr "Afegeix el format al pla"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "S'esborraran tots els fitxers de %s."
+
+msgid "The other partitions will be kept."
+msgstr "Es conservaran les altres particions."
+
+msgid "Grow into the available space"
+msgstr "Amplia a l'espai disponible"
+
+msgid "Choose your partition size"
+msgstr "Tria la mida de la partició"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "Arrossega la vora dreta per ampliar. L'inici no es mou."
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "Arrossega les vores per canviar la mida o el centre per moure."
+
+msgid "Formatting creates an empty filesystem."
+msgstr "El format crea un sistema de fitxers buit."
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "Tria un sistema de fitxers per a la partició nova."
+
+msgid "Volume label"
+msgstr "Etiqueta del volum"
+
+msgid "GPT partition name"
+msgstr "Nom GPT de la partició"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s creixerà amb la partició."
+
+msgid "The unformatted partition will grow."
+msgstr "S'ampliarà la partició sense format."
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "Els fitxers i les particions existents no es mouran."
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "Accepto el risc de modificar dispositius en ús."
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "Això substitueix totes les particions existents al dispositiu seleccionat."
+
+msgid "GPT — Modern systems"
+msgstr "GPT — Sistemes moderns"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — Sistemes antics"
+
+msgid "Discard pending changes?"
+msgstr "Descartar els canvis pendents?"
+
+msgid "Keep editing"
+msgstr "Continua editant"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "Es descartarà el pla pendent. Els discs es mantindran igual."
+
+msgid "Discard and close"
+msgstr "Descarta i tanca"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "Crea una taula de particions %s. S'eliminaran totes les particions existents.\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "Repara la GPT per utilitzar tota la capacitat del disc.\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "Elimina la partició %u (%s).\n"
+
+msgid "Untitled"
+msgstr "Sense títol"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "Crea la partició %u: %s (%s).\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "Amplia la partició %u a %s.\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "Canvia el nom GPT de la partició %u a «%s».\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "Formata la partició %u com a %s. S'esborraran els fitxers d'aquesta partició.\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "Amplia el sistema de fitxers %s de la partició %u.\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "partició %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "Posa l'etiqueta del volum %s a «%s».\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "Esborra l'etiqueta del volum %s.\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "El pla està llest per aplicar."
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "Desmunta el sistema de fitxers abans de canviar l'etiqueta del volum."
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "El pla afecta un dispositiu en ús. Aplicar-lo pot malmetre dades o requerir un reinici."
+
+msgid "Check again"
+msgstr "Comprova de nou"
+
+msgid "Unmounting partitions safely…"
+msgstr "Desmuntant particions amb seguretat…"
+
+msgid "Checking disk use…"
+msgstr "Comprovant l'ús dels discs…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "Aplicant els canvis. Mantén el disc connectat…"
+
+msgid "Applying changes"
+msgstr "Aplicant els canvis"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "Mantén el disc connectat fins que acabi l'operació."
+
+msgid "Changes written — restart required"
+msgstr "Canvis escrits — Cal reiniciar"
+
+msgid "Changes applied"
+msgstr "Canvis aplicats"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "La distribució al disc ha canviat. Linux encara usa algunes entrades anteriors. Reinicia abans d'usar les particions modificades."
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "S'han completat els canvis de disc i de sistema de fitxers."
+
+msgid "Disk operations stopped"
+msgstr "S'han aturat les operacions de disc"
+
+msgid "Backing up partition table"
+msgstr "Fent còpia de la taula de particions"
+
+msgid "Writing partition table"
+msgstr "Escrivint la taula de particions"
+
+msgid "Verifying partition table"
+msgstr "Verificant la taula de particions"
+
+msgid "Changes complete"
+msgstr "Canvis completats"
+
+#, c-format
+msgid "Growing %s"
+msgstr "Ampliant %s"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "Formatant %s"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "Canviant l'etiqueta de %s"

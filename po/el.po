@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Partition Manager\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: Partition Manager contributors\n"
+"Language-Team: el\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Partition Manager"
+msgstr "Διαχείριση κατατμήσεων"
+
+msgid "DEVICES"
+msgstr "ΣΥΣΚΕΥΕΣ"
+
+msgid "Refresh devices"
+msgstr "Ανανέωση συσκευών"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "Επιλέξτε δίσκο και μετά κατάτμηση ή μη εκχωρημένο χώρο."
+
+msgid "Reading disks…"
+msgstr "Ανάγνωση δίσκων…"
+
+msgid "No disks were found."
+msgstr "Δεν βρέθηκαν δίσκοι."
+
+msgid "Select a device to begin."
+msgstr "Επιλέξτε συσκευή για να ξεκινήσετε."
+
+msgid "Check"
+msgstr "Έλεγχος"
+
+msgid "New partition"
+msgstr "Νέα κατάτμηση"
+
+msgid "Resize"
+msgstr "Αλλαγή μεγέθους"
+
+msgid "Format"
+msgstr "Μορφοποίηση"
+
+msgid "New table…"
+msgstr "Νέος πίνακας…"
+
+msgid "Partition"
+msgstr "Κατάτμηση"
+
+msgid "Filesystem"
+msgstr "Σύστημα αρχείων"
+
+msgid "Size"
+msgstr "Μέγεθος"
+
+msgid "Undo"
+msgstr "Αναίρεση"
+
+msgid "Review changes"
+msgstr "Επισκόπηση αλλαγών"
+
+msgid "Apply changes"
+msgstr "Εφαρμογή αλλαγών"
+
+msgid "Add to plan"
+msgstr "Προσθήκη στο σχέδιο"
+
+msgid "Use all space"
+msgstr "Χρήση όλου του χώρου"
+
+msgid "Unmount affected partitions"
+msgstr "Αποπροσάρτηση σχετικών κατατμήσεων"
+
+msgid "Disk properties"
+msgstr "Ιδιότητες δίσκου"
+
+msgid "New partition table"
+msgstr "Νέος πίνακας κατατμήσεων"
+
+msgid "Save partition layout"
+msgstr "Αποθήκευση διάταξης κατατμήσεων"
+
+msgid "Checking device"
+msgstr "Έλεγχος συσκευής"
+
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+msgid "Close"
+msgstr "Κλείσιμο"
+
+msgid "Save"
+msgstr "Αποθήκευση"
+
+msgid "Rename"
+msgstr "Μετονομασία"
+
+msgid "Delete"
+msgstr "Διαγραφή"
+
+msgid "Refresh"
+msgstr "Ανανέωση"
+
+#, c-format
+msgid "Partition %u"
+msgstr "Κατάτμηση %u"
+
+msgid "Whole-device filesystem"
+msgstr "Σύστημα αρχείων σε όλη τη συσκευή"
+
+msgid "Unformatted"
+msgstr "Χωρίς μορφοποίηση"
+
+msgid "Unallocated space"
+msgstr "Μη εκχωρημένος χώρος"
+
+msgid "GPT repair needed"
+msgstr "Το GPT χρειάζεται επισκευή"
+
+msgid "Missing partition table"
+msgstr "Λείπει πίνακας κατατμήσεων"
+
+msgid "Repair layout"
+msgstr "Επισκευή διάταξης"
+
+msgid "This device is read-only."
+msgstr "Αυτή η συσκευή είναι μόνο για ανάγνωση."
+
+msgid "Unaddressed space"
+msgstr "Μη προσβάσιμος χώρος"
+
+msgid "Repair GPT to use this space."
+msgstr "Επισκευάστε το GPT για να χρησιμοποιήσετε αυτόν τον χώρο."
+
+msgid "Available for a new partition"
+msgstr "Διαθέσιμος για νέα κατάτμηση"
+
+msgid "Create a partition table to add partitions."
+msgstr "Δημιουργήστε πίνακα για να προσθέσετε κατατμήσεις."
+
+msgid "Unpartitioned"
+msgstr "Χωρίς κατατμήσεις"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "Κατατμήσεις: %u · Εκχωρημένα: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "%s μη εκχωρημένα"
+
+msgid "Existing partitions stay in place."
+msgstr "Οι υπάρχουσες κατατμήσεις μένουν στη θέση τους."
+
+msgid "Create a partition here to make room for your files."
+msgstr "Δημιουργήστε εδώ κατάτμηση για τα αρχεία σας."
+
+msgid "Device"
+msgstr "Συσκευή"
+
+msgid "Status"
+msgstr "Κατάσταση"
+
+msgid "Not mounted"
+msgstr "Χωρίς προσάρτηση"
+
+msgid "In use"
+msgstr "Σε χρήση"
+
+msgid "Mounted"
+msgstr "Προσαρτημένο"
+
+msgid "Will be created"
+msgstr "Θα δημιουργηθεί"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "Σύστημα αρχείων: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "Συσκευές με εκκρεμείς αλλαγές: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "Δεν εκκρεμούν αλλαγές. Οι δίσκοι σας δεν άλλαξαν."
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "Μόνο ανάγνωση. Εκτελέστε ως διαχειριστής για εφαρμογή αλλαγών."
+
+msgid "Resize new partition"
+msgstr "Αλλαγή μεγέθους νέας κατάτμησης"
+
+msgid "Resize partition"
+msgstr "Αλλαγή μεγέθους κατάτμησης"
+
+msgid "Format partition"
+msgstr "Μορφοποίηση κατάτμησης"
+
+msgid "Change volume label"
+msgstr "Αλλαγή ετικέτας τόμου"
+
+msgid "Rename GPT partition"
+msgstr "Μετονομασία κατάτμησης GPT"
+
+#, c-format
+msgid "Resize %s"
+msgstr "Αλλαγή μεγέθους του %s"
+
+msgid "Add format to plan"
+msgstr "Προσθήκη μορφοποίησης στο σχέδιο"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "Θα διαγραφούν όλα τα αρχεία στο %s."
+
+msgid "The other partitions will be kept."
+msgstr "Οι άλλες κατατμήσεις θα διατηρηθούν."
+
+msgid "Grow into the available space"
+msgstr "Επέκταση στον ελεύθερο χώρο"
+
+msgid "Choose your partition size"
+msgstr "Επιλέξτε μέγεθος κατάτμησης"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "Σύρετε τη δεξιά άκρη για επέκταση. Η αρχή μένει σταθερή."
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "Σύρετε άκρη για μέγεθος ή το κέντρο για μετακίνηση."
+
+msgid "Formatting creates an empty filesystem."
+msgstr "Η μορφοποίηση δημιουργεί κενό σύστημα αρχείων."
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "Επιλέξτε σύστημα αρχείων για τη νέα κατάτμηση."
+
+msgid "Volume label"
+msgstr "Ετικέτα τόμου"
+
+msgid "GPT partition name"
+msgstr "Όνομα κατάτμησης GPT"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "Το %s θα επεκταθεί μαζί με την κατάτμηση."
+
+msgid "The unformatted partition will grow."
+msgstr "Η αδιαμόρφωτη κατάτμηση θα επεκταθεί."
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "Τα αρχεία και οι υπάρχουσες κατατμήσεις μένουν στη θέση τους."
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "Αποδέχομαι τον κίνδυνο αλλαγής συσκευών που χρησιμοποιούνται."
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "Αντικαθίστανται όλες οι υπάρχουσες κατατμήσεις της επιλεγμένης συσκευής."
+
+msgid "GPT — Modern systems"
+msgstr "GPT — Σύγχρονα συστήματα"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — Παλαιά συστήματα"
+
+msgid "Discard pending changes?"
+msgstr "Να απορριφθούν οι εκκρεμείς αλλαγές;"
+
+msgid "Keep editing"
+msgstr "Συνέχεια επεξεργασίας"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "Το σχέδιο θα απορριφθεί. Οι δίσκοι θα μείνουν αμετάβλητοι."
+
+msgid "Discard and close"
+msgstr "Απόρριψη και κλείσιμο"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "Δημιουργία πίνακα κατατμήσεων %s. Θα καταργηθούν όλες οι υπάρχουσες κατατμήσεις.\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "Επισκευή GPT για χρήση όλης της χωρητικότητας του δίσκου.\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "Διαγραφή κατάτμησης %u (%s).\n"
+
+msgid "Untitled"
+msgstr "Χωρίς όνομα"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "Δημιουργία κατάτμησης %u: %s (%s).\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "Μεγέθυνση κατάτμησης %u σε %s.\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "Αλλαγή ονόματος GPT της κατάτμησης %u σε «%s».\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "Μορφοποίηση κατάτμησης %u ως %s. Τα αρχεία της θα διαγραφούν.\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "Μεγέθυνση του συστήματος αρχείων %s στην κατάτμηση %u.\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "κατάτμηση %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "Ορισμός ετικέτας τόμου στο %s σε «%s».\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "Εκκαθάριση ετικέτας τόμου στο %s.\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "Οι προγραμματισμένες αλλαγές είναι έτοιμες να εφαρμοστούν."
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "Αποπροσαρτήστε το σύστημα αρχείων πριν αλλάξετε την ετικέτα τόμου."
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "Το σχέδιο αφορά συσκευή σε χρήση. Η εφαρμογή μπορεί να βλάψει δεδομένα ή να χρειαστεί επανεκκίνηση."
+
+msgid "Check again"
+msgstr "Έλεγχος ξανά"
+
+msgid "Unmounting partitions safely…"
+msgstr "Ασφαλής αποπροσάρτηση κατατμήσεων…"
+
+msgid "Checking disk use…"
+msgstr "Έλεγχος χρήσης δίσκου…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "Εφαρμογή αλλαγών. Κρατήστε τον δίσκο συνδεδεμένο…"
+
+msgid "Applying changes"
+msgstr "Εφαρμογή αλλαγών"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "Κρατήστε τον δίσκο συνδεδεμένο ως το τέλος της λειτουργίας."
+
+msgid "Changes written — restart required"
+msgstr "Οι αλλαγές γράφτηκαν — Απαιτείται επανεκκίνηση"
+
+msgid "Changes applied"
+msgstr "Οι αλλαγές εφαρμόστηκαν"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "Η διάταξη στον δίσκο άλλαξε. Το Linux χρησιμοποιεί ακόμη ορισμένες παλιές καταχωρίσεις. Επανεκκινήστε πριν χρησιμοποιήσετε τις αλλαγμένες κατατμήσεις."
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "Οι αλλαγές δίσκων και συστημάτων αρχείων ολοκληρώθηκαν."
+
+msgid "Disk operations stopped"
+msgstr "Οι λειτουργίες δίσκου σταμάτησαν"
+
+msgid "Backing up partition table"
+msgstr "Αντίγραφο ασφαλείας πίνακα κατατμήσεων"
+
+msgid "Writing partition table"
+msgstr "Εγγραφή πίνακα κατατμήσεων"
+
+msgid "Verifying partition table"
+msgstr "Επαλήθευση πίνακα κατατμήσεων"
+
+msgid "Changes complete"
+msgstr "Ολοκλήρωση αλλαγών"
+
+#, c-format
+msgid "Growing %s"
+msgstr "Επέκταση %s"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "Μορφοποίηση %s"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "Αλλαγή ετικέτας τόμου στο %s"

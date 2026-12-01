@@ -1,4 +1,5 @@
 #include "partition-manager.h"
+#include "ui-language.h"
 #include <stdarg.h>
 #include <string.h>
 
@@ -286,30 +287,30 @@ char *format_size(guint64 bytes)
 char *plan_description(const Disk *disk)
 {
     GString *text=g_string_new(NULL);
-    if (disk->new_table) g_string_append_printf(text, "Create %s partition table. All existing partitions will be removed.\n", !strcmp(disk->label, "gpt")?"GPT":"MBR");
-    if (disk->repair) g_string_append(text, "Repair GPT to use the full disk capacity.\n");
+    if (disk->new_table) g_string_append_printf(text, tr("Create %s partition table. All existing partitions will be removed.\n"), !strcmp(disk->label, "gpt")?"GPT":"MBR");
+    if (disk->repair) g_string_append(text, tr("Repair GPT to use the full disk capacity.\n"));
     for (guint i=0; i<disk->base->len; i++)
     {
         Partition *part=disk->base->pdata[i];
         Partition *retained=find_part(disk->parts, part->number);
         const char *title=*part->fslabel?part->fslabel:*part->name?part->name:part->fs;
-        if (!disk->new_table && (!retained || retained->origin!=part->number)) g_string_append_printf(text, "Delete partition %u (%s).\n", part->number, title);
+        if (!disk->new_table && (!retained || retained->origin!=part->number)) g_string_append_printf(text, tr("Delete partition %u (%s).\n"), part->number, title);
     }
     for (guint i=0; i<disk->parts->len; i++)
     {
         Partition *part=disk->parts->pdata[i], *old=(!disk->new_table && part->origin)?find_part(disk->base, part->origin):NULL;
         char *size=format_size(part->size*disk->sector);
-        const char *title=*part->fslabel?part->fslabel:*part->name?part->name:"Untitled";
-        if (!old && part->number) g_string_append_printf(text, "Create partition %u: %s (%s).\n", part->number, title, size);
-        else if (old && part->size!=old->size) g_string_append_printf(text, "Grow partition %u to %s.\n", part->number, size);
-        if (old && strcmp(old->name, part->name)) g_string_append_printf(text, "Change GPT name of partition %u to “%s”.\n", part->number, part->name);
-        if (*part->format) g_string_append_printf(text, "Format partition %u as %s. Existing files on this partition will be erased.\n", part->number, part->format);
-        else if (part->grow) g_string_append_printf(text, "Grow the %s filesystem on partition %u.\n", part->fs, part->number);
+        const char *title=*part->fslabel?part->fslabel:*part->name?part->name:tr("Untitled");
+        if (!old && part->number) g_string_append_printf(text, tr("Create partition %u: %s (%s).\n"), part->number, title, size);
+        else if (old && part->size!=old->size) g_string_append_printf(text, tr("Grow partition %u to %s.\n"), part->number, size);
+        if (old && strcmp(old->name, part->name)) g_string_append_printf(text, tr("Change GPT name of partition %u to “%s”.\n"), part->number, part->name);
+        if (*part->format) g_string_append_printf(text, tr("Format partition %u as %s. Existing files on this partition will be erased.\n"), part->number, part->format);
+        else if (part->grow) g_string_append_printf(text, tr("Grow the %s filesystem on partition %u.\n"), part->fs, part->number);
         if (label_changed(disk,part) || (*part->format && *part->fslabel))
         {
-            char *target=part->number?g_strdup_printf("partition %u",part->number):g_strdup(disk->path);
-            if (*part->fslabel) g_string_append_printf(text, "Set volume label on %s to “%s”.\n",target,part->fslabel);
-            else g_string_append_printf(text, "Clear volume label on %s.\n",target);
+            char *target=part->number?g_strdup_printf(tr("partition %u"),part->number):g_strdup(disk->path);
+            if (*part->fslabel) g_string_append_printf(text, tr("Set volume label on %s to “%s”.\n"),target,part->fslabel);
+            else g_string_append_printf(text, tr("Clear volume label on %s.\n"),target);
             g_free(target);
         }
         g_free(size);

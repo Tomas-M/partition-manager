@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Partition Manager\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: Partition Manager contributors\n"
+"Language-Team: is\n"
+"Language: is\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n%10 != 1 || n%100 == 11);\n"
+
+msgid "Partition Manager"
+msgstr "Disksneiðastjóri"
+
+msgid "DEVICES"
+msgstr "TÆKI"
+
+msgid "Refresh devices"
+msgstr "Uppfæra tækjalista"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "Veldu disk og síðan disksneið eða óúthlutað pláss."
+
+msgid "Reading disks…"
+msgstr "Les diska…"
+
+msgid "No disks were found."
+msgstr "Engir diskar fundust."
+
+msgid "Select a device to begin."
+msgstr "Veldu tæki til að byrja."
+
+msgid "Check"
+msgstr "Athuga"
+
+msgid "New partition"
+msgstr "Ný disksneið"
+
+msgid "Resize"
+msgstr "Breyta stærð"
+
+msgid "Format"
+msgstr "Forsníða"
+
+msgid "New table…"
+msgstr "Ný tafla…"
+
+msgid "Partition"
+msgstr "Disksneið"
+
+msgid "Filesystem"
+msgstr "Skráakerfi"
+
+msgid "Size"
+msgstr "Stærð"
+
+msgid "Undo"
+msgstr "Afturkalla"
+
+msgid "Review changes"
+msgstr "Yfirfara breytingar"
+
+msgid "Apply changes"
+msgstr "Virkja breytingar"
+
+msgid "Add to plan"
+msgstr "Bæta við áætlun"
+
+msgid "Use all space"
+msgstr "Nota allt plássið"
+
+msgid "Unmount affected partitions"
+msgstr "Aftengja viðkomandi disksneiðar"
+
+msgid "Disk properties"
+msgstr "Eiginleikar disks"
+
+msgid "New partition table"
+msgstr "Ný sneiðatafla"
+
+msgid "Save partition layout"
+msgstr "Vista sneiðaskipan"
+
+msgid "Checking device"
+msgstr "Athuga tæki"
+
+msgid "Cancel"
+msgstr "Hætta við"
+
+msgid "Close"
+msgstr "Loka"
+
+msgid "Save"
+msgstr "Vista"
+
+msgid "Rename"
+msgstr "Endurnefna"
+
+msgid "Delete"
+msgstr "Eyða"
+
+msgid "Refresh"
+msgstr "Uppfæra"
+
+#, c-format
+msgid "Partition %u"
+msgstr "Disksneið %u"
+
+msgid "Whole-device filesystem"
+msgstr "Skráakerfi á öllu tækinu"
+
+msgid "Unformatted"
+msgstr "Óforsniðið"
+
+msgid "Unallocated space"
+msgstr "Óúthlutað pláss"
+
+msgid "GPT repair needed"
+msgstr "Gera þarf við GPT"
+
+msgid "Missing partition table"
+msgstr "Disksneiðatafla vantar"
+
+msgid "Repair layout"
+msgstr "Gera við sneiðaskipan"
+
+msgid "This device is read-only."
+msgstr "Þetta tæki er skrifvarið."
+
+msgid "Unaddressed space"
+msgstr "Óaðgengilegt pláss"
+
+msgid "Repair GPT to use this space."
+msgstr "Gerðu við GPT til að nota plássið."
+
+msgid "Available for a new partition"
+msgstr "Laust fyrir nýja disksneið"
+
+msgid "Create a partition table to add partitions."
+msgstr "Búðu til sneiðatöflu til að bæta við disksneiðum."
+
+msgid "Unpartitioned"
+msgstr "Ósneitt"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "Disksneiðar: %u · Úthlutað: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "%s óúthlutað"
+
+msgid "Existing partitions stay in place."
+msgstr "Núverandi disksneiðar verða áfram á sínum stað."
+
+msgid "Create a partition here to make room for your files."
+msgstr "Búðu til disksneið hér fyrir skrárnar þínar."
+
+msgid "Device"
+msgstr "Tæki"
+
+msgid "Status"
+msgstr "Staða"
+
+msgid "Not mounted"
+msgstr "Ekki tengt"
+
+msgid "In use"
+msgstr "Í notkun"
+
+msgid "Mounted"
+msgstr "Tengt"
+
+msgid "Will be created"
+msgstr "Verður búið til"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "Skráakerfi: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "Tæki með biðbreytingar: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "Engar breytingar í bið. Diskarnir eru óbreyttir."
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "Skrifvarin seta. Keyrðu sem stjórnandi til að beita breytingum."
+
+msgid "Resize new partition"
+msgstr "Breyta stærð nýrrar sneiðar"
+
+msgid "Resize partition"
+msgstr "Breyta stærð sneiðar"
+
+msgid "Format partition"
+msgstr "Forsníða disksneið"
+
+msgid "Change volume label"
+msgstr "Breyta heiti drifs"
+
+msgid "Rename GPT partition"
+msgstr "Endurnefna GPT-sneið"
+
+#, c-format
+msgid "Resize %s"
+msgstr "Breyta stærð %s"
+
+msgid "Add format to plan"
+msgstr "Bæta forsníðingu við áætlun"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "Öllum skrám á %s verður eytt."
+
+msgid "The other partitions will be kept."
+msgstr "Hinar disksneiðarnar haldast."
+
+msgid "Grow into the available space"
+msgstr "Stækka í laust pláss"
+
+msgid "Choose your partition size"
+msgstr "Veldu stærð disksneiðar"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "Dragðu hægri brún til að stækka. Upphafið helst fast."
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "Dragðu brún til að breyta stærð eða miðjuna til að færa."
+
+msgid "Formatting creates an empty filesystem."
+msgstr "Forsníðing býr til tómt skráakerfi."
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "Veldu skráakerfi fyrir nýju sneiðina."
+
+msgid "Volume label"
+msgstr "Heiti drifs"
+
+msgid "GPT partition name"
+msgstr "Heiti GPT-sneiðar"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s stækkar með sneiðinni."
+
+msgid "The unformatted partition will grow."
+msgstr "Óforsniðna disksneiðin stækkar."
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "Skrár og núverandi sneiðar haldast á sínum stað."
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "Ég samþykki áhættuna af breytingum á tækjum í notkun."
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "Þetta skiptir út öllum disksneiðum á valda tækinu."
+
+msgid "GPT — Modern systems"
+msgstr "GPT — Nýrri kerfi"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — Eldri kerfi"
+
+msgid "Discard pending changes?"
+msgstr "Henda breytingum í bið?"
+
+msgid "Keep editing"
+msgstr "Halda áfram að breyta"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "Áætluninni verður hent. Diskarnir haldast óbreyttir."
+
+msgid "Discard and close"
+msgstr "Henda og loka"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "Búa til %s-sneiðatöflu. Allar núverandi sneiðar verða fjarlægðar.\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "Gera við GPT til að nota allt pláss disksins.\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "Eyða disksneið %u (%s).\n"
+
+msgid "Untitled"
+msgstr "Ónefnt"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "Búa til disksneið %u: %s (%s).\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "Stækka disksneið %u í %s.\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "Breyta GPT-heiti disksneiðar %u í „%s“.\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "Forsníða disksneið %u sem %s. Skrám á sneiðinni verður eytt.\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "Stækka %s-skráakerfið á disksneið %u.\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "disksneið %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "Setja heiti drifs %s sem „%s“.\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "Hreinsa heiti drifs %s.\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "Fyrirhugaðar breytingar eru tilbúnar."
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "Aftengdu skráakerfið áður en heiti drifsins er breytt."
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "Áætlunin nær til tækis í notkun. Breytingar geta skemmt gögn eða krafist endurræsingar."
+
+msgid "Check again"
+msgstr "Athuga aftur"
+
+msgid "Unmounting partitions safely…"
+msgstr "Aftengi disksneiðar á öruggan hátt…"
+
+msgid "Checking disk use…"
+msgstr "Athuga disknotkun…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "Beiti breytingum. Hafðu diskinn tengdan…"
+
+msgid "Applying changes"
+msgstr "Beiti breytingum"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "Hafðu diskinn tengdan þar til aðgerð lýkur."
+
+msgid "Changes written — restart required"
+msgstr "Breytingar skrifaðar — Endurræsing nauðsynleg"
+
+msgid "Changes applied"
+msgstr "Breytingum beitt"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "Skipan disksins hefur breyst. Linux notar enn sumar eldri sneiðafærslur. Endurræstu áður en breyttar sneiðar eru notaðar."
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "Umbeðnum breytingum á diskum og skráakerfum er lokið."
+
+msgid "Disk operations stopped"
+msgstr "Diskaðgerðir stöðvaðar"
+
+msgid "Backing up partition table"
+msgstr "Tek afrit af sneiðatöflu"
+
+msgid "Writing partition table"
+msgstr "Skrifa sneiðatöflu"
+
+msgid "Verifying partition table"
+msgstr "Staðfesti sneiðatöflu"
+
+msgid "Changes complete"
+msgstr "Breytingum lokið"
+
+#, c-format
+msgid "Growing %s"
+msgstr "Stækka %s"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "Forsníða %s"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "Breyti heiti drifs %s"

@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Partition Manager\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: Partition Manager contributors\n"
+"Language-Team: cs\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+
+msgid "Partition Manager"
+msgstr "Správce oddílů"
+
+msgid "DEVICES"
+msgstr "ZAŘÍZENÍ"
+
+msgid "Refresh devices"
+msgstr "Znovu načíst zařízení"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "Vyberte disk a pak oddíl nebo volné místo."
+
+msgid "Reading disks…"
+msgstr "Načítání disků…"
+
+msgid "No disks were found."
+msgstr "Nenalezeny žádné disky."
+
+msgid "Select a device to begin."
+msgstr "Začněte výběrem zařízení."
+
+msgid "Check"
+msgstr "Zkontrolovat"
+
+msgid "New partition"
+msgstr "Nový oddíl"
+
+msgid "Resize"
+msgstr "Změnit velikost"
+
+msgid "Format"
+msgstr "Formátovat"
+
+msgid "New table…"
+msgstr "Nová tabulka…"
+
+msgid "Partition"
+msgstr "Oddíl"
+
+msgid "Filesystem"
+msgstr "Souborový systém"
+
+msgid "Size"
+msgstr "Velikost"
+
+msgid "Undo"
+msgstr "Zpět"
+
+msgid "Review changes"
+msgstr "Zkontrolovat změny"
+
+msgid "Apply changes"
+msgstr "Použít změny"
+
+msgid "Add to plan"
+msgstr "Přidat do plánu"
+
+msgid "Use all space"
+msgstr "Použít celé místo"
+
+msgid "Unmount affected partitions"
+msgstr "Odpojit dotčené oddíly"
+
+msgid "Disk properties"
+msgstr "Vlastnosti disku"
+
+msgid "New partition table"
+msgstr "Nová tabulka oddílů"
+
+msgid "Save partition layout"
+msgstr "Uložit rozložení oddílů"
+
+msgid "Checking device"
+msgstr "Kontrola zařízení"
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Close"
+msgstr "Zavřít"
+
+msgid "Save"
+msgstr "Uložit"
+
+msgid "Rename"
+msgstr "Přejmenovat"
+
+msgid "Delete"
+msgstr "Smazat"
+
+msgid "Refresh"
+msgstr "Obnovit"
+
+#, c-format
+msgid "Partition %u"
+msgstr "Oddíl %u"
+
+msgid "Whole-device filesystem"
+msgstr "Souborový systém na celém zařízení"
+
+msgid "Unformatted"
+msgstr "Neformátovaný"
+
+msgid "Unallocated space"
+msgstr "Nepřidělené místo"
+
+msgid "GPT repair needed"
+msgstr "Je nutné opravit GPT"
+
+msgid "Missing partition table"
+msgstr "Chybí tabulka oddílů"
+
+msgid "Repair layout"
+msgstr "Opravit rozložení"
+
+msgid "This device is read-only."
+msgstr "Zařízení je jen pro čtení."
+
+msgid "Unaddressed space"
+msgstr "Nedostupné místo"
+
+msgid "Repair GPT to use this space."
+msgstr "Opravte GPT, abyste mohli toto místo použít."
+
+msgid "Available for a new partition"
+msgstr "Místo pro nový oddíl"
+
+msgid "Create a partition table to add partitions."
+msgstr "Vytvořte tabulku oddílů, abyste mohli přidávat oddíly."
+
+msgid "Unpartitioned"
+msgstr "Bez oddílů"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "Oddíly: %u · Přiděleno: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "%s nepřiděleno"
+
+msgid "Existing partitions stay in place."
+msgstr "Stávající oddíly zůstanou na svém místě."
+
+msgid "Create a partition here to make room for your files."
+msgstr "Vytvořte zde oddíl pro své soubory."
+
+msgid "Device"
+msgstr "Zařízení"
+
+msgid "Status"
+msgstr "Stav"
+
+msgid "Not mounted"
+msgstr "Nepřipojený"
+
+msgid "In use"
+msgstr "Používá se"
+
+msgid "Mounted"
+msgstr "Připojený"
+
+msgid "Will be created"
+msgstr "Bude vytvořen"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "Souborový systém: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "Zařízení s čekajícími změnami: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "Žádné čekající změny. Disky se nezměnily."
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "Relace jen pro čtení. Chcete-li použít změny, spusťte aplikaci jako správce."
+
+msgid "Resize new partition"
+msgstr "Změnit velikost nového oddílu"
+
+msgid "Resize partition"
+msgstr "Změnit velikost oddílu"
+
+msgid "Format partition"
+msgstr "Naformátovat oddíl"
+
+msgid "Change volume label"
+msgstr "Změnit jmenovku svazku"
+
+msgid "Rename GPT partition"
+msgstr "Přejmenovat oddíl GPT"
+
+#, c-format
+msgid "Resize %s"
+msgstr "Změnit velikost %s"
+
+msgid "Add format to plan"
+msgstr "Přidat formátování do plánu"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "Všechny soubory na %s budou smazány."
+
+msgid "The other partitions will be kept."
+msgstr "Ostatní oddíly zůstanou zachovány."
+
+msgid "Grow into the available space"
+msgstr "Zvětšit do volného místa"
+
+msgid "Choose your partition size"
+msgstr "Zvolte velikost oddílu"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "Zvětšete tažením pravého okraje. Začátek zůstane na místě."
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "Táhněte okraj pro změnu velikosti nebo střed pro přesun."
+
+msgid "Formatting creates an empty filesystem."
+msgstr "Formátování vytvoří prázdný souborový systém."
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "Vyberte souborový systém pro nový oddíl."
+
+msgid "Volume label"
+msgstr "Jmenovka svazku"
+
+msgid "GPT partition name"
+msgstr "Název oddílu v GPT"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s se zvětší spolu s oddílem."
+
+msgid "The unformatted partition will grow."
+msgstr "Neformátovaný oddíl se zvětší."
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "Soubory i stávající oddíly zůstanou na svém místě."
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "Přijímám riziko úprav zařízení, která se používají."
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "Tím se nahradí všechny existující oddíly na vybraném zařízení."
+
+msgid "GPT — Modern systems"
+msgstr "GPT — Moderní systémy"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — Starší systémy"
+
+msgid "Discard pending changes?"
+msgstr "Zahodit čekající změny?"
+
+msgid "Keep editing"
+msgstr "Pokračovat v úpravách"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "Čekající plán se zahodí. Disky zůstanou beze změny."
+
+msgid "Discard and close"
+msgstr "Zahodit a zavřít"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "Vytvořit tabulku oddílů %s. Všechny stávající oddíly budou odstraněny.\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "Opravit GPT, aby se využila celá kapacita disku.\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "Odstranit oddíl %u (%s).\n"
+
+msgid "Untitled"
+msgstr "Bez názvu"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "Vytvořit oddíl %u: %s (%s).\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "Zvětšit oddíl %u na %s.\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "Změnit název GPT oddílu %u na „%s“.\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "Naformátovat oddíl %u na %s. Soubory na tomto oddílu budou smazány.\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "Zvětšit souborový systém %s na oddílu %u.\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "oddíl %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "Nastavit jmenovku svazku na %s na „%s“.\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "Odstranit jmenovku svazku na %s.\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "Naplánované změny lze použít."
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "Před změnou jmenovky svazku odpojte souborový systém."
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "Plán se týká používaného zařízení. Použití změn může poškodit data nebo vyžadovat restart."
+
+msgid "Check again"
+msgstr "Zkontrolovat znovu"
+
+msgid "Unmounting partitions safely…"
+msgstr "Bezpečné odpojování oddílů…"
+
+msgid "Checking disk use…"
+msgstr "Kontrola využití disků…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "Používání změn. Neodpojujte disk…"
+
+msgid "Applying changes"
+msgstr "Používání změn"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "Neodpojujte disk, dokud operace neskončí."
+
+msgid "Changes written — restart required"
+msgstr "Změny zapsány — Je nutný restart"
+
+msgid "Changes applied"
+msgstr "Změny byly použity"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "Rozložení na disku se změnilo. Linux stále používá některé staré záznamy oddílů. Před použitím změněných oddílů restartujte."
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "Požadované změny disků a souborových systémů jsou dokončené."
+
+msgid "Disk operations stopped"
+msgstr "Operace s disky byly zastaveny"
+
+msgid "Backing up partition table"
+msgstr "Zálohování tabulky oddílů"
+
+msgid "Writing partition table"
+msgstr "Zápis tabulky oddílů"
+
+msgid "Verifying partition table"
+msgstr "Ověřování tabulky oddílů"
+
+msgid "Changes complete"
+msgstr "Změny dokončeny"
+
+#, c-format
+msgid "Growing %s"
+msgstr "Zvětšování %s"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "Formátování %s"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "Změna jmenovky svazku na %s"

@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Partition Manager\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: Partition Manager contributors\n"
+"Language-Team: th\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Partition Manager"
+msgstr "ตัวจัดการพาร์ทิชัน"
+
+msgid "DEVICES"
+msgstr "อุปกรณ์"
+
+msgid "Refresh devices"
+msgstr "รีเฟรชอุปกรณ์"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "เลือกดิสก์ แล้วเลือกพาร์ทิชันหรือพื้นที่ยังไม่จัดสรร"
+
+msgid "Reading disks…"
+msgstr "กำลังอ่านดิสก์…"
+
+msgid "No disks were found."
+msgstr "ไม่พบดิสก์"
+
+msgid "Select a device to begin."
+msgstr "เลือกอุปกรณ์เพื่อเริ่ม"
+
+msgid "Check"
+msgstr "ตรวจ"
+
+msgid "New partition"
+msgstr "พาร์ทิชันใหม่"
+
+msgid "Resize"
+msgstr "ปรับขนาด"
+
+msgid "Format"
+msgstr "ฟอร์แมต"
+
+msgid "New table…"
+msgstr "ตารางใหม่…"
+
+msgid "Partition"
+msgstr "พาร์ทิชัน"
+
+msgid "Filesystem"
+msgstr "ระบบไฟล์"
+
+msgid "Size"
+msgstr "ขนาด"
+
+msgid "Undo"
+msgstr "เลิกทำ"
+
+msgid "Review changes"
+msgstr "ตรวจการเปลี่ยนแปลง"
+
+msgid "Apply changes"
+msgstr "ใช้การเปลี่ยนแปลง"
+
+msgid "Add to plan"
+msgstr "เพิ่มในแผน"
+
+msgid "Use all space"
+msgstr "ใช้พื้นที่ทั้งหมด"
+
+msgid "Unmount affected partitions"
+msgstr "เลิกเมานต์พาร์ทิชันที่เกี่ยวข้อง"
+
+msgid "Disk properties"
+msgstr "คุณสมบัติดิสก์"
+
+msgid "New partition table"
+msgstr "ตารางพาร์ทิชันใหม่"
+
+msgid "Save partition layout"
+msgstr "บันทึกผังพาร์ทิชัน"
+
+msgid "Checking device"
+msgstr "กำลังตรวจอุปกรณ์"
+
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+msgid "Close"
+msgstr "ปิด"
+
+msgid "Save"
+msgstr "บันทึก"
+
+msgid "Rename"
+msgstr "เปลี่ยนชื่อ"
+
+msgid "Delete"
+msgstr "ลบ"
+
+msgid "Refresh"
+msgstr "รีเฟรช"
+
+#, c-format
+msgid "Partition %u"
+msgstr "พาร์ทิชัน %u"
+
+msgid "Whole-device filesystem"
+msgstr "ระบบไฟล์ทั้งอุปกรณ์"
+
+msgid "Unformatted"
+msgstr "ยังไม่ได้ฟอร์แมต"
+
+msgid "Unallocated space"
+msgstr "พื้นที่ยังไม่จัดสรร"
+
+msgid "GPT repair needed"
+msgstr "ต้องซ่อม GPT"
+
+msgid "Missing partition table"
+msgstr "ไม่มีตารางพาร์ทิชัน"
+
+msgid "Repair layout"
+msgstr "ซ่อมเค้าโครง"
+
+msgid "This device is read-only."
+msgstr "อุปกรณ์นี้อ่านได้อย่างเดียว"
+
+msgid "Unaddressed space"
+msgstr "พื้นที่ที่เข้าถึงไม่ได้"
+
+msgid "Repair GPT to use this space."
+msgstr "ซ่อม GPT เพื่อใช้พื้นที่นี้"
+
+msgid "Available for a new partition"
+msgstr "พื้นที่สำหรับพาร์ทิชันใหม่"
+
+msgid "Create a partition table to add partitions."
+msgstr "สร้างตารางพาร์ทิชันก่อนเพิ่มพาร์ทิชัน"
+
+msgid "Unpartitioned"
+msgstr "ไม่มีพาร์ทิชัน"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "พาร์ทิชัน: %u · จัดสรรแล้ว: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "ยังไม่จัดสรร %s"
+
+msgid "Existing partitions stay in place."
+msgstr "พาร์ทิชันเดิมจะอยู่ที่เดิม"
+
+msgid "Create a partition here to make room for your files."
+msgstr "สร้างพาร์ทิชันที่นี่สำหรับไฟล์ของคุณ"
+
+msgid "Device"
+msgstr "อุปกรณ์"
+
+msgid "Status"
+msgstr "สถานะ"
+
+msgid "Not mounted"
+msgstr "ยังไม่ได้เมานต์"
+
+msgid "In use"
+msgstr "กำลังใช้งาน"
+
+msgid "Mounted"
+msgstr "เมานต์แล้ว"
+
+msgid "Will be created"
+msgstr "จะถูกสร้าง"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "ระบบไฟล์: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "อุปกรณ์ที่รอใช้การเปลี่ยนแปลง: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "ไม่มีการเปลี่ยนแปลงที่รอใช้ ดิสก์ยังคงเดิม"
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "เซสชันอ่านอย่างเดียว ให้เปิดในฐานะผู้ดูแลระบบเพื่อใช้การเปลี่ยนแปลง"
+
+msgid "Resize new partition"
+msgstr "ปรับขนาดพาร์ทิชันใหม่"
+
+msgid "Resize partition"
+msgstr "ปรับขนาดพาร์ทิชัน"
+
+msgid "Format partition"
+msgstr "ฟอร์แมตพาร์ทิชัน"
+
+msgid "Change volume label"
+msgstr "เปลี่ยนป้ายชื่อโวลุ่ม"
+
+msgid "Rename GPT partition"
+msgstr "เปลี่ยนชื่อพาร์ทิชัน GPT"
+
+#, c-format
+msgid "Resize %s"
+msgstr "ปรับขนาด %s"
+
+msgid "Add format to plan"
+msgstr "เพิ่มการฟอร์แมตในแผน"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "ไฟล์ทั้งหมดบน %s จะถูกลบ"
+
+msgid "The other partitions will be kept."
+msgstr "พาร์ทิชันอื่นจะคงเดิม"
+
+msgid "Grow into the available space"
+msgstr "ขยายไปยังพื้นที่ว่าง"
+
+msgid "Choose your partition size"
+msgstr "เลือกขนาดพาร์ทิชัน"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "ลากขอบขวาเพื่อขยาย จุดเริ่มต้นจะคงเดิม"
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "ลากขอบเพื่อปรับขนาด หรือลากตรงกลางเพื่อย้าย"
+
+msgid "Formatting creates an empty filesystem."
+msgstr "การฟอร์แมตจะสร้างระบบไฟล์ว่าง"
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "เลือกระบบไฟล์สำหรับพาร์ทิชันใหม่"
+
+msgid "Volume label"
+msgstr "ป้ายชื่อโวลุ่ม"
+
+msgid "GPT partition name"
+msgstr "ชื่อพาร์ทิชัน GPT"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s จะขยายพร้อมกับพาร์ทิชัน"
+
+msgid "The unformatted partition will grow."
+msgstr "พาร์ทิชันที่ยังไม่ได้ฟอร์แมตจะถูกขยาย"
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "ไฟล์และพาร์ทิชันเดิมจะอยู่ที่เดิม"
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "ฉันยอมรับความเสี่ยงจากการแก้ไขอุปกรณ์ที่กำลังใช้งาน"
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "การดำเนินการนี้จะแทนที่พาร์ทิชันเดิมทั้งหมดบนอุปกรณ์ที่เลือก"
+
+msgid "GPT — Modern systems"
+msgstr "GPT — ระบบรุ่นใหม่"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — ระบบรุ่นเก่า"
+
+msgid "Discard pending changes?"
+msgstr "ละทิ้งการเปลี่ยนแปลงที่รออยู่หรือไม่"
+
+msgid "Keep editing"
+msgstr "แก้ไขต่อ"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "ระบบจะละทิ้งแผน ดิสก์จะคงเดิม"
+
+msgid "Discard and close"
+msgstr "ละทิ้งและปิด"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "สร้างตารางพาร์ทิชัน %s พาร์ทิชันเดิมทั้งหมดจะถูกลบ\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "ซ่อม GPT เพื่อใช้ความจุดิสก์ทั้งหมด\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "ลบพาร์ทิชัน %u (%s)\n"
+
+msgid "Untitled"
+msgstr "ไม่มีชื่อ"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "สร้างพาร์ทิชัน %u: %s (%s)\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "ขยายพาร์ทิชัน %u เป็น %s\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "เปลี่ยนชื่อ GPT ของพาร์ทิชัน %u เป็น “%s”\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "ฟอร์แมตพาร์ทิชัน %u เป็น %s ไฟล์เดิมในพาร์ทิชันนี้จะถูกลบ\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "ขยายระบบไฟล์ %s บนพาร์ทิชัน %u\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "พาร์ทิชัน %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "ตั้งป้ายชื่อโวลุ่มบน %s เป็น “%s”\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "ล้างป้ายชื่อโวลุ่มบน %s\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "การเปลี่ยนแปลงตามแผนพร้อมให้ใช้"
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "ยกเลิกการเมานต์ระบบไฟล์ก่อนเปลี่ยนป้ายชื่อโวลุ่ม"
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "แผนมีผลต่ออุปกรณ์ที่กำลังใช้งาน การใช้อาจทำให้ข้อมูลเสียหายหรือต้องเริ่มใหม่"
+
+msgid "Check again"
+msgstr "ตรวจสอบอีกครั้ง"
+
+msgid "Unmounting partitions safely…"
+msgstr "กำลังยกเลิกการเมานต์พาร์ทิชันอย่างปลอดภัย…"
+
+msgid "Checking disk use…"
+msgstr "กำลังตรวจสอบการใช้งานดิสก์…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "กำลังใช้การเปลี่ยนแปลง อย่าถอดดิสก์…"
+
+msgid "Applying changes"
+msgstr "กำลังใช้การเปลี่ยนแปลง"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "เชื่อมต่อดิสก์ไว้จนกว่าการดำเนินการจะเสร็จ"
+
+msgid "Changes written — restart required"
+msgstr "เขียนการเปลี่ยนแปลงแล้ว — ต้องเริ่มใหม่"
+
+msgid "Changes applied"
+msgstr "ใช้การเปลี่ยนแปลงแล้ว"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "เค้าโครงบนดิสก์เปลี่ยนแล้ว Linux ยังใช้รายการพาร์ทิชันเดิมบางส่วน ให้เริ่มใหม่ก่อนใช้พาร์ทิชันที่เปลี่ยน"
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "การเปลี่ยนดิสก์และระบบไฟล์เสร็จแล้ว"
+
+msgid "Disk operations stopped"
+msgstr "หยุดการดำเนินการกับดิสก์"
+
+msgid "Backing up partition table"
+msgstr "กำลังสำรองตารางพาร์ทิชัน"
+
+msgid "Writing partition table"
+msgstr "กำลังเขียนตารางพาร์ทิชัน"
+
+msgid "Verifying partition table"
+msgstr "กำลังตรวจสอบตารางพาร์ทิชัน"
+
+msgid "Changes complete"
+msgstr "เปลี่ยนแปลงเสร็จสิ้น"
+
+#, c-format
+msgid "Growing %s"
+msgstr "กำลังขยาย %s"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "กำลังฟอร์แมต %s"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "กำลังเปลี่ยนป้ายชื่อโวลุ่มบน %s"

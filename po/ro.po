@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Partition Manager\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: Partition Manager contributors\n"
+"Language-Team: ro\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 0 || (n%100 > 0 && n%100 < 20) ? 1 : 2);\n"
+
+msgid "Partition Manager"
+msgstr "Gestionar de partiții"
+
+msgid "DEVICES"
+msgstr "DISPOZITIVE"
+
+msgid "Refresh devices"
+msgstr "Actualizează dispozitivele"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "Alege un disc, apoi o partiție sau un spațiu nealocat."
+
+msgid "Reading disks…"
+msgstr "Se citesc discurile…"
+
+msgid "No disks were found."
+msgstr "Nu s-au găsit discuri."
+
+msgid "Select a device to begin."
+msgstr "Alege un dispozitiv pentru a începe."
+
+msgid "Check"
+msgstr "Verifică"
+
+msgid "New partition"
+msgstr "Partiție nouă"
+
+msgid "Resize"
+msgstr "Redimensionează"
+
+msgid "Format"
+msgstr "Formatează"
+
+msgid "New table…"
+msgstr "Tabel nou…"
+
+msgid "Partition"
+msgstr "Partiție"
+
+msgid "Filesystem"
+msgstr "Sistem de fișiere"
+
+msgid "Size"
+msgstr "Dimensiune"
+
+msgid "Undo"
+msgstr "Anulează acțiunea"
+
+msgid "Review changes"
+msgstr "Verifică modificările"
+
+msgid "Apply changes"
+msgstr "Aplică modificările"
+
+msgid "Add to plan"
+msgstr "Adaugă la plan"
+
+msgid "Use all space"
+msgstr "Folosește tot spațiul"
+
+msgid "Unmount affected partitions"
+msgstr "Demontează partițiile afectate"
+
+msgid "Disk properties"
+msgstr "Proprietățile discului"
+
+msgid "New partition table"
+msgstr "Tabel de partiții nou"
+
+msgid "Save partition layout"
+msgstr "Salvează dispunerea partițiilor"
+
+msgid "Checking device"
+msgstr "Se verifică dispozitivul"
+
+msgid "Cancel"
+msgstr "Anulează"
+
+msgid "Close"
+msgstr "Închide"
+
+msgid "Save"
+msgstr "Salvează"
+
+msgid "Rename"
+msgstr "Redenumește"
+
+msgid "Delete"
+msgstr "Șterge"
+
+msgid "Refresh"
+msgstr "Reîmprospătează"
+
+#, c-format
+msgid "Partition %u"
+msgstr "Partiția %u"
+
+msgid "Whole-device filesystem"
+msgstr "Sistem de fișiere pe întregul dispozitiv"
+
+msgid "Unformatted"
+msgstr "Neformatat"
+
+msgid "Unallocated space"
+msgstr "Spațiu nealocat"
+
+msgid "GPT repair needed"
+msgstr "GPT trebuie reparat"
+
+msgid "Missing partition table"
+msgstr "Lipsește tabelul de partiții"
+
+msgid "Repair layout"
+msgstr "Repară dispunerea"
+
+msgid "This device is read-only."
+msgstr "Acest dispozitiv permite doar citirea."
+
+msgid "Unaddressed space"
+msgstr "Spațiu inaccesibil"
+
+msgid "Repair GPT to use this space."
+msgstr "Repară GPT pentru a folosi acest spațiu."
+
+msgid "Available for a new partition"
+msgstr "Disponibil pentru o partiție nouă"
+
+msgid "Create a partition table to add partitions."
+msgstr "Creează un tabel pentru a adăuga partiții."
+
+msgid "Unpartitioned"
+msgstr "Fără partiții"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "Partiții: %u · Alocat: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "%s nealocat"
+
+msgid "Existing partitions stay in place."
+msgstr "Partițiile existente rămân pe loc."
+
+msgid "Create a partition here to make room for your files."
+msgstr "Creează aici o partiție pentru fișiere."
+
+msgid "Device"
+msgstr "Dispozitiv"
+
+msgid "Status"
+msgstr "Stare"
+
+msgid "Not mounted"
+msgstr "Nemontat"
+
+msgid "In use"
+msgstr "În uz"
+
+msgid "Mounted"
+msgstr "Montat"
+
+msgid "Will be created"
+msgstr "Va fi creat"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "Sistem de fișiere: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "Dispozitive cu modificări în așteptare: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "Nu sunt modificări în așteptare. Discurile au rămas neschimbate."
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "Doar citire. Rulează ca administrator pentru a aplica modificările."
+
+msgid "Resize new partition"
+msgstr "Redimensionează partiția nouă"
+
+msgid "Resize partition"
+msgstr "Redimensionează partiția"
+
+msgid "Format partition"
+msgstr "Formatează partiția"
+
+msgid "Change volume label"
+msgstr "Schimbă eticheta volumului"
+
+msgid "Rename GPT partition"
+msgstr "Redenumește partiția GPT"
+
+#, c-format
+msgid "Resize %s"
+msgstr "Redimensionează %s"
+
+msgid "Add format to plan"
+msgstr "Adaugă formatarea la plan"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "Toate fișierele de pe %s vor fi șterse."
+
+msgid "The other partitions will be kept."
+msgstr "Celelalte partiții vor fi păstrate."
+
+msgid "Grow into the available space"
+msgstr "Extinde în spațiul liber"
+
+msgid "Choose your partition size"
+msgstr "Alege dimensiunea partiției"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "Trage de marginea dreaptă pentru extindere. Începutul rămâne fix."
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "Trage de margine pentru a redimensiona sau de centru pentru a muta."
+
+msgid "Formatting creates an empty filesystem."
+msgstr "Formatarea creează un sistem de fișiere gol."
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "Alege sistemul de fișiere al partiției noi."
+
+msgid "Volume label"
+msgstr "Etichetă volum"
+
+msgid "GPT partition name"
+msgstr "Numele partiției GPT"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s se va extinde odată cu partiția."
+
+msgid "The unformatted partition will grow."
+msgstr "Partiția neformatată va fi extinsă."
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "Fișierele și partițiile existente rămân pe loc."
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "Accept riscul modificării dispozitivelor aflate în uz."
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "Aceasta înlocuiește toate partițiile de pe dispozitivul selectat."
+
+msgid "GPT — Modern systems"
+msgstr "GPT — Sisteme moderne"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — Sisteme vechi"
+
+msgid "Discard pending changes?"
+msgstr "Renunți la modificările în așteptare?"
+
+msgid "Keep editing"
+msgstr "Continuă editarea"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "Planul va fi abandonat. Discurile rămân neschimbate."
+
+msgid "Discard and close"
+msgstr "Renunță și închide"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "Creează un tabel de partiții %s. Toate partițiile existente vor fi eliminate.\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "Repară GPT pentru a folosi întreaga capacitate a discului.\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "Șterge partiția %u (%s).\n"
+
+msgid "Untitled"
+msgstr "Fără nume"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "Creează partiția %u: %s (%s).\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "Extinde partiția %u la %s.\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "Redenumește în GPT partiția %u în „%s”.\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "Formatează partiția %u ca %s. Fișierele existente pe ea vor fi șterse.\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "Extinde sistemul de fișiere %s de pe partiția %u.\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "partiția %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "Schimbă eticheta volumului de pe %s în „%s”.\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "Șterge eticheta volumului de pe %s.\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "Modificările planificate sunt gata de aplicare."
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "Demontează sistemul de fișiere înainte de a schimba eticheta volumului."
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "Planul afectează un dispozitiv în uz. Aplicarea poate deteriora datele sau necesita repornire."
+
+msgid "Check again"
+msgstr "Verifică din nou"
+
+msgid "Unmounting partitions safely…"
+msgstr "Se demontează partițiile în siguranță…"
+
+msgid "Checking disk use…"
+msgstr "Se verifică utilizarea discurilor…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "Se aplică modificările. Lasă discul conectat…"
+
+msgid "Applying changes"
+msgstr "Se aplică modificările"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "Lasă discul conectat până se termină operația."
+
+msgid "Changes written — restart required"
+msgstr "Modificări scrise — E necesară repornirea"
+
+msgid "Changes applied"
+msgstr "Modificări aplicate"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "Dispunerea pe disc s-a schimbat. Linux încă folosește unele intrări vechi. Repornește înainte de a utiliza partițiile modificate."
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "Modificările de disc și de sistem de fișiere sunt finalizate."
+
+msgid "Disk operations stopped"
+msgstr "Operațiile pe disc au fost oprite"
+
+msgid "Backing up partition table"
+msgstr "Se salvează o copie a tabelului"
+
+msgid "Writing partition table"
+msgstr "Se scrie tabelul de partiții"
+
+msgid "Verifying partition table"
+msgstr "Se verifică tabelul de partiții"
+
+msgid "Changes complete"
+msgstr "Modificări finalizate"
+
+#, c-format
+msgid "Growing %s"
+msgstr "Se extinde %s"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "Se formatează %s"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "Se schimbă eticheta volumului pe %s"

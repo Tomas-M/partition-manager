@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Partition Manager\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: Partition Manager contributors\n"
+"Language-Team: lt\n"
+"Language: lt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10 == 1 && n%100 != 11 ? 0 : n%10 >= 2 && (n%100 < 10 || n%100 >= 20) ? 1 : 2);\n"
+
+msgid "Partition Manager"
+msgstr "Skirsnių tvarkytuvė"
+
+msgid "DEVICES"
+msgstr "ĮRENGINIAI"
+
+msgid "Refresh devices"
+msgstr "Atnaujinti įrenginius"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "Pasirinkite diską, tada skirsnį arba nepaskirstytą vietą."
+
+msgid "Reading disks…"
+msgstr "Skaitomi diskai…"
+
+msgid "No disks were found."
+msgstr "Diskų nerasta."
+
+msgid "Select a device to begin."
+msgstr "Norėdami pradėti, pasirinkite įrenginį."
+
+msgid "Check"
+msgstr "Tikrinti"
+
+msgid "New partition"
+msgstr "Naujas skirsnis"
+
+msgid "Resize"
+msgstr "Keisti dydį"
+
+msgid "Format"
+msgstr "Formatuoti"
+
+msgid "New table…"
+msgstr "Nauja lentelė…"
+
+msgid "Partition"
+msgstr "Skirsnis"
+
+msgid "Filesystem"
+msgstr "Failų sistema"
+
+msgid "Size"
+msgstr "Dydis"
+
+msgid "Undo"
+msgstr "Atšaukti veiksmą"
+
+msgid "Review changes"
+msgstr "Peržiūrėti pakeitimus"
+
+msgid "Apply changes"
+msgstr "Taikyti pakeitimus"
+
+msgid "Add to plan"
+msgstr "Įtraukti į planą"
+
+msgid "Use all space"
+msgstr "Naudoti visą vietą"
+
+msgid "Unmount affected partitions"
+msgstr "Atjungti susijusius skirsnius"
+
+msgid "Disk properties"
+msgstr "Disko savybės"
+
+msgid "New partition table"
+msgstr "Nauja skirsnių lentelė"
+
+msgid "Save partition layout"
+msgstr "Įrašyti skirsnių išdėstymą"
+
+msgid "Checking device"
+msgstr "Tikrinamas įrenginys"
+
+msgid "Cancel"
+msgstr "Atšaukti"
+
+msgid "Close"
+msgstr "Užverti"
+
+msgid "Save"
+msgstr "Įrašyti"
+
+msgid "Rename"
+msgstr "Pervadinti"
+
+msgid "Delete"
+msgstr "Pašalinti"
+
+msgid "Refresh"
+msgstr "Atnaujinti"
+
+#, c-format
+msgid "Partition %u"
+msgstr "Skirsnis %u"
+
+msgid "Whole-device filesystem"
+msgstr "Viso įrenginio failų sistema"
+
+msgid "Unformatted"
+msgstr "Neformatuota"
+
+msgid "Unallocated space"
+msgstr "Nepaskirstyta vieta"
+
+msgid "GPT repair needed"
+msgstr "Reikia taisyti GPT"
+
+msgid "Missing partition table"
+msgstr "Trūksta skirsnių lentelės"
+
+msgid "Repair layout"
+msgstr "Taisyti išdėstymą"
+
+msgid "This device is read-only."
+msgstr "Įrenginys skirtas tik skaityti."
+
+msgid "Unaddressed space"
+msgstr "Nepasiekiama vieta"
+
+msgid "Repair GPT to use this space."
+msgstr "Pataisykite GPT, kad galėtumėte naudoti šią vietą."
+
+msgid "Available for a new partition"
+msgstr "Vieta naujam skirsniui"
+
+msgid "Create a partition table to add partitions."
+msgstr "Sukurkite lentelę, kad galėtumėte pridėti skirsnių."
+
+msgid "Unpartitioned"
+msgstr "Be skirsnių"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "Skirsniai: %u · Paskirstyta: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "Nepaskirstyta: %s"
+
+msgid "Existing partitions stay in place."
+msgstr "Esami skirsniai lieka vietoje."
+
+msgid "Create a partition here to make room for your files."
+msgstr "Sukurkite čia skirsnį savo failams."
+
+msgid "Device"
+msgstr "Įrenginys"
+
+msgid "Status"
+msgstr "Būsena"
+
+msgid "Not mounted"
+msgstr "Neprijungta"
+
+msgid "In use"
+msgstr "Naudojama"
+
+msgid "Mounted"
+msgstr "Prijungta"
+
+msgid "Will be created"
+msgstr "Bus sukurta"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "Failų sistema: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "Įrenginiai su laukiančiais pakeitimais: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "Laukiančių pakeitimų nėra. Diskai nepakeisti."
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "Tik skaitymo seansas. Paleiskite kaip administratorius, kad pritaikytumėte pakeitimus."
+
+msgid "Resize new partition"
+msgstr "Keisti naujo skirsnio dydį"
+
+msgid "Resize partition"
+msgstr "Keisti skirsnio dydį"
+
+msgid "Format partition"
+msgstr "Formatuoti skirsnį"
+
+msgid "Change volume label"
+msgstr "Keisti tomo žymą"
+
+msgid "Rename GPT partition"
+msgstr "Pervadinti GPT skirsnį"
+
+#, c-format
+msgid "Resize %s"
+msgstr "Keisti %s dydį"
+
+msgid "Add format to plan"
+msgstr "Įtraukti formatavimą į planą"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "Visi failai skirsnyje %s bus ištrinti."
+
+msgid "The other partitions will be kept."
+msgstr "Kiti skirsniai liks nepakeisti."
+
+msgid "Grow into the available space"
+msgstr "Išplėsti į laisvą vietą"
+
+msgid "Choose your partition size"
+msgstr "Pasirinkite skirsnio dydį"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "Plėskite vilkdami dešinįjį kraštą. Pradžia lieka fiksuota."
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "Kraštą vilkite, kad keistumėte dydį, vidurį — kad perkeltumėte."
+
+msgid "Formatting creates an empty filesystem."
+msgstr "Formatuojant sukuriama tuščia failų sistema."
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "Pasirinkite naujo skirsnio failų sistemą."
+
+msgid "Volume label"
+msgstr "Tomo žyma"
+
+msgid "GPT partition name"
+msgstr "GPT skirsnio pavadinimas"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s bus išplėsta kartu su skirsniu."
+
+msgid "The unformatted partition will grow."
+msgstr "Neformatuotas skirsnis bus išplėstas."
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "Failai ir esami skirsniai liks vietoje."
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "Sutinku su naudojamų įrenginių keitimo rizika."
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "Bus pakeisti visi pasirinkto įrenginio esami skirsniai."
+
+msgid "GPT — Modern systems"
+msgstr "GPT — Naujesnės sistemos"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — Senesnės sistemos"
+
+msgid "Discard pending changes?"
+msgstr "Atsisakyti laukiančių pakeitimų?"
+
+msgid "Keep editing"
+msgstr "Tęsti redagavimą"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "Planas bus atmestas. Diskai liks nepakeisti."
+
+msgid "Discard and close"
+msgstr "Atmesti ir užverti"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "Sukurti %s skirsnių lentelę. Visi esami skirsniai bus pašalinti.\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "Pataisyti GPT ir naudoti visą disko talpą.\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "Ištrinti skirsnį %u (%s).\n"
+
+msgid "Untitled"
+msgstr "Be pavadinimo"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "Sukurti skirsnį %u: %s (%s).\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "Padidinti skirsnį %u iki %s.\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "Pakeisti skirsnio %u GPT pavadinimą į „%s“.\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "Formatuoti skirsnį %u kaip %s. Jame esantys failai bus ištrinti.\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "Padidinti %s failų sistemą skirsnyje %u.\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "skirsnis %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "Nustatyti tomo %s žymą „%s“.\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "Pašalinti tomo %s žymą.\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "Suplanuoti pakeitimai paruošti taikyti."
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "Prieš keisdami tomo žymą atjunkite failų sistemą."
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "Planas liečia naudojamą įrenginį. Taikant pakeitimus gali būti pažeisti duomenys arba gali reikėti paleisti iš naujo."
+
+msgid "Check again"
+msgstr "Patikrinti dar kartą"
+
+msgid "Unmounting partitions safely…"
+msgstr "Saugiai atjungiami skirsniai…"
+
+msgid "Checking disk use…"
+msgstr "Tikrinamas diskų naudojimas…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "Taikomi pakeitimai. Neatjunkite disko…"
+
+msgid "Applying changes"
+msgstr "Taikomi pakeitimai"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "Neatjunkite disko, kol veiksmas nebus baigtas."
+
+msgid "Changes written — restart required"
+msgstr "Pakeitimai įrašyti — Paleiskite iš naujo"
+
+msgid "Changes applied"
+msgstr "Pakeitimai pritaikyti"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "Disko išdėstymas pasikeitė. „Linux“ tebevartoja kai kuriuos senus skirsnių įrašus. Prieš naudodami pakeistus skirsnius paleiskite iš naujo."
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "Prašyti diskų ir failų sistemų pakeitimai baigti."
+
+msgid "Disk operations stopped"
+msgstr "Disko veiksmai sustabdyti"
+
+msgid "Backing up partition table"
+msgstr "Kuriama skirsnių lentelės kopija"
+
+msgid "Writing partition table"
+msgstr "Įrašoma skirsnių lentelė"
+
+msgid "Verifying partition table"
+msgstr "Tikrinama skirsnių lentelė"
+
+msgid "Changes complete"
+msgstr "Pakeitimai baigti"
+
+#, c-format
+msgid "Growing %s"
+msgstr "Plečiama: %s"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "Formatuojama: %s"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "Keičiama tomo %s žyma"

@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Partition Manager\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: Partition Manager contributors\n"
+"Language-Team: hr\n"
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10 == 1 && n%100 != 11 ? 0 : n%10 >= 2 && n%10 <= 4 && (n%100 < 12 || n%100 > 14) ? 1 : 2);\n"
+
+msgid "Partition Manager"
+msgstr "Upravitelj particija"
+
+msgid "DEVICES"
+msgstr "UREĐAJI"
+
+msgid "Refresh devices"
+msgstr "Osvježi uređaje"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "Odaberite disk, zatim particiju ili nedodijeljeni prostor."
+
+msgid "Reading disks…"
+msgstr "Čitanje diskova…"
+
+msgid "No disks were found."
+msgstr "Nema pronađenih diskova."
+
+msgid "Select a device to begin."
+msgstr "Za početak odaberite uređaj."
+
+msgid "Check"
+msgstr "Provjeri"
+
+msgid "New partition"
+msgstr "Nova particija"
+
+msgid "Resize"
+msgstr "Promijeni veličinu"
+
+msgid "Format"
+msgstr "Formatiraj"
+
+msgid "New table…"
+msgstr "Nova tablica…"
+
+msgid "Partition"
+msgstr "Particija"
+
+msgid "Filesystem"
+msgstr "Datotečni sustav"
+
+msgid "Size"
+msgstr "Veličina"
+
+msgid "Undo"
+msgstr "Poništi"
+
+msgid "Review changes"
+msgstr "Pregledaj promjene"
+
+msgid "Apply changes"
+msgstr "Primijeni promjene"
+
+msgid "Add to plan"
+msgstr "Dodaj u plan"
+
+msgid "Use all space"
+msgstr "Iskoristi sav prostor"
+
+msgid "Unmount affected partitions"
+msgstr "Odmontiraj zahvaćene particije"
+
+msgid "Disk properties"
+msgstr "Svojstva diska"
+
+msgid "New partition table"
+msgstr "Nova tablica particija"
+
+msgid "Save partition layout"
+msgstr "Spremi raspored particija"
+
+msgid "Checking device"
+msgstr "Provjera uređaja"
+
+msgid "Cancel"
+msgstr "Odustani"
+
+msgid "Close"
+msgstr "Zatvori"
+
+msgid "Save"
+msgstr "Spremi"
+
+msgid "Rename"
+msgstr "Preimenuj"
+
+msgid "Delete"
+msgstr "Izbriši"
+
+msgid "Refresh"
+msgstr "Osvježi"
+
+#, c-format
+msgid "Partition %u"
+msgstr "Particija %u"
+
+msgid "Whole-device filesystem"
+msgstr "Datotečni sustav cijelog uređaja"
+
+msgid "Unformatted"
+msgstr "Neformatirano"
+
+msgid "Unallocated space"
+msgstr "Nedodijeljeni prostor"
+
+msgid "GPT repair needed"
+msgstr "Potreban popravak GPT-a"
+
+msgid "Missing partition table"
+msgstr "Nedostaje tablica particija"
+
+msgid "Repair layout"
+msgstr "Popravi raspored"
+
+msgid "This device is read-only."
+msgstr "Na ovaj se uređaj ne može pisati."
+
+msgid "Unaddressed space"
+msgstr "Nedostupan prostor"
+
+msgid "Repair GPT to use this space."
+msgstr "Popravite GPT za korištenje ovog prostora."
+
+msgid "Available for a new partition"
+msgstr "Dostupno za novu particiju"
+
+msgid "Create a partition table to add partitions."
+msgstr "Napravite tablicu za dodavanje particija."
+
+msgid "Unpartitioned"
+msgstr "Bez particija"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "Particije: %u · Dodijeljeno: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "%s nedodijeljeno"
+
+msgid "Existing partitions stay in place."
+msgstr "Postojeće particije ostaju na mjestu."
+
+msgid "Create a partition here to make room for your files."
+msgstr "Stvorite particiju za svoje datoteke."
+
+msgid "Device"
+msgstr "Uređaj"
+
+msgid "Status"
+msgstr "Stanje"
+
+msgid "Not mounted"
+msgstr "Nije montirano"
+
+msgid "In use"
+msgstr "U uporabi"
+
+msgid "Mounted"
+msgstr "Montirano"
+
+msgid "Will be created"
+msgstr "Bit će stvoreno"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "Datotečni sustav: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "Uređaji s promjenama na čekanju: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "Nema promjena na čekanju. Diskovi su nepromijenjeni."
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "Sesija samo za čitanje. Pokrenite kao administrator za primjenu promjena."
+
+msgid "Resize new partition"
+msgstr "Promijeni veličinu nove particije"
+
+msgid "Resize partition"
+msgstr "Promijeni veličinu particije"
+
+msgid "Format partition"
+msgstr "Formatiraj particiju"
+
+msgid "Change volume label"
+msgstr "Promijeni oznaku volumena"
+
+msgid "Rename GPT partition"
+msgstr "Preimenuj GPT particiju"
+
+#, c-format
+msgid "Resize %s"
+msgstr "Promijeni veličinu %s"
+
+msgid "Add format to plan"
+msgstr "Dodaj formatiranje u plan"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "Sve datoteke na %s bit će izbrisane."
+
+msgid "The other partitions will be kept."
+msgstr "Ostale particije bit će sačuvane."
+
+msgid "Grow into the available space"
+msgstr "Proširi u slobodan prostor"
+
+msgid "Choose your partition size"
+msgstr "Odaberite veličinu particije"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "Za proširenje povucite desni rub. Početak je fiksan."
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "Povucite rub za promjenu veličine ili sredinu za pomak."
+
+msgid "Formatting creates an empty filesystem."
+msgstr "Formatiranjem nastaje prazan datotečni sustav."
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "Odaberite datotečni sustav za novu particiju."
+
+msgid "Volume label"
+msgstr "Oznaka volumena"
+
+msgid "GPT partition name"
+msgstr "GPT naziv particije"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s će se proširiti s particijom."
+
+msgid "The unformatted partition will grow."
+msgstr "Neformatirana particija će se proširiti."
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "Datoteke i postojeće particije ostaju na mjestu."
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "Prihvaćam rizik promjene uređaja koji su u uporabi."
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "Time se zamjenjuju sve postojeće particije na odabranom uređaju."
+
+msgid "GPT — Modern systems"
+msgstr "GPT — Moderni sustavi"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — Stariji sustavi"
+
+msgid "Discard pending changes?"
+msgstr "Odbaciti promjene na čekanju?"
+
+msgid "Keep editing"
+msgstr "Nastavi uređivanje"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "Plan će se odbaciti. Diskovi će ostati nepromijenjeni."
+
+msgid "Discard and close"
+msgstr "Odbaci i zatvori"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "Stvori tablicu particija %s. Uklonit će se sve postojeće particije.\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "Popravi GPT kako bi se iskoristio puni kapacitet diska.\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "Izbriši particiju %u (%s).\n"
+
+msgid "Untitled"
+msgstr "Bez naziva"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "Stvori particiju %u: %s (%s).\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "Proširi particiju %u na %s.\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "Promijeni GPT naziv particije %u u „%s”.\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "Formatiraj particiju %u kao %s. Datoteke na toj particiji bit će izbrisane.\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "Proširi datotečni sustav %s na particiji %u.\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "particija %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "Postavi oznaku volumena na %s na „%s”.\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "Ukloni oznaku volumena na %s.\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "Planirane promjene spremne su za primjenu."
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "Odmontirajte datotečni sustav prije promjene oznake volumena."
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "Plan obuhvaća uređaj u uporabi. Primjena može oštetiti podatke ili zahtijevati ponovno pokretanje."
+
+msgid "Check again"
+msgstr "Provjeri ponovno"
+
+msgid "Unmounting partitions safely…"
+msgstr "Sigurno odmontiranje particija…"
+
+msgid "Checking disk use…"
+msgstr "Provjera uporabe diskova…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "Primjena promjena. Ne odspajajte disk…"
+
+msgid "Applying changes"
+msgstr "Primjena promjena"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "Ne odspajajte disk dok postupak ne završi."
+
+msgid "Changes written — restart required"
+msgstr "Promjene zapisane — Potrebno ponovno pokretanje"
+
+msgid "Changes applied"
+msgstr "Promjene primijenjene"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "Raspored na disku se promijenio. Linux još koristi neke stare unose particija. Ponovno pokrenite prije uporabe promijenjenih particija."
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "Promjene diska i datotečnih sustava su dovršene."
+
+msgid "Disk operations stopped"
+msgstr "Rad na disku je zaustavljen"
+
+msgid "Backing up partition table"
+msgstr "Sigurnosna kopija tablice particija"
+
+msgid "Writing partition table"
+msgstr "Zapisivanje tablice particija"
+
+msgid "Verifying partition table"
+msgstr "Provjera tablice particija"
+
+msgid "Changes complete"
+msgstr "Promjene dovršene"
+
+#, c-format
+msgid "Growing %s"
+msgstr "Proširenje %s"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "Formatiranje %s"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "Promjena oznake volumena na %s"

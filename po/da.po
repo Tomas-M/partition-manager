@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Partition Manager\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: Partition Manager contributors\n"
+"Language-Team: da\n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Partition Manager"
+msgstr "Partitionshåndtering"
+
+msgid "DEVICES"
+msgstr "ENHEDER"
+
+msgid "Refresh devices"
+msgstr "Opdater enheder"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "Vælg en disk og derefter en partition eller ikke-allokeret plads."
+
+msgid "Reading disks…"
+msgstr "Læser diske…"
+
+msgid "No disks were found."
+msgstr "Ingen diske fundet."
+
+msgid "Select a device to begin."
+msgstr "Vælg en enhed for at begynde."
+
+msgid "Check"
+msgstr "Kontrollér"
+
+msgid "New partition"
+msgstr "Ny partition"
+
+msgid "Resize"
+msgstr "Skift størrelse"
+
+msgid "Format"
+msgstr "Formatér"
+
+msgid "New table…"
+msgstr "Ny tabel…"
+
+msgid "Partition"
+msgstr "Partition"
+
+msgid "Filesystem"
+msgstr "Filsystem"
+
+msgid "Size"
+msgstr "Størrelse"
+
+msgid "Undo"
+msgstr "Fortryd"
+
+msgid "Review changes"
+msgstr "Gennemse ændringer"
+
+msgid "Apply changes"
+msgstr "Anvend ændringer"
+
+msgid "Add to plan"
+msgstr "Føj til planen"
+
+msgid "Use all space"
+msgstr "Brug al plads"
+
+msgid "Unmount affected partitions"
+msgstr "Afmontér berørte partitioner"
+
+msgid "Disk properties"
+msgstr "Diskegenskaber"
+
+msgid "New partition table"
+msgstr "Ny partitionstabel"
+
+msgid "Save partition layout"
+msgstr "Gem partitionslayout"
+
+msgid "Checking device"
+msgstr "Kontrollerer enhed"
+
+msgid "Cancel"
+msgstr "Annullér"
+
+msgid "Close"
+msgstr "Luk"
+
+msgid "Save"
+msgstr "Gem"
+
+msgid "Rename"
+msgstr "Omdøb"
+
+msgid "Delete"
+msgstr "Slet"
+
+msgid "Refresh"
+msgstr "Opdatér"
+
+#, c-format
+msgid "Partition %u"
+msgstr "Partition %u"
+
+msgid "Whole-device filesystem"
+msgstr "Filsystem på hele enheden"
+
+msgid "Unformatted"
+msgstr "Uformateret"
+
+msgid "Unallocated space"
+msgstr "Ikke-allokeret plads"
+
+msgid "GPT repair needed"
+msgstr "GPT skal repareres"
+
+msgid "Missing partition table"
+msgstr "Partitionstabel mangler"
+
+msgid "Repair layout"
+msgstr "Reparér layout"
+
+msgid "This device is read-only."
+msgstr "Enheden er skrivebeskyttet."
+
+msgid "Unaddressed space"
+msgstr "Utilgængelig plads"
+
+msgid "Repair GPT to use this space."
+msgstr "Reparér GPT for at bruge pladsen."
+
+msgid "Available for a new partition"
+msgstr "Tilgængelig til en ny partition"
+
+msgid "Create a partition table to add partitions."
+msgstr "Opret en tabel for at tilføje partitioner."
+
+msgid "Unpartitioned"
+msgstr "Uden partitioner"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "Partitioner: %u · Allokeret: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "%s ikke allokeret"
+
+msgid "Existing partitions stay in place."
+msgstr "Eksisterende partitioner bliver på plads."
+
+msgid "Create a partition here to make room for your files."
+msgstr "Opret en partition her til dine filer."
+
+msgid "Device"
+msgstr "Enhed"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Not mounted"
+msgstr "Ikke monteret"
+
+msgid "In use"
+msgstr "I brug"
+
+msgid "Mounted"
+msgstr "Monteret"
+
+msgid "Will be created"
+msgstr "Oprettes"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "Filsystem: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "Enheder med ventende ændringer: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "Ingen ventende ændringer. Diskene er uændrede."
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "Skrivebeskyttet session. Kør som administrator for at anvende ændringer."
+
+msgid "Resize new partition"
+msgstr "Skift størrelse på ny partition"
+
+msgid "Resize partition"
+msgstr "Skift partitionsstørrelse"
+
+msgid "Format partition"
+msgstr "Formatér partition"
+
+msgid "Change volume label"
+msgstr "Skift diskenhedsnavn"
+
+msgid "Rename GPT partition"
+msgstr "Omdøb GPT-partition"
+
+#, c-format
+msgid "Resize %s"
+msgstr "Skift størrelse på %s"
+
+msgid "Add format to plan"
+msgstr "Føj formatering til planen"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "Alle filer på %s slettes."
+
+msgid "The other partitions will be kept."
+msgstr "De andre partitioner bevares."
+
+msgid "Grow into the available space"
+msgstr "Udvid til ledig plads"
+
+msgid "Choose your partition size"
+msgstr "Vælg partitionsstørrelse"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "Træk højre kant for at udvide. Starten bliver på plads."
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "Træk en kant for at ændre størrelse eller midten for at flytte."
+
+msgid "Formatting creates an empty filesystem."
+msgstr "Formatering opretter et tomt filsystem."
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "Vælg et filsystem til den nye partition."
+
+msgid "Volume label"
+msgstr "Diskenhedsnavn"
+
+msgid "GPT partition name"
+msgstr "GPT-partitionsnavn"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s udvides sammen med partitionen."
+
+msgid "The unformatted partition will grow."
+msgstr "Den uformaterede partition udvides."
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "Filer og eksisterende partitioner bliver på plads."
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "Jeg accepterer risikoen ved at ændre enheder i brug."
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "Dette erstatter alle eksisterende partitioner på den valgte enhed."
+
+msgid "GPT — Modern systems"
+msgstr "GPT — Moderne systemer"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — Ældre systemer"
+
+msgid "Discard pending changes?"
+msgstr "Kassér ventende ændringer?"
+
+msgid "Keep editing"
+msgstr "Fortsæt redigering"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "Planen kasseres. Diskene forbliver uændrede."
+
+msgid "Discard and close"
+msgstr "Kassér og luk"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "Opret partitionstabellen %s. Alle eksisterende partitioner fjernes.\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "Reparér GPT for at bruge hele diskens kapacitet.\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "Slet partition %u (%s).\n"
+
+msgid "Untitled"
+msgstr "Unavngivet"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "Opret partition %u: %s (%s).\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "Udvid partition %u til %s.\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "Skift GPT-navnet for partition %u til »%s«.\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "Formatér partition %u som %s. Eksisterende filer på partitionen slettes.\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "Udvid filsystemet %s på partition %u.\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "partition %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "Sæt diskenhedsnavn på %s til »%s«.\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "Fjern diskenhedsnavn på %s.\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "De planlagte ændringer er klar til at blive anvendt."
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "Afmontér filsystemet før ændring af diskenhedsnavn."
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "Planen påvirker en enhed i brug. Ændringer kan beskadige data eller kræve genstart."
+
+msgid "Check again"
+msgstr "Kontrollér igen"
+
+msgid "Unmounting partitions safely…"
+msgstr "Afmonterer partitioner sikkert…"
+
+msgid "Checking disk use…"
+msgstr "Kontrollerer diskbrug…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "Anvender ændringer. Lad disken være tilsluttet…"
+
+msgid "Applying changes"
+msgstr "Anvender ændringer"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "Lad disken være tilsluttet, indtil operationen er færdig."
+
+msgid "Changes written — restart required"
+msgstr "Ændringer skrevet — Genstart nødvendig"
+
+msgid "Changes applied"
+msgstr "Ændringer anvendt"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "Diskens layout er ændret. Linux bruger stadig nogle tidligere partitionsposter. Genstart før brug af de ændrede partitioner."
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "Ændringerne af disk og filsystem er fuldført."
+
+msgid "Disk operations stopped"
+msgstr "Diskoperationer stoppet"
+
+msgid "Backing up partition table"
+msgstr "Sikkerhedskopierer partitionstabellen"
+
+msgid "Writing partition table"
+msgstr "Skriver partitionstabellen"
+
+msgid "Verifying partition table"
+msgstr "Kontrollerer partitionstabellen"
+
+msgid "Changes complete"
+msgstr "Ændringer fuldført"
+
+#, c-format
+msgid "Growing %s"
+msgstr "Udvider %s"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "Formaterer %s"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "Ændrer diskenhedsnavn på %s"

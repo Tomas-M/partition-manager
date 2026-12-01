@@ -1,5 +1,6 @@
 #define _GNU_SOURCE
 #include "partition-manager.h"
+#include "ui-language.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/fs.h>
@@ -933,7 +934,7 @@ gboolean engine_apply(Disk *disk, const char *backup_root, GString *log, ApplyOp
     {
         Partition *part=disk->parts->pdata[i]; total+=*part->format || part->grow || label_changed(disk,part);
     }
-    apply_progress(options,"Checking device",completed,total);
+    apply_progress(options,tr("Checking device"),completed,total);
     if (!validate_plan(disk, error)) return FALSE;
     int fd=open(disk->path, O_RDWR|O_CLOEXEC|O_NOFOLLOW);
     if (fd<0) return fail(error, "Cannot open %s for writing: %s", disk->path, g_strerror(errno));
@@ -981,12 +982,12 @@ gboolean engine_apply(Disk *disk, const char *backup_root, GString *log, ApplyOp
         }
 
     }
-    if (result) apply_progress(options,"Backing up partition table",++completed,total);
+    if (result) apply_progress(options,tr("Backing up partition table"),++completed,total);
     char *backup=result?make_backup(disk, backup_root, fd, log, error):NULL;
     if (result && !backup) result=FALSE;
     if (result && layout_changed(disk))
     {
-        apply_progress(options,"Writing partition table",++completed,total);
+        apply_progress(options,tr("Writing partition table"),++completed,total);
         char *script=disk_script(disk);
         result=write_table(script,fd,active,TRUE,log,error);
         if (result && disk->new_table) result=clear_device_signatures(fd,backup,log,error);
@@ -997,7 +998,7 @@ gboolean engine_apply(Disk *disk, const char *backup_root, GString *log, ApplyOp
     }
     if (result)
     {
-        apply_progress(options,"Verifying partition table",++completed,total);
+        apply_progress(options,tr("Verifying partition table"),++completed,total);
         Disk *actual=engine_read(disk->path, error);
         result=actual && same_identity(disk, fd, error);
         if (result) result=verify_layout(disk, actual, error);
@@ -1008,11 +1009,12 @@ gboolean engine_apply(Disk *disk, const char *backup_root, GString *log, ApplyOp
         Partition *part=disk->parts->pdata[i];
         gboolean relabel=label_changed(disk,part);
         if (!*part->format && !part->grow && !relabel) continue;
-        const char *action="Growing";
-        if (*part->format) action="Formatting";
-        else if (relabel && !part->grow) action="Changing volume label on";
-        char *target=part->number?g_strdup_printf("partition %u",part->number):g_strdup(disk->path);
-        char *step=g_strdup_printf("%s %s",action,target); g_free(target);
+        char *target=part->number?g_strdup_printf(tr("partition %u"),part->number):g_strdup(disk->path);
+        char *step;
+        if (*part->format) step=g_strdup_printf(tr("Formatting %s"),target);
+        else if (relabel && !part->grow) step=g_strdup_printf(tr("Changing volume label on %s"),target);
+        else step=g_strdup_printf(tr("Growing %s"),target);
+        g_free(target);
         apply_progress(options,step,++completed,total); g_free(step);
         result=same_identity(disk, fd, error);
         gboolean needs_mount=part->grow && (!strcmp(part->fs, "xfs") || !strcmp(part->fs, "btrfs"));
@@ -1028,7 +1030,7 @@ gboolean engine_apply(Disk *disk, const char *backup_root, GString *log, ApplyOp
         close(part_fd);
     }
     close(fd); g_free(backup);
-    if (result) apply_progress(options,"Changes complete",total,total);
+    if (result) apply_progress(options,tr("Changes complete"),total,total);
     if (!result) g_string_append(log, "Stopped after an error. Completed writes are retained. Refresh to inspect the actual disk; no automatic rollback was attempted.\n");
     return result;
 }

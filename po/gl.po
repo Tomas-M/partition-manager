@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Partition Manager\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: Partition Manager contributors\n"
+"Language-Team: gl\n"
+"Language: gl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Partition Manager"
+msgstr "Xestor de particións"
+
+msgid "DEVICES"
+msgstr "DISPOSITIVOS"
+
+msgid "Refresh devices"
+msgstr "Actualizar dispositivos"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "Escolle un disco e logo unha partición ou espazo sen asignar."
+
+msgid "Reading disks…"
+msgstr "Lendo os discos…"
+
+msgid "No disks were found."
+msgstr "Non se atoparon discos."
+
+msgid "Select a device to begin."
+msgstr "Escolle un dispositivo para comezar."
+
+msgid "Check"
+msgstr "Comprobar"
+
+msgid "New partition"
+msgstr "Nova partición"
+
+msgid "Resize"
+msgstr "Cambiar tamaño"
+
+msgid "Format"
+msgstr "Formatar"
+
+msgid "New table…"
+msgstr "Nova táboa…"
+
+msgid "Partition"
+msgstr "Partición"
+
+msgid "Filesystem"
+msgstr "Sistema de ficheiros"
+
+msgid "Size"
+msgstr "Tamaño"
+
+msgid "Undo"
+msgstr "Desfacer"
+
+msgid "Review changes"
+msgstr "Revisar cambios"
+
+msgid "Apply changes"
+msgstr "Aplicar cambios"
+
+msgid "Add to plan"
+msgstr "Engadir ao plan"
+
+msgid "Use all space"
+msgstr "Usar todo o espazo"
+
+msgid "Unmount affected partitions"
+msgstr "Desmontar as particións afectadas"
+
+msgid "Disk properties"
+msgstr "Propiedades do disco"
+
+msgid "New partition table"
+msgstr "Nova táboa de particións"
+
+msgid "Save partition layout"
+msgstr "Gardar a disposición das particións"
+
+msgid "Checking device"
+msgstr "Comprobando o dispositivo"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Close"
+msgstr "Pechar"
+
+msgid "Save"
+msgstr "Gardar"
+
+msgid "Rename"
+msgstr "Renomear"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Refresh"
+msgstr "Actualizar"
+
+#, c-format
+msgid "Partition %u"
+msgstr "Partición %u"
+
+msgid "Whole-device filesystem"
+msgstr "Sistema de ficheiros en todo o dispositivo"
+
+msgid "Unformatted"
+msgstr "Sen formato"
+
+msgid "Unallocated space"
+msgstr "Espazo sen asignar"
+
+msgid "GPT repair needed"
+msgstr "Cómpre reparar GPT"
+
+msgid "Missing partition table"
+msgstr "Falta a táboa de particións"
+
+msgid "Repair layout"
+msgstr "Reparar a disposición"
+
+msgid "This device is read-only."
+msgstr "Este dispositivo é de só lectura."
+
+msgid "Unaddressed space"
+msgstr "Espazo inaccesible"
+
+msgid "Repair GPT to use this space."
+msgstr "Repara GPT para usar este espazo."
+
+msgid "Available for a new partition"
+msgstr "Dispoñible para unha partición nova"
+
+msgid "Create a partition table to add partitions."
+msgstr "Crea unha táboa para engadir particións."
+
+msgid "Unpartitioned"
+msgstr "Sen particións"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "Particións: %u · Asignado: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "%s sen asignar"
+
+msgid "Existing partitions stay in place."
+msgstr "As particións existentes quedan no seu sitio."
+
+msgid "Create a partition here to make room for your files."
+msgstr "Crea aquí unha partición para os teus ficheiros."
+
+msgid "Device"
+msgstr "Dispositivo"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Not mounted"
+msgstr "Non montado"
+
+msgid "In use"
+msgstr "En uso"
+
+msgid "Mounted"
+msgstr "Montado"
+
+msgid "Will be created"
+msgstr "Crearase"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "Sistema de ficheiros: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "Dispositivos con cambios pendentes: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "Non hai cambios pendentes. Os discos seguen igual."
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "Sesión de só lectura. Executa como administrador para aplicar os cambios."
+
+msgid "Resize new partition"
+msgstr "Cambiar tamaño da partición nova"
+
+msgid "Resize partition"
+msgstr "Cambiar tamaño da partición"
+
+msgid "Format partition"
+msgstr "Formatar a partición"
+
+msgid "Change volume label"
+msgstr "Cambiar etiqueta do volume"
+
+msgid "Rename GPT partition"
+msgstr "Renomear a partición GPT"
+
+#, c-format
+msgid "Resize %s"
+msgstr "Cambiar tamaño de %s"
+
+msgid "Add format to plan"
+msgstr "Engadir formato ao plan"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "Borraranse todos os ficheiros de %s."
+
+msgid "The other partitions will be kept."
+msgstr "Conservaranse as demais particións."
+
+msgid "Grow into the available space"
+msgstr "Ampliar ao espazo dispoñible"
+
+msgid "Choose your partition size"
+msgstr "Escolle o tamaño da partición"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "Arrastra o bordo dereito para ampliar. O inicio queda fixo."
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "Arrastra un bordo para cambiar o tamaño ou o centro para mover."
+
+msgid "Formatting creates an empty filesystem."
+msgstr "Formatar crea un sistema de ficheiros baleiro."
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "Escolle un sistema de ficheiros para a partición nova."
+
+msgid "Volume label"
+msgstr "Etiqueta do volume"
+
+msgid "GPT partition name"
+msgstr "Nome GPT da partición"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s ampliarase coa partición."
+
+msgid "The unformatted partition will grow."
+msgstr "Ampliarase a partición sen formato."
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "Os ficheiros e as particións existentes quedan no seu sitio."
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "Acepto o risco de modificar dispositivos en uso."
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "Isto substitúe todas as particións existentes no dispositivo seleccionado."
+
+msgid "GPT — Modern systems"
+msgstr "GPT — Sistemas modernos"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — Sistemas antigos"
+
+msgid "Discard pending changes?"
+msgstr "Descartar os cambios pendentes?"
+
+msgid "Keep editing"
+msgstr "Seguir editando"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "Descartarase o plan. Os discos non cambiarán."
+
+msgid "Discard and close"
+msgstr "Descartar e pechar"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "Crear unha táboa de particións %s. Eliminaranse todas as particións existentes.\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "Reparar GPT para aproveitar toda a capacidade do disco.\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "Eliminar a partición %u (%s).\n"
+
+msgid "Untitled"
+msgstr "Sen nome"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "Crear a partición %u: %s (%s).\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "Ampliar a partición %u a %s.\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "Cambiar o nome GPT da partición %u a «%s».\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "Formatar a partición %u como %s. Borraranse os ficheiros desta partición.\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "Ampliar o sistema de ficheiros %s na partición %u.\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "partición %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "Poñerlle ao volume %s a etiqueta «%s».\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "Quitar a etiqueta do volume %s.\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "Os cambios previstos están listos para aplicarse."
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "Desmonta o sistema de ficheiros antes de mudar a etiqueta do volume."
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "O plan afecta un dispositivo en uso. Aplicalo pode danar datos ou requirir un reinicio."
+
+msgid "Check again"
+msgstr "Comprobar de novo"
+
+msgid "Unmounting partitions safely…"
+msgstr "Desmontando as particións con seguridade…"
+
+msgid "Checking disk use…"
+msgstr "Comprobando o uso dos discos…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "Aplicando cambios. Mantén o disco conectado…"
+
+msgid "Applying changes"
+msgstr "Aplicando cambios"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "Mantén o disco conectado ata que remate a operación."
+
+msgid "Changes written — restart required"
+msgstr "Cambios escritos — Cómpre reiniciar"
+
+msgid "Changes applied"
+msgstr "Cambios aplicados"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "Cambiou a disposición do disco. Linux aínda usa algunhas entradas anteriores. Reinicia antes de usar as particións modificadas."
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "Remataron os cambios solicitados no disco e nos sistemas de ficheiros."
+
+msgid "Disk operations stopped"
+msgstr "Detivéronse as operacións no disco"
+
+msgid "Backing up partition table"
+msgstr "Copiando a táboa de particións"
+
+msgid "Writing partition table"
+msgstr "Escribindo a táboa de particións"
+
+msgid "Verifying partition table"
+msgstr "Verificando a táboa de particións"
+
+msgid "Changes complete"
+msgstr "Cambios completados"
+
+#, c-format
+msgid "Growing %s"
+msgstr "Ampliando %s"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "Formatando %s"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "Mudando a etiqueta de %s"

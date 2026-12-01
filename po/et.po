@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Partition Manager\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: Partition Manager contributors\n"
+"Language-Team: et\n"
+"Language: et\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Partition Manager"
+msgstr "Partitsioonihaldur"
+
+msgid "DEVICES"
+msgstr "SEADMED"
+
+msgid "Refresh devices"
+msgstr "Värskenda seadmeid"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "Vali ketas ja seejärel partitsioon või jaotamata ruum."
+
+msgid "Reading disks…"
+msgstr "Ketaste lugemine…"
+
+msgid "No disks were found."
+msgstr "Kettaid ei leitud."
+
+msgid "Select a device to begin."
+msgstr "Alustamiseks vali seade."
+
+msgid "Check"
+msgstr "Kontrolli"
+
+msgid "New partition"
+msgstr "Uus partitsioon"
+
+msgid "Resize"
+msgstr "Muuda suurust"
+
+msgid "Format"
+msgstr "Vorminda"
+
+msgid "New table…"
+msgstr "Uus tabel…"
+
+msgid "Partition"
+msgstr "Partitsioon"
+
+msgid "Filesystem"
+msgstr "Failisüsteem"
+
+msgid "Size"
+msgstr "Suurus"
+
+msgid "Undo"
+msgstr "Võta tagasi"
+
+msgid "Review changes"
+msgstr "Vaata muudatused üle"
+
+msgid "Apply changes"
+msgstr "Rakenda muudatused"
+
+msgid "Add to plan"
+msgstr "Lisa plaani"
+
+msgid "Use all space"
+msgstr "Kasuta kogu ruumi"
+
+msgid "Unmount affected partitions"
+msgstr "Lahuta mõjutatud partitsioonid"
+
+msgid "Disk properties"
+msgstr "Ketta omadused"
+
+msgid "New partition table"
+msgstr "Uus partitsioonitabel"
+
+msgid "Save partition layout"
+msgstr "Salvesta partitsioonide paigutus"
+
+msgid "Checking device"
+msgstr "Seadme kontrollimine"
+
+msgid "Cancel"
+msgstr "Loobu"
+
+msgid "Close"
+msgstr "Sulge"
+
+msgid "Save"
+msgstr "Salvesta"
+
+msgid "Rename"
+msgstr "Muuda nime"
+
+msgid "Delete"
+msgstr "Kustuta"
+
+msgid "Refresh"
+msgstr "Värskenda"
+
+#, c-format
+msgid "Partition %u"
+msgstr "Partitsioon %u"
+
+msgid "Whole-device filesystem"
+msgstr "Kogu seadme failisüsteem"
+
+msgid "Unformatted"
+msgstr "Vormindamata"
+
+msgid "Unallocated space"
+msgstr "Jaotamata ruum"
+
+msgid "GPT repair needed"
+msgstr "GPT vajab parandamist"
+
+msgid "Missing partition table"
+msgstr "Partitsioonitabel puudub"
+
+msgid "Repair layout"
+msgstr "Paranda paigutust"
+
+msgid "This device is read-only."
+msgstr "Seade on kirjutuskaitstud."
+
+msgid "Unaddressed space"
+msgstr "Ligipääsmatu ruum"
+
+msgid "Repair GPT to use this space."
+msgstr "Selle ruumi kasutamiseks paranda GPT."
+
+msgid "Available for a new partition"
+msgstr "Saadaval uuele partitsioonile"
+
+msgid "Create a partition table to add partitions."
+msgstr "Partitsioonide lisamiseks loo partitsioonitabel."
+
+msgid "Unpartitioned"
+msgstr "Partitsioonideta"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "Partitsioone: %u · Jaotatud: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "%s jaotamata"
+
+msgid "Existing partitions stay in place."
+msgstr "Olemasolevad partitsioonid jäävad paigale."
+
+msgid "Create a partition here to make room for your files."
+msgstr "Loo siia oma failide jaoks partitsioon."
+
+msgid "Device"
+msgstr "Seade"
+
+msgid "Status"
+msgstr "Olek"
+
+msgid "Not mounted"
+msgstr "Ühendamata"
+
+msgid "In use"
+msgstr "Kasutusel"
+
+msgid "Mounted"
+msgstr "Ühendatud"
+
+msgid "Will be created"
+msgstr "Luuakse"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "Failisüsteem: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "Ootel muudatustega seadmeid: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "Ootel muudatusi pole. Kettad on muutmata."
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "Kirjutuskaitstud seanss. Muudatuste rakendamiseks käivita administraatorina."
+
+msgid "Resize new partition"
+msgstr "Muuda uue partitsiooni suurust"
+
+msgid "Resize partition"
+msgstr "Muuda partitsiooni suurust"
+
+msgid "Format partition"
+msgstr "Vorminda partitsioon"
+
+msgid "Change volume label"
+msgstr "Muuda köite silti"
+
+msgid "Rename GPT partition"
+msgstr "Nimeta GPT partitsioon ümber"
+
+#, c-format
+msgid "Resize %s"
+msgstr "Muuda %s suurust"
+
+msgid "Add format to plan"
+msgstr "Lisa vormindamine plaani"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "Kõik failid asukohas %s kustutatakse."
+
+msgid "The other partitions will be kept."
+msgstr "Teised partitsioonid säilivad."
+
+msgid "Grow into the available space"
+msgstr "Laienda vabasse ruumi"
+
+msgid "Choose your partition size"
+msgstr "Vali partitsiooni suurus"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "Laiendamiseks lohista paremat serva. Algus jääb paigale."
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "Muuda suurust servast või liiguta keskelt."
+
+msgid "Formatting creates an empty filesystem."
+msgstr "Vormindamisel luuakse tühi failisüsteem."
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "Vali uue partitsiooni failisüsteem."
+
+msgid "Volume label"
+msgstr "Köite silt"
+
+msgid "GPT partition name"
+msgstr "GPT partitsiooni nimi"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s suureneb koos partitsiooniga."
+
+msgid "The unformatted partition will grow."
+msgstr "Vormindamata partitsioon suureneb."
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "Failid ja olemasolevad partitsioonid jäävad paigale."
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "Nõustun kasutusel olevate seadmete muutmise riskiga."
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "See asendab valitud seadme kõik olemasolevad partitsioonid."
+
+msgid "GPT — Modern systems"
+msgstr "GPT — Uuemad süsteemid"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — Vanemad süsteemid"
+
+msgid "Discard pending changes?"
+msgstr "Kas loobuda ootel muudatustest?"
+
+msgid "Keep editing"
+msgstr "Jätka muutmist"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "Ootel plaan hüljatakse. Kettaid ei muudeta."
+
+msgid "Discard and close"
+msgstr "Loobu ja sulge"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "Loo %s partitsioonitabel. Kõik olemasolevad partitsioonid eemaldatakse.\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "Paranda GPT, et kasutada kogu ketta mahtu.\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "Kustuta partitsioon %u (%s).\n"
+
+msgid "Untitled"
+msgstr "Nimeta"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "Loo partitsioon %u: %s (%s).\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "Suurenda partitsioon %u mahuni %s.\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "Muuda partitsiooni %u GPT nimeks „%s”.\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "Vorminda partitsioon %u failisüsteemiks %s. Selle partitsiooni failid kustutatakse.\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "Suurenda %s-failisüsteemi partitsioonil %u.\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "partitsioon %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "Määra köite %s sildiks „%s”.\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "Eemalda köite %s silt.\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "Plaanitud muudatused on rakendamiseks valmis."
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "Enne köite sildi muutmist lahuta failisüsteem."
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "Plaan mõjutab kasutusel olevat seadet. Muudatused võivad andmeid kahjustada või nõuda taaskäivitamist."
+
+msgid "Check again"
+msgstr "Kontrolli uuesti"
+
+msgid "Unmounting partitions safely…"
+msgstr "Partitsioonide ohutu lahutamine…"
+
+msgid "Checking disk use…"
+msgstr "Ketta kasutuse kontrollimine…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "Muudatuste rakendamine. Hoia ketas ühendatuna…"
+
+msgid "Applying changes"
+msgstr "Muudatuste rakendamine"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "Hoia ketas ühendatuna toimingu lõpuni."
+
+msgid "Changes written — restart required"
+msgstr "Muudatused kirjutatud — Vajalik on taaskäivitamine"
+
+msgid "Changes applied"
+msgstr "Muudatused rakendatud"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "Ketta paigutus muutus. Linux kasutab veel mõnd vana partitsioonikirjet. Enne muudetud partitsioonide kasutamist taaskäivita."
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "Ketta ja failisüsteemi muudatused on tehtud."
+
+msgid "Disk operations stopped"
+msgstr "Kettatoimingud peatati"
+
+msgid "Backing up partition table"
+msgstr "Partitsioonitabeli varundamine"
+
+msgid "Writing partition table"
+msgstr "Partitsioonitabeli kirjutamine"
+
+msgid "Verifying partition table"
+msgstr "Partitsioonitabeli kontrollimine"
+
+msgid "Changes complete"
+msgstr "Muudatused tehtud"
+
+#, c-format
+msgid "Growing %s"
+msgstr "Suurendamine: %s"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "Vormindamine: %s"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "Köite sildi muutmine: %s"

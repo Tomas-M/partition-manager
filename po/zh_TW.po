@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Partition Manager\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: Partition Manager contributors\n"
+"Language-Team: zh_TW\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Partition Manager"
+msgstr "分割區管理員"
+
+msgid "DEVICES"
+msgstr "裝置"
+
+msgid "Refresh devices"
+msgstr "重新整理裝置"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "先選擇磁碟，再選擇分割區或未配置空間。"
+
+msgid "Reading disks…"
+msgstr "正在讀取磁碟…"
+
+msgid "No disks were found."
+msgstr "找不到磁碟。"
+
+msgid "Select a device to begin."
+msgstr "請選擇裝置。"
+
+msgid "Check"
+msgstr "檢查"
+
+msgid "New partition"
+msgstr "新增分割區"
+
+msgid "Resize"
+msgstr "調整大小"
+
+msgid "Format"
+msgstr "格式化"
+
+msgid "New table…"
+msgstr "新增分割表…"
+
+msgid "Partition"
+msgstr "分割區"
+
+msgid "Filesystem"
+msgstr "檔案系統"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Undo"
+msgstr "復原"
+
+msgid "Review changes"
+msgstr "檢查變更"
+
+msgid "Apply changes"
+msgstr "套用變更"
+
+msgid "Add to plan"
+msgstr "加入計畫"
+
+msgid "Use all space"
+msgstr "使用全部空間"
+
+msgid "Unmount affected partitions"
+msgstr "卸載受影響的分割區"
+
+msgid "Disk properties"
+msgstr "磁碟內容"
+
+msgid "New partition table"
+msgstr "新增分割表"
+
+msgid "Save partition layout"
+msgstr "儲存分割配置"
+
+msgid "Checking device"
+msgstr "正在檢查裝置"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Close"
+msgstr "關閉"
+
+msgid "Save"
+msgstr "儲存"
+
+msgid "Rename"
+msgstr "重新命名"
+
+msgid "Delete"
+msgstr "刪除"
+
+msgid "Refresh"
+msgstr "重新整理"
+
+#, c-format
+msgid "Partition %u"
+msgstr "分割區 %u"
+
+msgid "Whole-device filesystem"
+msgstr "整個裝置的檔案系統"
+
+msgid "Unformatted"
+msgstr "未格式化"
+
+msgid "Unallocated space"
+msgstr "未配置空間"
+
+msgid "GPT repair needed"
+msgstr "需要修復 GPT"
+
+msgid "Missing partition table"
+msgstr "缺少分割表"
+
+msgid "Repair layout"
+msgstr "修復配置"
+
+msgid "This device is read-only."
+msgstr "此裝置為唯讀。"
+
+msgid "Unaddressed space"
+msgstr "無法存取的空間"
+
+msgid "Repair GPT to use this space."
+msgstr "修復 GPT 後即可使用此空間。"
+
+msgid "Available for a new partition"
+msgstr "可用於新增分割區"
+
+msgid "Create a partition table to add partitions."
+msgstr "建立分割表後才能新增分割區。"
+
+msgid "Unpartitioned"
+msgstr "未分割"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "分割區：%u · 已配置：%s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "%s 未配置"
+
+msgid "Existing partitions stay in place."
+msgstr "現有分割區會留在原位。"
+
+msgid "Create a partition here to make room for your files."
+msgstr "在此建立分割區以存放檔案。"
+
+msgid "Device"
+msgstr "裝置"
+
+msgid "Status"
+msgstr "狀態"
+
+msgid "Not mounted"
+msgstr "未掛載"
+
+msgid "In use"
+msgstr "使用中"
+
+msgid "Mounted"
+msgstr "已掛載"
+
+msgid "Will be created"
+msgstr "將建立"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "檔案系統：%s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "有待套用變更的裝置：%u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "沒有待套用的變更。磁碟維持原狀。"
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "唯讀工作階段。請以管理員身分執行以套用變更。"
+
+msgid "Resize new partition"
+msgstr "調整新分割區大小"
+
+msgid "Resize partition"
+msgstr "調整分割區大小"
+
+msgid "Format partition"
+msgstr "格式化分割區"
+
+msgid "Change volume label"
+msgstr "變更磁碟區標籤"
+
+msgid "Rename GPT partition"
+msgstr "重新命名 GPT 分割區"
+
+#, c-format
+msgid "Resize %s"
+msgstr "調整 %s 的大小"
+
+msgid "Add format to plan"
+msgstr "將格式化加入計畫"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "%s 上的所有檔案都將被刪除。"
+
+msgid "The other partitions will be kept."
+msgstr "其他分割區將保留。"
+
+msgid "Grow into the available space"
+msgstr "擴充到可用空間"
+
+msgid "Choose your partition size"
+msgstr "選擇分割區大小"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "拖曳右邊緣以擴充，起始位置維持不變。"
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "拖曳邊緣以調整大小，拖曳中央以移動。"
+
+msgid "Formatting creates an empty filesystem."
+msgstr "格式化會建立空白的檔案系統。"
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "選擇新分割區的檔案系統。"
+
+msgid "Volume label"
+msgstr "磁碟區標籤"
+
+msgid "GPT partition name"
+msgstr "GPT 分割區名稱"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s 將隨分割區一同擴充。"
+
+msgid "The unformatted partition will grow."
+msgstr "未格式化的分割區將擴充。"
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "檔案與現有分割區會留在原位。"
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "我接受變更使用中裝置的風險。"
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "這會取代所選裝置上的所有現有分割區。"
+
+msgid "GPT — Modern systems"
+msgstr "GPT — 現代系統"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — 舊系統"
+
+msgid "Discard pending changes?"
+msgstr "捨棄待套用的變更？"
+
+msgid "Keep editing"
+msgstr "繼續編輯"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "待執行的計畫將被捨棄。磁碟維持原狀。"
+
+msgid "Discard and close"
+msgstr "捨棄並關閉"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "建立 %s 分割表。所有現有分割區都將被移除。\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "修復 GPT 以使用磁碟的全部容量。\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "刪除分割區 %u（%s）。\n"
+
+msgid "Untitled"
+msgstr "未命名"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "建立分割區 %u：%s（%s）。\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "將分割區 %u 擴大至 %s。\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "將分割區 %u 的 GPT 名稱改為「%s」。\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "將分割區 %u 格式化為 %s。此分割區的現有檔案將被刪除。\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "擴大分割區 %2$u 上的 %1$s 檔案系統。\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "分割區 %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "將 %s 上的磁碟區標籤設為「%s」。\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "清除 %s 上的磁碟區標籤。\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "計畫中的變更已可套用。"
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "變更磁碟區標籤前請先卸載檔案系統。"
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "計畫涉及使用中的裝置。套用變更可能造成資料損毀或需要重新啟動。"
+
+msgid "Check again"
+msgstr "再次檢查"
+
+msgid "Unmounting partitions safely…"
+msgstr "正在安全卸載分割區…"
+
+msgid "Checking disk use…"
+msgstr "正在檢查磁碟使用情況…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "正在套用變更。請保持磁碟連線…"
+
+msgid "Applying changes"
+msgstr "正在套用變更"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "請保持磁碟連線，直到作業完成。"
+
+msgid "Changes written — restart required"
+msgstr "變更已寫入 — 需要重新啟動"
+
+msgid "Changes applied"
+msgstr "變更已套用"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "磁碟配置已變更。Linux 仍使用部分舊分割區記錄。請重新啟動後再使用已變更的分割區。"
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "要求的磁碟和檔案系統變更已完成。"
+
+msgid "Disk operations stopped"
+msgstr "磁碟作業已停止"
+
+msgid "Backing up partition table"
+msgstr "正在備份分割表"
+
+msgid "Writing partition table"
+msgstr "正在寫入分割表"
+
+msgid "Verifying partition table"
+msgstr "正在驗證分割表"
+
+msgid "Changes complete"
+msgstr "變更已完成"
+
+#, c-format
+msgid "Growing %s"
+msgstr "正在擴充 %s"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "正在格式化 %s"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "正在變更 %s 上的磁碟區標籤"

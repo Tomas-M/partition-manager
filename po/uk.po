@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Partition Manager\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: Partition Manager contributors\n"
+"Language-Team: uk\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10 == 1 && n%100 != 11 ? 0 : n%10 >= 2 && n%10 <= 4 && (n%100 < 12 || n%100 > 14) ? 1 : 2);\n"
+
+msgid "Partition Manager"
+msgstr "Менеджер розділів"
+
+msgid "DEVICES"
+msgstr "ПРИСТРОЇ"
+
+msgid "Refresh devices"
+msgstr "Оновити пристрої"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "Виберіть диск, а потім розділ або нерозподілений простір."
+
+msgid "Reading disks…"
+msgstr "Читання дисків…"
+
+msgid "No disks were found."
+msgstr "Дисків не знайдено."
+
+msgid "Select a device to begin."
+msgstr "Виберіть пристрій."
+
+msgid "Check"
+msgstr "Перевірити"
+
+msgid "New partition"
+msgstr "Новий розділ"
+
+msgid "Resize"
+msgstr "Змінити розмір"
+
+msgid "Format"
+msgstr "Форматувати"
+
+msgid "New table…"
+msgstr "Нова таблиця…"
+
+msgid "Partition"
+msgstr "Розділ"
+
+msgid "Filesystem"
+msgstr "Файлова система"
+
+msgid "Size"
+msgstr "Розмір"
+
+msgid "Undo"
+msgstr "Скасувати дію"
+
+msgid "Review changes"
+msgstr "Переглянути зміни"
+
+msgid "Apply changes"
+msgstr "Застосувати зміни"
+
+msgid "Add to plan"
+msgstr "Додати до плану"
+
+msgid "Use all space"
+msgstr "Використати весь простір"
+
+msgid "Unmount affected partitions"
+msgstr "Демонтувати задіяні розділи"
+
+msgid "Disk properties"
+msgstr "Властивості диска"
+
+msgid "New partition table"
+msgstr "Нова таблиця розділів"
+
+msgid "Save partition layout"
+msgstr "Зберегти схему розділів"
+
+msgid "Checking device"
+msgstr "Перевірка пристрою"
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Close"
+msgstr "Закрити"
+
+msgid "Save"
+msgstr "Зберегти"
+
+msgid "Rename"
+msgstr "Перейменувати"
+
+msgid "Delete"
+msgstr "Видалити"
+
+msgid "Refresh"
+msgstr "Оновити"
+
+#, c-format
+msgid "Partition %u"
+msgstr "Розділ %u"
+
+msgid "Whole-device filesystem"
+msgstr "Файлова система на всьому пристрої"
+
+msgid "Unformatted"
+msgstr "Неформатовано"
+
+msgid "Unallocated space"
+msgstr "Нерозподілений простір"
+
+msgid "GPT repair needed"
+msgstr "Потрібно виправити GPT"
+
+msgid "Missing partition table"
+msgstr "Немає таблиці розділів"
+
+msgid "Repair layout"
+msgstr "Виправити розмітку"
+
+msgid "This device is read-only."
+msgstr "Цей пристрій доступний лише для читання."
+
+msgid "Unaddressed space"
+msgstr "Недоступний простір"
+
+msgid "Repair GPT to use this space."
+msgstr "Виправте GPT, щоб використати цей простір."
+
+msgid "Available for a new partition"
+msgstr "Доступно для нового розділу"
+
+msgid "Create a partition table to add partitions."
+msgstr "Створіть таблицю, щоб додавати розділи."
+
+msgid "Unpartitioned"
+msgstr "Без розділів"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "Розділи: %u · Виділено: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "%s не розподілено"
+
+msgid "Existing partitions stay in place."
+msgstr "Наявні розділи залишаться на місці."
+
+msgid "Create a partition here to make room for your files."
+msgstr "Створіть тут розділ для своїх файлів."
+
+msgid "Device"
+msgstr "Пристрій"
+
+msgid "Status"
+msgstr "Стан"
+
+msgid "Not mounted"
+msgstr "Не змонтовано"
+
+msgid "In use"
+msgstr "Використовується"
+
+msgid "Mounted"
+msgstr "Змонтовано"
+
+msgid "Will be created"
+msgstr "Буде створено"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "Файлова система: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "Пристрої з незастосованими змінами: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "Немає незастосованих змін. Диски не змінено."
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "Лише читання. Для застосування змін запустіть від імені адміністратора."
+
+msgid "Resize new partition"
+msgstr "Змінити розмір нового розділу"
+
+msgid "Resize partition"
+msgstr "Змінити розмір розділу"
+
+msgid "Format partition"
+msgstr "Форматувати розділ"
+
+msgid "Change volume label"
+msgstr "Змінити мітку тому"
+
+msgid "Rename GPT partition"
+msgstr "Перейменувати розділ GPT"
+
+#, c-format
+msgid "Resize %s"
+msgstr "Змінити розмір %s"
+
+msgid "Add format to plan"
+msgstr "Додати форматування до плану"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "Усі файли на %s буде видалено."
+
+msgid "The other partitions will be kept."
+msgstr "Інші розділи буде збережено."
+
+msgid "Grow into the available space"
+msgstr "Збільшити на вільне місце"
+
+msgid "Choose your partition size"
+msgstr "Виберіть розмір розділу"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "Перетягніть правий край для збільшення. Початок не зміститься."
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "Перетягніть край для зміни розміру або центр для переміщення."
+
+msgid "Formatting creates an empty filesystem."
+msgstr "Форматування створює порожню файлову систему."
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "Виберіть файлову систему для нового розділу."
+
+msgid "Volume label"
+msgstr "Мітка тому"
+
+msgid "GPT partition name"
+msgstr "Назва розділу GPT"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s збільшиться разом із розділом."
+
+msgid "The unformatted partition will grow."
+msgstr "Неформатований розділ збільшиться."
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "Файли й наявні розділи залишаться на місці."
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "Я приймаю ризик зміни пристроїв, що використовуються."
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "Це замінить усі наявні розділи вибраного пристрою."
+
+msgid "GPT — Modern systems"
+msgstr "GPT — Сучасні системи"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — Старі системи"
+
+msgid "Discard pending changes?"
+msgstr "Відкинути незастосовані зміни?"
+
+msgid "Keep editing"
+msgstr "Продовжити редагування"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "План буде відкинуто. Диски залишаться без змін."
+
+msgid "Discard and close"
+msgstr "Відкинути й закрити"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "Створити таблицю розділів %s. Усі наявні розділи буде видалено.\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "Виправити GPT, щоб використати весь обсяг диска.\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "Видалити розділ %u (%s).\n"
+
+msgid "Untitled"
+msgstr "Без назви"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "Створити розділ %u: %s (%s).\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "Збільшити розділ %u до %s.\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "Змінити назву GPT розділу %u на «%s».\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "Відформатувати розділ %u як %s. Наявні на ньому файли буде видалено.\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "Збільшити файлову систему %s на розділі %u.\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "розділ %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "Установити для тому на %s мітку «%s».\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "Видалити мітку тому на %s.\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "Заплановані зміни готові до застосування."
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "Розмонтуйте файлову систему перед зміною мітки тому."
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "План стосується пристрою, який використовується. Зміни можуть пошкодити дані або вимагати перезапуску."
+
+msgid "Check again"
+msgstr "Перевірити знову"
+
+msgid "Unmounting partitions safely…"
+msgstr "Безпечне розмонтування розділів…"
+
+msgid "Checking disk use…"
+msgstr "Перевірка використання дисків…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "Застосування змін. Не від’єднуйте диск…"
+
+msgid "Applying changes"
+msgstr "Застосування змін"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "Не від’єднуйте диск до завершення операції."
+
+msgid "Changes written — restart required"
+msgstr "Зміни записано — Потрібен перезапуск"
+
+msgid "Changes applied"
+msgstr "Зміни застосовано"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "Розмітку диска змінено. Linux ще використовує деякі старі записи. Перезапустіть систему перед використанням змінених розділів."
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "Зміни дисків і файлових систем завершено."
+
+msgid "Disk operations stopped"
+msgstr "Дискові операції зупинено"
+
+msgid "Backing up partition table"
+msgstr "Резервне копіювання таблиці розділів"
+
+msgid "Writing partition table"
+msgstr "Запис таблиці розділів"
+
+msgid "Verifying partition table"
+msgstr "Перевірка таблиці розділів"
+
+msgid "Changes complete"
+msgstr "Зміни завершено"
+
+#, c-format
+msgid "Growing %s"
+msgstr "Збільшення %s"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "Форматування %s"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "Зміна мітки тому на %s"

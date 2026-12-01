@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Partition Manager\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: Partition Manager contributors\n"
+"Language-Team: fi\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Partition Manager"
+msgstr "Osionhallinta"
+
+msgid "DEVICES"
+msgstr "LAITTEET"
+
+msgid "Refresh devices"
+msgstr "Päivitä laitteet"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "Valitse levy ja sitten osio tai varaamaton tila."
+
+msgid "Reading disks…"
+msgstr "Luetaan levyjä…"
+
+msgid "No disks were found."
+msgstr "Levyjä ei löytynyt."
+
+msgid "Select a device to begin."
+msgstr "Aloita valitsemalla laite."
+
+msgid "Check"
+msgstr "Tarkista"
+
+msgid "New partition"
+msgstr "Uusi osio"
+
+msgid "Resize"
+msgstr "Muuta kokoa"
+
+msgid "Format"
+msgstr "Alusta"
+
+msgid "New table…"
+msgstr "Uusi taulu…"
+
+msgid "Partition"
+msgstr "Osio"
+
+msgid "Filesystem"
+msgstr "Tiedostojärjestelmä"
+
+msgid "Size"
+msgstr "Koko"
+
+msgid "Undo"
+msgstr "Kumoa"
+
+msgid "Review changes"
+msgstr "Tarkista muutokset"
+
+msgid "Apply changes"
+msgstr "Toteuta muutokset"
+
+msgid "Add to plan"
+msgstr "Lisää suunnitelmaan"
+
+msgid "Use all space"
+msgstr "Käytä koko tila"
+
+msgid "Unmount affected partitions"
+msgstr "Irrota kyseiset osiot"
+
+msgid "Disk properties"
+msgstr "Levyn ominaisuudet"
+
+msgid "New partition table"
+msgstr "Uusi osiotaulu"
+
+msgid "Save partition layout"
+msgstr "Tallenna osioasettelu"
+
+msgid "Checking device"
+msgstr "Tarkistetaan laitetta"
+
+msgid "Cancel"
+msgstr "Peruuta"
+
+msgid "Close"
+msgstr "Sulje"
+
+msgid "Save"
+msgstr "Tallenna"
+
+msgid "Rename"
+msgstr "Nimeä uudelleen"
+
+msgid "Delete"
+msgstr "Poista"
+
+msgid "Refresh"
+msgstr "Päivitä"
+
+#, c-format
+msgid "Partition %u"
+msgstr "Osio %u"
+
+msgid "Whole-device filesystem"
+msgstr "Koko laitteen tiedostojärjestelmä"
+
+msgid "Unformatted"
+msgstr "Alustamaton"
+
+msgid "Unallocated space"
+msgstr "Varaamaton tila"
+
+msgid "GPT repair needed"
+msgstr "GPT on korjattava"
+
+msgid "Missing partition table"
+msgstr "Osiotaulu puuttuu"
+
+msgid "Repair layout"
+msgstr "Korjaa osiointi"
+
+msgid "This device is read-only."
+msgstr "Laite on vain luku -tilassa."
+
+msgid "Unaddressed space"
+msgstr "Tilaa ei voi käyttää"
+
+msgid "Repair GPT to use this space."
+msgstr "Korjaa GPT, jotta voit käyttää tätä tilaa."
+
+msgid "Available for a new partition"
+msgstr "Käytettävissä uudelle osiolle"
+
+msgid "Create a partition table to add partitions."
+msgstr "Luo osiotaulu, jotta voit lisätä osioita."
+
+msgid "Unpartitioned"
+msgstr "Osioimaton"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "Osiot: %u · Varattu: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "%s varaamatta"
+
+msgid "Existing partitions stay in place."
+msgstr "Nykyiset osiot pysyvät paikoillaan."
+
+msgid "Create a partition here to make room for your files."
+msgstr "Luo tähän osio tiedostoillesi."
+
+msgid "Device"
+msgstr "Laite"
+
+msgid "Status"
+msgstr "Tila"
+
+msgid "Not mounted"
+msgstr "Ei liitetty"
+
+msgid "In use"
+msgstr "Käytössä"
+
+msgid "Mounted"
+msgstr "Liitetty"
+
+msgid "Will be created"
+msgstr "Luodaan"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "Tiedostojärjestelmä: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "Laitteita, joilla on odottavia muutoksia: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "Ei odottavia muutoksia. Levyt ovat ennallaan."
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "Vain luku. Ota muutokset käyttöön suorittamalla järjestelmänvalvojana."
+
+msgid "Resize new partition"
+msgstr "Muuta uuden osion kokoa"
+
+msgid "Resize partition"
+msgstr "Muuta osion kokoa"
+
+msgid "Format partition"
+msgstr "Alusta osio"
+
+msgid "Change volume label"
+msgstr "Muuta taltion nimeä"
+
+msgid "Rename GPT partition"
+msgstr "Nimeä GPT-osio uudelleen"
+
+#, c-format
+msgid "Resize %s"
+msgstr "Muuta kokoa: %s"
+
+msgid "Add format to plan"
+msgstr "Lisää alustus suunnitelmaan"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "Kaikki kohteen %s tiedostot poistetaan."
+
+msgid "The other partitions will be kept."
+msgstr "Muut osiot säilyvät."
+
+msgid "Grow into the available space"
+msgstr "Laajenna vapaaseen tilaan"
+
+msgid "Choose your partition size"
+msgstr "Valitse osion koko"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "Laajenna vetämällä oikeaa reunaa. Alku pysyy paikallaan."
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "Muuta kokoa vetämällä reunaa tai siirrä keskeltä."
+
+msgid "Formatting creates an empty filesystem."
+msgstr "Alustus luo tyhjän tiedostojärjestelmän."
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "Valitse uudelle osiolle tiedostojärjestelmä."
+
+msgid "Volume label"
+msgstr "Taltion nimi"
+
+msgid "GPT partition name"
+msgstr "GPT-osion nimi"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s kasvaa osion mukana."
+
+msgid "The unformatted partition will grow."
+msgstr "Alustamaton osio kasvaa."
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "Tiedostot ja nykyiset osiot pysyvät paikoillaan."
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "Hyväksyn käytössä olevien laitteiden muuttamisen riskin."
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "Tämä korvaa kaikki valitun laitteen nykyiset osiot."
+
+msgid "GPT — Modern systems"
+msgstr "GPT — Uudet järjestelmät"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — Vanhat järjestelmät"
+
+msgid "Discard pending changes?"
+msgstr "Hylätäänkö odottavat muutokset?"
+
+msgid "Keep editing"
+msgstr "Jatka muokkausta"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "Suunnitelma hylätään. Levyt säilyvät ennallaan."
+
+msgid "Discard and close"
+msgstr "Hylkää ja sulje"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "Luo %s-osiotaulu. Kaikki nykyiset osiot poistetaan.\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "Korjaa GPT, jotta koko levyn kapasiteetti saadaan käyttöön.\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "Poista osio %u (%s).\n"
+
+msgid "Untitled"
+msgstr "Nimetön"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "Luo osio %u: %s (%s).\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "Kasvata osio %u kokoon %s.\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "Vaihda osion %u GPT-nimeksi ”%s”.\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "Alusta osio %u muotoon %s. Osion tiedostot poistetaan.\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "Kasvata %s-tiedostojärjestelmää osiolla %u.\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "osio %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "Aseta taltiolle %s nimi ”%s”.\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "Poista taltion %s nimi.\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "Suunnitellut muutokset ovat valmiit toteutettaviksi."
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "Irrota tiedostojärjestelmä ennen taltion nimen vaihtamista."
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "Suunnitelma koskee käytössä olevaa laitetta. Muutokset voivat vahingoittaa tietoja tai vaatia uudelleenkäynnistyksen."
+
+msgid "Check again"
+msgstr "Tarkista uudelleen"
+
+msgid "Unmounting partitions safely…"
+msgstr "Irrotetaan osioita turvallisesti…"
+
+msgid "Checking disk use…"
+msgstr "Tarkistetaan levyn käyttöä…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "Toteutetaan muutoksia. Pidä levy kytkettynä…"
+
+msgid "Applying changes"
+msgstr "Toteutetaan muutoksia"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "Pidä levy kytkettynä toiminnon päättymiseen asti."
+
+msgid "Changes written — restart required"
+msgstr "Muutokset kirjoitettu — Käynnistä uudelleen"
+
+msgid "Changes applied"
+msgstr "Muutokset toteutettu"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "Levyn osiointi muuttui. Linux käyttää vielä joitakin vanhoja osiotietoja. Käynnistä uudelleen ennen muuttuneiden osioiden käyttöä."
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "Levy- ja tiedostojärjestelmämuutokset ovat valmiit."
+
+msgid "Disk operations stopped"
+msgstr "Levytoiminnot keskeytettiin"
+
+msgid "Backing up partition table"
+msgstr "Varmuuskopioidaan osiotaulua"
+
+msgid "Writing partition table"
+msgstr "Kirjoitetaan osiotaulua"
+
+msgid "Verifying partition table"
+msgstr "Tarkistetaan osiotaulua"
+
+msgid "Changes complete"
+msgstr "Muutokset valmiit"
+
+#, c-format
+msgid "Growing %s"
+msgstr "Laajennetaan: %s"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "Alustetaan: %s"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "Vaihdetaan taltion nimeä: %s"

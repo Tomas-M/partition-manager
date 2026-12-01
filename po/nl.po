@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Partition Manager\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: Partition Manager contributors\n"
+"Language-Team: nl\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Partition Manager"
+msgstr "Partitiebeheer"
+
+msgid "DEVICES"
+msgstr "APPARATEN"
+
+msgid "Refresh devices"
+msgstr "Apparaten vernieuwen"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "Kies een schijf en daarna een partitie of niet-toegewezen ruimte."
+
+msgid "Reading disks…"
+msgstr "Schijven lezen…"
+
+msgid "No disks were found."
+msgstr "Geen schijven gevonden."
+
+msgid "Select a device to begin."
+msgstr "Kies een apparaat om te beginnen."
+
+msgid "Check"
+msgstr "Controleren"
+
+msgid "New partition"
+msgstr "Nieuwe partitie"
+
+msgid "Resize"
+msgstr "Grootte wijzigen"
+
+msgid "Format"
+msgstr "Formatteren"
+
+msgid "New table…"
+msgstr "Nieuwe tabel…"
+
+msgid "Partition"
+msgstr "Partitie"
+
+msgid "Filesystem"
+msgstr "Bestandssysteem"
+
+msgid "Size"
+msgstr "Grootte"
+
+msgid "Undo"
+msgstr "Ongedaan maken"
+
+msgid "Review changes"
+msgstr "Wijzigingen bekijken"
+
+msgid "Apply changes"
+msgstr "Wijzigingen toepassen"
+
+msgid "Add to plan"
+msgstr "Toevoegen aan plan"
+
+msgid "Use all space"
+msgstr "Alle ruimte gebruiken"
+
+msgid "Unmount affected partitions"
+msgstr "Betrokken partities ontkoppelen"
+
+msgid "Disk properties"
+msgstr "Schijfeigenschappen"
+
+msgid "New partition table"
+msgstr "Nieuwe partitietabel"
+
+msgid "Save partition layout"
+msgstr "Partitie-indeling opslaan"
+
+msgid "Checking device"
+msgstr "Apparaat controleren"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Close"
+msgstr "Sluiten"
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Rename"
+msgstr "Naam wijzigen"
+
+msgid "Delete"
+msgstr "Verwijderen"
+
+msgid "Refresh"
+msgstr "Vernieuwen"
+
+#, c-format
+msgid "Partition %u"
+msgstr "Partitie %u"
+
+msgid "Whole-device filesystem"
+msgstr "Bestandssysteem op het hele apparaat"
+
+msgid "Unformatted"
+msgstr "Ongeformatteerd"
+
+msgid "Unallocated space"
+msgstr "Niet-toegewezen ruimte"
+
+msgid "GPT repair needed"
+msgstr "GPT-reparatie nodig"
+
+msgid "Missing partition table"
+msgstr "Partitietabel ontbreekt"
+
+msgid "Repair layout"
+msgstr "Indeling herstellen"
+
+msgid "This device is read-only."
+msgstr "Dit apparaat is alleen-lezen."
+
+msgid "Unaddressed space"
+msgstr "Onbereikbare ruimte"
+
+msgid "Repair GPT to use this space."
+msgstr "Herstel GPT om deze ruimte te gebruiken."
+
+msgid "Available for a new partition"
+msgstr "Beschikbaar voor een nieuwe partitie"
+
+msgid "Create a partition table to add partitions."
+msgstr "Maak een partitietabel om partities toe te voegen."
+
+msgid "Unpartitioned"
+msgstr "Zonder partities"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "Partities: %u · Toegewezen: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "%s niet toegewezen"
+
+msgid "Existing partitions stay in place."
+msgstr "Bestaande partities blijven op hun plek."
+
+msgid "Create a partition here to make room for your files."
+msgstr "Maak hier een partitie voor je bestanden."
+
+msgid "Device"
+msgstr "Apparaat"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Not mounted"
+msgstr "Niet aangekoppeld"
+
+msgid "In use"
+msgstr "In gebruik"
+
+msgid "Mounted"
+msgstr "Aangekoppeld"
+
+msgid "Will be created"
+msgstr "Wordt aangemaakt"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "Bestandssysteem: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "Apparaten met openstaande wijzigingen: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "Geen openstaande wijzigingen. Je schijven zijn ongewijzigd."
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "Alleen-lezen. Voer uit als beheerder om wijzigingen toe te passen."
+
+msgid "Resize new partition"
+msgstr "Grootte nieuwe partitie wijzigen"
+
+msgid "Resize partition"
+msgstr "Partitiegrootte wijzigen"
+
+msgid "Format partition"
+msgstr "Partitie formatteren"
+
+msgid "Change volume label"
+msgstr "Volumelabel wijzigen"
+
+msgid "Rename GPT partition"
+msgstr "GPT-partitie hernoemen"
+
+#, c-format
+msgid "Resize %s"
+msgstr "Grootte wijzigen van %s"
+
+msgid "Add format to plan"
+msgstr "Formattering aan plan toevoegen"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "Alle bestanden op %s worden gewist."
+
+msgid "The other partitions will be kept."
+msgstr "De andere partities blijven behouden."
+
+msgid "Grow into the available space"
+msgstr "Uitbreiden naar vrije ruimte"
+
+msgid "Choose your partition size"
+msgstr "Kies de partitiegrootte"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "Sleep de rechterrand om uit te breiden. Het begin blijft vast."
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "Sleep een rand voor de grootte of het midden om te verplaatsen."
+
+msgid "Formatting creates an empty filesystem."
+msgstr "Formatteren maakt een leeg bestandssysteem."
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "Kies een bestandssysteem voor de nieuwe partitie."
+
+msgid "Volume label"
+msgstr "Volumelabel"
+
+msgid "GPT partition name"
+msgstr "GPT-partitienaam"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s groeit mee met de partitie."
+
+msgid "The unformatted partition will grow."
+msgstr "De ongeformatteerde partitie wordt vergroot."
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "Je bestanden en de bestaande partities blijven op hun plek."
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "Ik aanvaard het risico van wijzigingen aan apparaten die in gebruik zijn."
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "Dit vervangt alle bestaande partities op het geselecteerde apparaat."
+
+msgid "GPT — Modern systems"
+msgstr "GPT — Moderne systemen"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — Oudere systemen"
+
+msgid "Discard pending changes?"
+msgstr "Openstaande wijzigingen verwerpen?"
+
+msgid "Keep editing"
+msgstr "Doorgaan met bewerken"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "Het plan wordt verworpen. Je schijven blijven ongewijzigd."
+
+msgid "Discard and close"
+msgstr "Verwerpen en sluiten"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "Maak een %s-partitietabel. Alle bestaande partities worden verwijderd.\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "Herstel GPT om de hele schijf te gebruiken.\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "Verwijder partitie %u (%s).\n"
+
+msgid "Untitled"
+msgstr "Naamloos"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "Maak partitie %u: %s (%s).\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "Vergroot partitie %u tot %s.\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "Wijzig de GPT-naam van partitie %u in ‘%s’.\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "Formatteer partitie %u als %s. Bestaande bestanden op deze partitie worden gewist.\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "Vergroot het %s-bestandssysteem op partitie %u.\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "partitie %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "Stel het volumelabel op %s in op ‘%s’.\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "Verwijder het volumelabel op %s.\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "De geplande wijzigingen zijn klaar om toe te passen."
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "Ontkoppel het bestandssysteem voordat je het volumelabel wijzigt."
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "Het plan raakt een apparaat in gebruik. Toepassen kan gegevens beschadigen of een herstart vereisen."
+
+msgid "Check again"
+msgstr "Opnieuw controleren"
+
+msgid "Unmounting partitions safely…"
+msgstr "Partities veilig ontkoppelen…"
+
+msgid "Checking disk use…"
+msgstr "Schijfgebruik controleren…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "Wijzigingen toepassen. Laat de schijf aangesloten…"
+
+msgid "Applying changes"
+msgstr "Wijzigingen toepassen"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "Laat de schijf aangesloten tot de bewerking klaar is."
+
+msgid "Changes written — restart required"
+msgstr "Wijzigingen geschreven — Herstart vereist"
+
+msgid "Changes applied"
+msgstr "Wijzigingen toegepast"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "De schijfindeling is gewijzigd. Linux gebruikt nog enkele oude partitiegegevens. Herstart voordat je de gewijzigde partities gebruikt."
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "De wijzigingen aan schijven en bestandssystemen zijn voltooid."
+
+msgid "Disk operations stopped"
+msgstr "Schijfbewerkingen gestopt"
+
+msgid "Backing up partition table"
+msgstr "Partitietabel back-uppen"
+
+msgid "Writing partition table"
+msgstr "Partitietabel schrijven"
+
+msgid "Verifying partition table"
+msgstr "Partitietabel verifiëren"
+
+msgid "Changes complete"
+msgstr "Wijzigingen voltooid"
+
+#, c-format
+msgid "Growing %s"
+msgstr "Uitbreiden: %s"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "Formatteren: %s"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "Volumelabel wijzigen op %s"

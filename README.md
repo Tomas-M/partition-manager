@@ -14,7 +14,7 @@ An example Windows disk layout with EFI, System and Data partitions.
 
 ## Build and run
 
-On Debian 13, install `build-essential`, `pkg-config`, `libgtk-3-dev`,
+On Debian 13, install `build-essential`, `gettext`, `pkg-config`, `libgtk-3-dev`,
 `libjson-glib-dev` and `libudev-dev`, then run:
 
 ```sh
@@ -33,10 +33,14 @@ Loop devices are hidden unless `--include-loop` is passed, including with
 inventory displays “No disks were found.” Slax's launcher uses the default
 device filter.
 
-`make install` installs the executable, desktop entry, icon and icon license.
-`DESTDIR` and `PREFIX` are supported. Slax's desktop compile recipe builds
+`make install` installs the executable, desktop entry, icon and gettext catalogs.
+`DESTDIR`, `PREFIX` and `localedir` are supported. Slax's desktop compile recipe builds
 and packages Partition Manager in its disposable compilation branch, with runtime
 library dependencies derived by `dpkg-shlibdeps`.
+
+The `po/` directory contains the GNU gettext translations. Run `sh po/update`
+after changing a marked source message. Desktop entry translations are kept
+in `partition-manager.desktop`.
 
 ## Scope and interaction
 

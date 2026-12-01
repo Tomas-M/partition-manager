@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Partition Manager\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: Partition Manager contributors\n"
+"Language-Team: tr\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Partition Manager"
+msgstr "Bölüm Yöneticisi"
+
+msgid "DEVICES"
+msgstr "AYGITLAR"
+
+msgid "Refresh devices"
+msgstr "Aygıtları yenile"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "Bir disk, ardından bölüm veya ayrılmamış alan seçin."
+
+msgid "Reading disks…"
+msgstr "Diskler okunuyor…"
+
+msgid "No disks were found."
+msgstr "Disk bulunamadı."
+
+msgid "Select a device to begin."
+msgstr "Başlamak için bir aygıt seçin."
+
+msgid "Check"
+msgstr "Denetle"
+
+msgid "New partition"
+msgstr "Yeni bölüm"
+
+msgid "Resize"
+msgstr "Boyutlandır"
+
+msgid "Format"
+msgstr "Biçimlendir"
+
+msgid "New table…"
+msgstr "Yeni tablo…"
+
+msgid "Partition"
+msgstr "Bölüm"
+
+msgid "Filesystem"
+msgstr "Dosya sistemi"
+
+msgid "Size"
+msgstr "Boyut"
+
+msgid "Undo"
+msgstr "Geri al"
+
+msgid "Review changes"
+msgstr "Değişiklikleri incele"
+
+msgid "Apply changes"
+msgstr "Değişiklikleri uygula"
+
+msgid "Add to plan"
+msgstr "Plana ekle"
+
+msgid "Use all space"
+msgstr "Tüm alanı kullan"
+
+msgid "Unmount affected partitions"
+msgstr "Etkilenen bölümleri ayır"
+
+msgid "Disk properties"
+msgstr "Disk özellikleri"
+
+msgid "New partition table"
+msgstr "Yeni bölüm tablosu"
+
+msgid "Save partition layout"
+msgstr "Bölüm düzenini kaydet"
+
+msgid "Checking device"
+msgstr "Aygıt denetleniyor"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "Save"
+msgstr "Kaydet"
+
+msgid "Rename"
+msgstr "Yeniden adlandır"
+
+msgid "Delete"
+msgstr "Sil"
+
+msgid "Refresh"
+msgstr "Yenile"
+
+#, c-format
+msgid "Partition %u"
+msgstr "Bölüm %u"
+
+msgid "Whole-device filesystem"
+msgstr "Tüm aygıtta dosya sistemi"
+
+msgid "Unformatted"
+msgstr "Biçimlendirilmemiş"
+
+msgid "Unallocated space"
+msgstr "Ayrılmamış alan"
+
+msgid "GPT repair needed"
+msgstr "GPT onarılmalı"
+
+msgid "Missing partition table"
+msgstr "Bölüm tablosu yok"
+
+msgid "Repair layout"
+msgstr "Düzeni onar"
+
+msgid "This device is read-only."
+msgstr "Bu aygıt salt okunur."
+
+msgid "Unaddressed space"
+msgstr "Erişilemeyen alan"
+
+msgid "Repair GPT to use this space."
+msgstr "Bu alanı kullanmak için GPT’yi onarın."
+
+msgid "Available for a new partition"
+msgstr "Yeni bölüm için kullanılabilir"
+
+msgid "Create a partition table to add partitions."
+msgstr "Bölüm eklemek için bölüm tablosu oluşturun."
+
+msgid "Unpartitioned"
+msgstr "Bölümsüz"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "Bölümler: %u · Ayrılan: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "%s ayrılmamış"
+
+msgid "Existing partitions stay in place."
+msgstr "Mevcut bölümler yerinde kalır."
+
+msgid "Create a partition here to make room for your files."
+msgstr "Dosyalarınız için burada bir bölüm oluşturun."
+
+msgid "Device"
+msgstr "Aygıt"
+
+msgid "Status"
+msgstr "Durum"
+
+msgid "Not mounted"
+msgstr "Bağlı değil"
+
+msgid "In use"
+msgstr "Kullanımda"
+
+msgid "Mounted"
+msgstr "Bağlı"
+
+msgid "Will be created"
+msgstr "Oluşturulacak"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "Dosya sistemi: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "Bekleyen değişiklik olan aygıtlar: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "Bekleyen değişiklik yok. Diskleriniz değişmedi."
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "Salt okunur oturum. Değişiklikleri uygulamak için yönetici olarak çalıştırın."
+
+msgid "Resize new partition"
+msgstr "Yeni bölümü boyutlandır"
+
+msgid "Resize partition"
+msgstr "Bölümü boyutlandır"
+
+msgid "Format partition"
+msgstr "Bölümü biçimlendir"
+
+msgid "Change volume label"
+msgstr "Birim etiketini değiştir"
+
+msgid "Rename GPT partition"
+msgstr "GPT bölümünü yeniden adlandır"
+
+#, c-format
+msgid "Resize %s"
+msgstr "%s boyutunu değiştir"
+
+msgid "Add format to plan"
+msgstr "Biçimlendirmeyi plana ekle"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "%s üzerindeki tüm dosyalar silinecek."
+
+msgid "The other partitions will be kept."
+msgstr "Diğer bölümler korunacak."
+
+msgid "Grow into the available space"
+msgstr "Boş alana doğru büyüt"
+
+msgid "Choose your partition size"
+msgstr "Bölüm boyutunu seçin"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "Büyütmek için sağ kenarı sürükleyin. Başlangıç sabit kalır."
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "Boyutlandırmak için kenarı, taşımak için ortayı sürükleyin."
+
+msgid "Formatting creates an empty filesystem."
+msgstr "Biçimlendirme boş bir dosya sistemi oluşturur."
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "Yeni bölüm için bir dosya sistemi seçin."
+
+msgid "Volume label"
+msgstr "Birim etiketi"
+
+msgid "GPT partition name"
+msgstr "GPT bölüm adı"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s bölümle birlikte büyüyecek."
+
+msgid "The unformatted partition will grow."
+msgstr "Biçimlendirilmemiş bölüm büyüyecek."
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "Dosyalarınız ve mevcut bölümler yerinde kalır."
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "Kullanımdaki aygıtları değiştirme riskini kabul ediyorum."
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "Bu işlem seçilen aygıttaki mevcut tüm bölümlerin yerini alır."
+
+msgid "GPT — Modern systems"
+msgstr "GPT — Modern sistemler"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — Eski sistemler"
+
+msgid "Discard pending changes?"
+msgstr "Bekleyen değişiklikler vazgeçilsin mi?"
+
+msgid "Keep editing"
+msgstr "Düzenlemeye devam et"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "Bekleyen plan iptal edilecek. Diskler değişmeden kalacak."
+
+msgid "Discard and close"
+msgstr "Vazgeç ve kapat"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "%s bölüm tablosu oluştur. Tüm mevcut bölümler kaldırılacak.\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "Diskin tüm kapasitesini kullanmak için GPT’yi onar.\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "%u numaralı bölümü sil (%s).\n"
+
+msgid "Untitled"
+msgstr "Adsız"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "%u numaralı bölümü oluştur: %s (%s).\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "%u numaralı bölümü %s boyutuna büyüt.\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "%u numaralı bölümün GPT adını “%s” olarak değiştir.\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "%u numaralı bölümü %s olarak biçimlendir. Bu bölümdeki mevcut dosyalar silinecek.\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "%2$u numaralı bölümdeki %1$s dosya sistemini büyüt.\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "%u numaralı bölüm"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "%s üzerindeki birim etiketini “%s” yap.\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "%s üzerindeki birim etiketini kaldır.\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "Planlanan değişiklikler uygulanmaya hazır."
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "Birim etiketini değiştirmeden önce dosya sistemini ayırın."
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "Plan kullanımdaki bir aygıtı etkiliyor. Uygulamak verilere zarar verebilir veya yeniden başlatma gerektirebilir."
+
+msgid "Check again"
+msgstr "Yeniden denetle"
+
+msgid "Unmounting partitions safely…"
+msgstr "Bölümler güvenli biçimde ayrılıyor…"
+
+msgid "Checking disk use…"
+msgstr "Disk kullanımı denetleniyor…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "Değişiklikler uygulanıyor. Diski bağlı tutun…"
+
+msgid "Applying changes"
+msgstr "Değişiklikler uygulanıyor"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "İşlem tamamlanana kadar diski bağlı tutun."
+
+msgid "Changes written — restart required"
+msgstr "Değişiklikler yazıldı — Yeniden başlatma gerekli"
+
+msgid "Changes applied"
+msgstr "Değişiklikler uygulandı"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "Disk düzeni değişti. Linux hâlâ bazı eski bölüm kayıtlarını kullanıyor. Değişen bölümleri kullanmadan önce yeniden başlatın."
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "İstenen disk ve dosya sistemi değişiklikleri tamamlandı."
+
+msgid "Disk operations stopped"
+msgstr "Disk işlemleri durduruldu"
+
+msgid "Backing up partition table"
+msgstr "Bölüm tablosu yedekleniyor"
+
+msgid "Writing partition table"
+msgstr "Bölüm tablosu yazılıyor"
+
+msgid "Verifying partition table"
+msgstr "Bölüm tablosu doğrulanıyor"
+
+msgid "Changes complete"
+msgstr "Değişiklikler tamamlandı"
+
+#, c-format
+msgid "Growing %s"
+msgstr "%s büyütülüyor"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "%s biçimlendiriliyor"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "%s üzerindeki birim etiketi değiştiriliyor"

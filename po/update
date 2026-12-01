@@ -1,0 +1,14 @@
+#!/bin/sh
+# Merge the marked application messages into the GNU gettext catalogs.
+set -eu
+THIS=$(CDPATH= cd "$(dirname "$0")" && pwd)
+cd "$THIS/.."
+TEMPLATE=$(mktemp)
+trap 'rm -f "$TEMPLATE"' 0
+xgettext --from-code=UTF-8 --keyword= --keyword=tr --flag=tr:1:pass-c-format \
+   --flag=g_strdup_printf:1:c-format --flag=g_string_append_printf:2:c-format \
+   --add-comments=TRANSLATORS: --package-name="Partition Manager" --no-wrap \
+   -o "$TEMPLATE" main.c ui.c model.c engine.c
+for PO in "$THIS"/*.po; do
+    msgmerge --update --backup=none --no-fuzzy-matching --no-wrap "$PO" "$TEMPLATE"
+done

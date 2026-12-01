@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Partition Manager\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: Partition Manager contributors\n"
+"Language-Team: zh_CN\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Partition Manager"
+msgstr "分区管理器"
+
+msgid "DEVICES"
+msgstr "设备"
+
+msgid "Refresh devices"
+msgstr "刷新设备"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "先选择磁盘，再选择分区或未分配空间。"
+
+msgid "Reading disks…"
+msgstr "正在读取磁盘…"
+
+msgid "No disks were found."
+msgstr "未找到磁盘。"
+
+msgid "Select a device to begin."
+msgstr "请选择设备。"
+
+msgid "Check"
+msgstr "检查"
+
+msgid "New partition"
+msgstr "新建分区"
+
+msgid "Resize"
+msgstr "调整大小"
+
+msgid "Format"
+msgstr "格式化"
+
+msgid "New table…"
+msgstr "新建分区表…"
+
+msgid "Partition"
+msgstr "分区"
+
+msgid "Filesystem"
+msgstr "文件系统"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Undo"
+msgstr "撤销"
+
+msgid "Review changes"
+msgstr "查看更改"
+
+msgid "Apply changes"
+msgstr "应用更改"
+
+msgid "Add to plan"
+msgstr "添加到计划"
+
+msgid "Use all space"
+msgstr "使用全部空间"
+
+msgid "Unmount affected partitions"
+msgstr "卸载受影响的分区"
+
+msgid "Disk properties"
+msgstr "磁盘属性"
+
+msgid "New partition table"
+msgstr "新建分区表"
+
+msgid "Save partition layout"
+msgstr "保存分区布局"
+
+msgid "Checking device"
+msgstr "正在检查设备"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Rename"
+msgstr "重命名"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Refresh"
+msgstr "刷新"
+
+#, c-format
+msgid "Partition %u"
+msgstr "分区 %u"
+
+msgid "Whole-device filesystem"
+msgstr "整台设备的文件系统"
+
+msgid "Unformatted"
+msgstr "未格式化"
+
+msgid "Unallocated space"
+msgstr "未分配空间"
+
+msgid "GPT repair needed"
+msgstr "需要修复 GPT"
+
+msgid "Missing partition table"
+msgstr "缺少分区表"
+
+msgid "Repair layout"
+msgstr "修复布局"
+
+msgid "This device is read-only."
+msgstr "此设备为只读。"
+
+msgid "Unaddressed space"
+msgstr "无法访问的空间"
+
+msgid "Repair GPT to use this space."
+msgstr "修复 GPT 后即可使用此空间。"
+
+msgid "Available for a new partition"
+msgstr "可用于新建分区"
+
+msgid "Create a partition table to add partitions."
+msgstr "创建分区表后才能添加分区。"
+
+msgid "Unpartitioned"
+msgstr "未分区"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "分区：%u · 已分配：%s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "%s 未分配"
+
+msgid "Existing partitions stay in place."
+msgstr "现有分区将留在原位。"
+
+msgid "Create a partition here to make room for your files."
+msgstr "在此创建分区以存放文件。"
+
+msgid "Device"
+msgstr "设备"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Not mounted"
+msgstr "未挂载"
+
+msgid "In use"
+msgstr "使用中"
+
+msgid "Mounted"
+msgstr "已挂载"
+
+msgid "Will be created"
+msgstr "将创建"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "文件系统：%s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "有待应用更改的设备：%u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "没有待应用的更改。磁盘保持不变。"
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "只读会话。要应用更改，请以管理员身份运行。"
+
+msgid "Resize new partition"
+msgstr "调整新分区大小"
+
+msgid "Resize partition"
+msgstr "调整分区大小"
+
+msgid "Format partition"
+msgstr "格式化分区"
+
+msgid "Change volume label"
+msgstr "更改卷标"
+
+msgid "Rename GPT partition"
+msgstr "重命名 GPT 分区"
+
+#, c-format
+msgid "Resize %s"
+msgstr "调整 %s 的大小"
+
+msgid "Add format to plan"
+msgstr "将格式化加入计划"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "%s 上的所有文件都将被删除。"
+
+msgid "The other partitions will be kept."
+msgstr "其他分区将保留。"
+
+msgid "Grow into the available space"
+msgstr "扩展到可用空间"
+
+msgid "Choose your partition size"
+msgstr "选择分区大小"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "拖动右边缘以扩展，起始位置保持不变。"
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "拖动边缘以调整大小，拖动中间以移动。"
+
+msgid "Formatting creates an empty filesystem."
+msgstr "格式化会创建空的文件系统。"
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "选择新分区的文件系统。"
+
+msgid "Volume label"
+msgstr "卷标"
+
+msgid "GPT partition name"
+msgstr "GPT 分区名称"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s 将随分区一同扩展。"
+
+msgid "The unformatted partition will grow."
+msgstr "未格式化的分区将扩展。"
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "文件和现有分区将保留在原位。"
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "我接受更改使用中设备的风险。"
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "这会替换所选设备上的所有现有分区。"
+
+msgid "GPT — Modern systems"
+msgstr "GPT — 现代系统"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — 旧系统"
+
+msgid "Discard pending changes?"
+msgstr "放弃待应用的更改？"
+
+msgid "Keep editing"
+msgstr "继续编辑"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "待执行的计划将被丢弃。磁盘保持不变。"
+
+msgid "Discard and close"
+msgstr "放弃并关闭"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "创建 %s 分区表。所有现有分区都将被删除。\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "修复 GPT 以使用磁盘的全部容量。\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "删除分区 %u（%s）。\n"
+
+msgid "Untitled"
+msgstr "未命名"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "创建分区 %u：%s（%s）。\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "将分区 %u 扩展至 %s。\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "将分区 %u 的 GPT 名称改为“%s”。\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "将分区 %u 格式化为 %s。此分区的现有文件将被删除。\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "扩展分区 %2$u 上的 %1$s 文件系统。\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "分区 %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "将 %s 上的卷标设为“%s”。\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "清除 %s 上的卷标。\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "计划中的更改已准备好应用。"
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "更改卷标前请先卸载文件系统。"
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "计划涉及正在使用的设备。应用更改可能造成数据损坏或需要重启。"
+
+msgid "Check again"
+msgstr "再次检查"
+
+msgid "Unmounting partitions safely…"
+msgstr "正在安全卸载分区…"
+
+msgid "Checking disk use…"
+msgstr "正在检查磁盘使用情况…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "正在应用更改。请保持磁盘连接…"
+
+msgid "Applying changes"
+msgstr "正在应用更改"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "请保持磁盘连接，直到操作完成。"
+
+msgid "Changes written — restart required"
+msgstr "更改已写入 — 需要重启"
+
+msgid "Changes applied"
+msgstr "更改已应用"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "磁盘布局已更改。Linux 仍使用部分原分区记录。请重启后再使用已更改的分区。"
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "所请求的磁盘和文件系统更改已完成。"
+
+msgid "Disk operations stopped"
+msgstr "磁盘操作已停止"
+
+msgid "Backing up partition table"
+msgstr "正在备份分区表"
+
+msgid "Writing partition table"
+msgstr "正在写入分区表"
+
+msgid "Verifying partition table"
+msgstr "正在验证分区表"
+
+msgid "Changes complete"
+msgstr "更改已完成"
+
+#, c-format
+msgid "Growing %s"
+msgstr "正在扩展 %s"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "正在格式化 %s"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "正在更改 %s 上的卷标"
