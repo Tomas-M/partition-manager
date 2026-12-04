@@ -71,7 +71,7 @@ msgid "Use all space"
 msgstr "使用全部空間"
 
 msgid "Unmount affected partitions"
-msgstr "卸載受影響的分割區"
+msgstr "取消掛載受影響的分割區"
 
 msgid "Disk properties"
 msgstr "磁碟內容"
@@ -326,7 +326,7 @@ msgid "The planned changes are ready to apply."
 msgstr "計畫中的變更已可套用。"
 
 msgid "Unmount the filesystem before changing its volume label."
-msgstr "變更磁碟區標籤前請先卸載檔案系統。"
+msgstr "變更磁碟區標籤前請先取消掛載檔案系統。"
 
 msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
 msgstr "計畫涉及使用中的裝置。套用變更可能造成資料損毀或需要重新啟動。"
@@ -335,7 +335,7 @@ msgid "Check again"
 msgstr "再次檢查"
 
 msgid "Unmounting partitions safely…"
-msgstr "正在安全卸載分割區…"
+msgstr "正在安全取消掛載分割區…"
 
 msgid "Checking disk use…"
 msgstr "正在檢查磁碟使用情況…"

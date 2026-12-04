@@ -341,10 +341,10 @@ msgid "Checking disk use…"
 msgstr "Kontrola využití disků…"
 
 msgid "Applying changes. Keep the disk connected…"
-msgstr "Používání změn. Neodpojujte disk…"
+msgstr "Provádění změn. Neodpojujte disk…"
 
 msgid "Applying changes"
-msgstr "Používání změn"
+msgstr "Provádění změn"
 
 msgid "Keep the disk connected until the operation finishes."
 msgstr "Neodpojujte disk, dokud operace neskončí."
