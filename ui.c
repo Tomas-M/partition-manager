@@ -878,7 +878,8 @@ static void edit_partition(App *app, EditMode mode)
         editor.total=item.start+item.size-editor.start; editor.size=MIN(editor.total,G_GUINT64_CONSTANT(2147483648)/disk->sector);
     }
     Filesystem *rename_fs=mode==RENAME?partition_filesystem(part):NULL;
-    const char *titles[]={tr("New partition"),"Resize new partition","Resize partition","Format partition",rename_fs?"Change volume label":"Rename GPT partition"};
+    const char *titles[]={tr("New partition"),tr("Resize new partition"),tr("Resize partition"),tr("Format partition"),
+                         rename_fs?tr("Change volume label"):tr("Rename GPT partition")};
     char *target=part?part_path(disk,part):g_strdup("");
     char *name=mode==GROW?part_title(part):NULL;
     char *dialog_title=name?g_strdup_printf(tr("Resize %s"),name):g_strdup(titles[mode]); g_free(name);

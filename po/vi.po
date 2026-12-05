@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: partition-manager\n"
+"PO-Revision-Date: 2026-12-05 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Vietnamese\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Partition Manager"
+msgstr "Trình quản lý phân vùng"
+
+msgid "DEVICES"
+msgstr "THIẾT BỊ"
+
+msgid "Refresh devices"
+msgstr "Làm mới danh sách thiết bị"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "Chọn một đĩa, sau đó chọn phân vùng hoặc vùng chưa cấp phát."
+
+msgid "Reading disks…"
+msgstr "Đang đọc các đĩa…"
+
+msgid "No disks were found."
+msgstr "Không tìm thấy đĩa nào."
+
+msgid "Select a device to begin."
+msgstr "Chọn một thiết bị để bắt đầu."
+
+msgid "Check"
+msgstr "Kiểm tra"
+
+msgid "New partition"
+msgstr "Phân vùng mới"
+
+msgid "Resize"
+msgstr "Đổi kích thước"
+
+msgid "Format"
+msgstr "Định dạng"
+
+msgid "New table…"
+msgstr "Bảng phân vùng mới…"
+
+msgid "Partition"
+msgstr "Phân vùng"
+
+msgid "Filesystem"
+msgstr "Hệ thống tệp"
+
+msgid "Size"
+msgstr "Kích thước"
+
+msgid "Undo"
+msgstr "Hoàn tác"
+
+msgid "Review changes"
+msgstr "Xem lại thay đổi"
+
+msgid "Apply changes"
+msgstr "Áp dụng thay đổi"
+
+msgid "Add to plan"
+msgstr "Thêm vào kế hoạch"
+
+msgid "Use all space"
+msgstr "Dùng hết dung lượng"
+
+msgid "Unmount affected partitions"
+msgstr "Bỏ gắn kết các phân vùng liên quan"
+
+msgid "Disk properties"
+msgstr "Thuộc tính đĩa"
+
+msgid "New partition table"
+msgstr "Tạo bảng phân vùng mới"
+
+msgid "Save partition layout"
+msgstr "Lưu bố cục phân vùng"
+
+msgid "Checking device"
+msgstr "Đang kiểm tra thiết bị"
+
+msgid "Cancel"
+msgstr "Hủy"
+
+msgid "Close"
+msgstr "Đóng"
+
+msgid "Save"
+msgstr "Lưu"
+
+msgid "Rename"
+msgstr "Đổi tên"
+
+msgid "Delete"
+msgstr "Xóa"
+
+msgid "Refresh"
+msgstr "Làm mới"
+
+#, c-format
+msgid "Partition %u"
+msgstr "Phân vùng %u"
+
+msgid "Whole-device filesystem"
+msgstr "Hệ thống tệp trên toàn bộ thiết bị"
+
+msgid "Unformatted"
+msgstr "Chưa định dạng"
+
+msgid "Unallocated space"
+msgstr "Vùng chưa cấp phát"
+
+msgid "GPT repair needed"
+msgstr "Cần sửa bảng GPT"
+
+msgid "Missing partition table"
+msgstr "Thiếu bảng phân vùng"
+
+msgid "Repair layout"
+msgstr "Sửa bố cục phân vùng"
+
+msgid "This device is read-only."
+msgstr "Thiết bị này chỉ đọc."
+
+msgid "Unaddressed space"
+msgstr "Vùng chưa thể định địa chỉ"
+
+msgid "Repair GPT to use this space."
+msgstr "Sửa bảng GPT để dùng vùng này."
+
+msgid "Available for a new partition"
+msgstr "Có thể tạo phân vùng mới"
+
+msgid "Create a partition table to add partitions."
+msgstr "Tạo bảng phân vùng để thêm các phân vùng."
+
+msgid "Unpartitioned"
+msgstr "Chưa phân vùng"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "Phân vùng: %u · Đã cấp phát: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "Chưa cấp phát %s"
+
+msgid "Existing partitions stay in place."
+msgstr "Các phân vùng hiện có được giữ nguyên vị trí."
+
+msgid "Create a partition here to make room for your files."
+msgstr "Tạo phân vùng ở đây để có chỗ lưu tệp."
+
+msgid "Device"
+msgstr "Thiết bị"
+
+msgid "Status"
+msgstr "Trạng thái"
+
+msgid "Not mounted"
+msgstr "Chưa gắn kết"
+
+msgid "In use"
+msgstr "Đang sử dụng"
+
+msgid "Mounted"
+msgstr "Đã gắn kết"
+
+msgid "Will be created"
+msgstr "Sẽ được tạo"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "Hệ thống tệp: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "Thiết bị có thay đổi đang chờ: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "Không có thay đổi đang chờ. Các đĩa chưa bị thay đổi."
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "Phiên chỉ đọc. Hãy chạy với quyền quản trị để áp dụng các thay đổi."
+
+msgid "Resize new partition"
+msgstr "Đổi kích thước phân vùng mới"
+
+msgid "Resize partition"
+msgstr "Đổi kích thước phân vùng"
+
+msgid "Format partition"
+msgstr "Định dạng phân vùng"
+
+msgid "Change volume label"
+msgstr "Đổi nhãn ổ đĩa"
+
+msgid "Rename GPT partition"
+msgstr "Đổi tên phân vùng GPT"
+
+#, c-format
+msgid "Resize %s"
+msgstr "Đổi kích thước %s"
+
+msgid "Add format to plan"
+msgstr "Thêm định dạng vào kế hoạch"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "Tất cả tệp trên %s sẽ bị xóa."
+
+msgid "The other partitions will be kept."
+msgstr "Các phân vùng khác sẽ được giữ lại."
+
+msgid "Grow into the available space"
+msgstr "Mở rộng vào vùng trống"
+
+msgid "Choose your partition size"
+msgstr "Chọn kích thước phân vùng"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "Kéo cạnh phải để mở rộng. Điểm đầu giữ nguyên."
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "Kéo một trong hai cạnh để đổi kích thước. Kéo phần giữa để di chuyển."
+
+msgid "Formatting creates an empty filesystem."
+msgstr "Định dạng sẽ tạo hệ thống tệp trống."
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "Chọn hệ thống tệp để có thể lưu tệp trên phân vùng mới."
+
+msgid "Volume label"
+msgstr "Nhãn ổ đĩa"
+
+msgid "GPT partition name"
+msgstr "Tên phân vùng GPT"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s sẽ mở rộng cùng với phân vùng."
+
+msgid "The unformatted partition will grow."
+msgstr "Phân vùng chưa định dạng sẽ được mở rộng."
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "Các tệp của bạn được giữ nguyên. Các phân vùng hiện có không bị di chuyển."
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "Tôi chấp nhận rủi ro khi thay đổi thiết bị đang được sử dụng."
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "Thao tác này sẽ thay thế toàn bộ phân vùng hiện có trên thiết bị đã chọn."
+
+msgid "GPT — Modern systems"
+msgstr "GPT — Hệ thống hiện đại"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — Hệ thống đời cũ"
+
+msgid "Discard pending changes?"
+msgstr "Bỏ các thay đổi đang chờ?"
+
+msgid "Keep editing"
+msgstr "Tiếp tục chỉnh sửa"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "Kế hoạch đang chờ sẽ bị bỏ. Các đĩa sẽ không thay đổi."
+
+msgid "Discard and close"
+msgstr "Bỏ và đóng"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "Tạo bảng phân vùng %s. Tất cả phân vùng hiện có sẽ bị xóa.\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "Sửa bảng GPT để dùng hết dung lượng đĩa.\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "Xóa phân vùng %u (%s).\n"
+
+msgid "Untitled"
+msgstr "Chưa đặt tên"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "Tạo phân vùng %u: %s (%s).\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "Mở rộng phân vùng %u lên %s.\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "Đổi tên GPT của phân vùng %u thành “%s”.\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "Định dạng phân vùng %u thành %s. Các tệp hiện có trên phân vùng này sẽ bị xóa.\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "Mở rộng hệ thống tệp %s trên phân vùng %u.\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "phân vùng %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "Đặt nhãn ổ đĩa trên %s thành “%s”.\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "Xóa nhãn ổ đĩa trên %s.\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "Có thể áp dụng các thay đổi trong kế hoạch."
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "Bỏ gắn kết hệ thống tệp trước khi đổi nhãn ổ đĩa."
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "Kế hoạch ảnh hưởng đến một thiết bị đang được sử dụng. Việc áp dụng thay đổi có thể làm hỏng dữ liệu hoặc yêu cầu khởi động lại."
+
+msgid "Check again"
+msgstr "Kiểm tra lại"
+
+msgid "Unmounting partitions safely…"
+msgstr "Đang bỏ gắn kết các phân vùng một cách an toàn…"
+
+msgid "Checking disk use…"
+msgstr "Đang kiểm tra đĩa có được sử dụng hay không…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "Đang áp dụng thay đổi. Hãy giữ đĩa kết nối…"
+
+msgid "Applying changes"
+msgstr "Đang áp dụng thay đổi"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "Giữ đĩa kết nối cho đến khi thao tác hoàn tất."
+
+msgid "Changes written — restart required"
+msgstr "Đã ghi thay đổi — cần khởi động lại"
+
+msgid "Changes applied"
+msgstr "Đã áp dụng thay đổi"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "Bố cục trên đĩa đã thay đổi. Linux vẫn đang dùng một số mục phân vùng trước đó. Hãy khởi động lại trước khi sử dụng các phân vùng đã thay đổi."
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "Đã hoàn tất các thay đổi đã yêu cầu đối với đĩa và hệ thống tệp."
+
+msgid "Disk operations stopped"
+msgstr "Các thao tác trên đĩa đã dừng"
+
+msgid "Backing up partition table"
+msgstr "Đang sao lưu bảng phân vùng"
+
+msgid "Writing partition table"
+msgstr "Đang ghi bảng phân vùng"
+
+msgid "Verifying partition table"
+msgstr "Đang xác minh bảng phân vùng"
+
+msgid "Changes complete"
+msgstr "Đã hoàn tất thay đổi"
+
+#, c-format
+msgid "Growing %s"
+msgstr "Đang mở rộng %s"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "Đang định dạng %s"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "Đang đổi nhãn ổ đĩa trên %s"
