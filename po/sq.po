@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: partition-manager\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Albanian\n"
+"Language: sq\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Partition Manager"
+msgstr "Menaxheri i ndarjeve"
+
+msgid "DEVICES"
+msgstr "PAJISJET"
+
+msgid "Refresh devices"
+msgstr "Rifresko listën e pajisjeve"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "Zgjidhni një disk, pastaj një ndarje ose një zonë të pacaktuar."
+
+msgid "Reading disks…"
+msgstr "Po lexohen disqet…"
+
+msgid "No disks were found."
+msgstr "Nuk u gjet asnjë disk."
+
+msgid "Select a device to begin."
+msgstr "Zgjidhni një pajisje për të filluar."
+
+msgid "Check"
+msgstr "Kontrollo"
+
+msgid "New partition"
+msgstr "Ndarje e re"
+
+msgid "Resize"
+msgstr "Ndrysho madhësinë"
+
+msgid "Format"
+msgstr "Formato"
+
+msgid "New table…"
+msgstr "Tabelë e re…"
+
+msgid "Partition"
+msgstr "Ndarja"
+
+msgid "Filesystem"
+msgstr "Sistemi i skedarëve"
+
+msgid "Size"
+msgstr "Madhësia"
+
+msgid "Undo"
+msgstr "Zhbëj"
+
+msgid "Review changes"
+msgstr "Shqyrto ndryshimet"
+
+msgid "Apply changes"
+msgstr "Zbato ndryshimet"
+
+msgid "Add to plan"
+msgstr "Shto në plan"
+
+msgid "Use all space"
+msgstr "Përdor gjithë hapësirën"
+
+msgid "Unmount affected partitions"
+msgstr "Çmonto ndarjet e prekura"
+
+msgid "Disk properties"
+msgstr "Vetitë e diskut"
+
+msgid "New partition table"
+msgstr "Tabelë e re ndarjesh"
+
+msgid "Save partition layout"
+msgstr "Ruaj skemën e ndarjeve"
+
+msgid "Checking device"
+msgstr "Po kontrollohet pajisja"
+
+msgid "Cancel"
+msgstr "Anulo"
+
+msgid "Close"
+msgstr "Mbyll"
+
+msgid "Save"
+msgstr "Ruaj"
+
+msgid "Rename"
+msgstr "Riemërto"
+
+msgid "Delete"
+msgstr "Fshi"
+
+msgid "Refresh"
+msgstr "Rifresko"
+
+#, c-format
+msgid "Partition %u"
+msgstr "Ndarja %u"
+
+msgid "Whole-device filesystem"
+msgstr "Sistem skedarësh në gjithë pajisjen"
+
+msgid "Unformatted"
+msgstr "E paformatuar"
+
+msgid "Unallocated space"
+msgstr "Hapësirë e pacaktuar"
+
+msgid "GPT repair needed"
+msgstr "Duhet riparuar GPT-ja"
+
+msgid "Missing partition table"
+msgstr "Mungon tabela e ndarjeve"
+
+msgid "Repair layout"
+msgstr "Riparo skemën"
+
+msgid "This device is read-only."
+msgstr "Kjo pajisje është vetëm për lexim."
+
+msgid "Unaddressed space"
+msgstr "Hapësirë e paadresuar"
+
+msgid "Repair GPT to use this space."
+msgstr "Riparoni GPT-në për të përdorur këtë hapësirë."
+
+msgid "Available for a new partition"
+msgstr "E lirë për një ndarje të re"
+
+msgid "Create a partition table to add partitions."
+msgstr "Krijoni një tabelë ndarjesh për të shtuar ndarje."
+
+msgid "Unpartitioned"
+msgstr "Pa ndarje"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "Ndarje: %u · Caktuar: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "%s të pacaktuara"
+
+msgid "Existing partitions stay in place."
+msgstr "Ndarjet ekzistuese mbeten në vendin e tyre."
+
+msgid "Create a partition here to make room for your files."
+msgstr "Krijoni këtu një ndarje për skedarët tuaj."
+
+msgid "Device"
+msgstr "Pajisja"
+
+msgid "Status"
+msgstr "Gjendja"
+
+msgid "Not mounted"
+msgstr "E pamontuar"
+
+msgid "In use"
+msgstr "Në përdorim"
+
+msgid "Mounted"
+msgstr "E montuar"
+
+msgid "Will be created"
+msgstr "Do të krijohet"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "Sistemi i skedarëve: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "Pajisje me ndryshime pezull: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "Nuk ka ndryshime pezull. Disqet tuaja nuk kanë ndryshuar."
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "Seanca është vetëm për lexim. Niseni si administrator për të zbatuar ndryshimet."
+
+msgid "Resize new partition"
+msgstr "Ndrysho madhësinë e ndarjes së re"
+
+msgid "Resize partition"
+msgstr "Ndrysho madhësinë e ndarjes"
+
+msgid "Format partition"
+msgstr "Formato ndarjen"
+
+msgid "Change volume label"
+msgstr "Ndrysho etiketën e vëllimit"
+
+msgid "Rename GPT partition"
+msgstr "Riemërto ndarjen GPT"
+
+#, c-format
+msgid "Resize %s"
+msgstr "Ndrysho madhësinë e %s"
+
+msgid "Add format to plan"
+msgstr "Shto formatimin në plan"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "Të gjithë skedarët në %s do të fshihen."
+
+msgid "The other partitions will be kept."
+msgstr "Ndarjet e tjera do të ruhen."
+
+msgid "Grow into the available space"
+msgstr "Zgjeroje në hapësirën e lirë"
+
+msgid "Choose your partition size"
+msgstr "Zgjidhni madhësinë e ndarjes"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "Tërhiqni skajin e djathtë për ta zgjeruar. Fillimi mbetet në vend."
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "Tërhiqni njërin skaj për të ndryshuar madhësinë. Tërhiqni mesin për ta zhvendosur."
+
+msgid "Formatting creates an empty filesystem."
+msgstr "Formatimi krijon një sistem skedarësh të zbrazët."
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "Zgjidhni një sistem skedarësh që ndarja e re të mund të mbajë skedarët tuaj."
+
+msgid "Volume label"
+msgstr "Etiketa e vëllimit"
+
+msgid "GPT partition name"
+msgstr "Emri i ndarjes GPT"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s do të zgjerohet bashkë me ndarjen."
+
+msgid "The unformatted partition will grow."
+msgstr "Ndarja e paformatuar do të zgjerohet."
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "Skedarët tuaj mbeten në vend. Ndarjet ekzistuese nuk zhvendosen."
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "Pranoj rrezikun e ndryshimit të pajisjeve që janë në përdorim."
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "Kjo zëvendëson të gjitha ndarjet ekzistuese në pajisjen e zgjedhur."
+
+msgid "GPT — Modern systems"
+msgstr "GPT — Sisteme moderne"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — Sisteme të vjetra"
+
+msgid "Discard pending changes?"
+msgstr "Të hidhen tej ndryshimet pezull?"
+
+msgid "Keep editing"
+msgstr "Vazhdo redaktimin"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "Plani në pritje do të hidhet tej. Disqet tuaja nuk do të ndryshojnë."
+
+msgid "Discard and close"
+msgstr "Hidhi tej dhe mbyll"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "Krijo tabelë ndarjesh %s. Të gjitha ndarjet ekzistuese do të hiqen.\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "Riparo GPT-në për të përdorur gjithë kapacitetin e diskut.\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "Fshi ndarjen %u (%s).\n"
+
+msgid "Untitled"
+msgstr "Pa emër"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "Krijo ndarjen %u: %s (%s).\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "Zgjero ndarjen %u në %s.\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "Ndrysho emrin GPT të ndarjes %u në «%s».\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "Formato ndarjen %u si %s. Skedarët ekzistues në këtë ndarje do të fshihen.\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "Zgjero sistemin e skedarëve %s në ndarjen %u.\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "ndarja %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "Vendos etiketën e vëllimit në %s si «%s».\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "Hiq etiketën e vëllimit në %s.\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "Ndryshimet e planifikuara janë gati për t'u zbatuar."
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "Çmontoni sistemin e skedarëve para se t'i ndryshoni etiketën e vëllimit."
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "Plani prek një pajisje në përdorim. Zbatimi i ndryshimeve mund të dëmtojë të dhënat ose të kërkojë rinisje."
+
+msgid "Check again"
+msgstr "Kontrollo përsëri"
+
+msgid "Unmounting partitions safely…"
+msgstr "Ndarjet po çmontohen në mënyrë të sigurt…"
+
+msgid "Checking disk use…"
+msgstr "Po kontrollohet nëse disku është në përdorim…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "Po zbatohen ndryshimet. Mbajeni diskun të lidhur…"
+
+msgid "Applying changes"
+msgstr "Po zbatohen ndryshimet"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "Mbajeni diskun të lidhur derisa të përfundojë veprimi."
+
+msgid "Changes written — restart required"
+msgstr "Ndryshimet u shkruan — duhet rinisje"
+
+msgid "Changes applied"
+msgstr "Ndryshimet u zbatuan"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "Skema e diskut ka ndryshuar. Linux ende përdor disa zëra të vjetër të ndarjeve. Rinisni sistemin para se të përdorni ndarjet e ndryshuara."
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "Ndryshimet e kërkuara në disk dhe sistemin e skedarëve përfunduan."
+
+msgid "Disk operations stopped"
+msgstr "Veprimet në disk u ndalën"
+
+msgid "Backing up partition table"
+msgstr "Po krijohet kopja rezervë e tabelës së ndarjeve"
+
+msgid "Writing partition table"
+msgstr "Po shkruhet tabela e ndarjeve"
+
+msgid "Verifying partition table"
+msgstr "Po verifikohet tabela e ndarjeve"
+
+msgid "Changes complete"
+msgstr "Ndryshimet përfunduan"
+
+#, c-format
+msgid "Growing %s"
+msgstr "Po zgjerohet %s"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "Po formatohet %s"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "Po ndryshohet etiketa e vëllimit në %s"

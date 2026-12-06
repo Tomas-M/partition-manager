@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: partition-manager\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Bulgarian\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Partition Manager"
+msgstr "Управление на дялове"
+
+msgid "DEVICES"
+msgstr "УСТРОЙСТВА"
+
+msgid "Refresh devices"
+msgstr "Обновяване на списъка с устройства"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "Изберете диск, след това дял или неразпределена област."
+
+msgid "Reading disks…"
+msgstr "Дисковете се прочитат…"
+
+msgid "No disks were found."
+msgstr "Не са открити дискове."
+
+msgid "Select a device to begin."
+msgstr "Изберете устройство, за да започнете."
+
+msgid "Check"
+msgstr "Проверка"
+
+msgid "New partition"
+msgstr "Нов дял"
+
+msgid "Resize"
+msgstr "Промяна на размера"
+
+msgid "Format"
+msgstr "Форматиране"
+
+msgid "New table…"
+msgstr "Нова таблица…"
+
+msgid "Partition"
+msgstr "Дял"
+
+msgid "Filesystem"
+msgstr "Файлова система"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "Undo"
+msgstr "Отмяна"
+
+msgid "Review changes"
+msgstr "Преглед на промените"
+
+msgid "Apply changes"
+msgstr "Прилагане на промените"
+
+msgid "Add to plan"
+msgstr "Добавяне към плана"
+
+msgid "Use all space"
+msgstr "Използване на цялото пространство"
+
+msgid "Unmount affected partitions"
+msgstr "Демонтиране на засегнатите дялове"
+
+msgid "Disk properties"
+msgstr "Свойства на диска"
+
+msgid "New partition table"
+msgstr "Нова таблица на дяловете"
+
+msgid "Save partition layout"
+msgstr "Запазване на подредбата на дяловете"
+
+msgid "Checking device"
+msgstr "Проверява се устройството"
+
+msgid "Cancel"
+msgstr "Отказ"
+
+msgid "Close"
+msgstr "Затваряне"
+
+msgid "Save"
+msgstr "Запазване"
+
+msgid "Rename"
+msgstr "Преименуване"
+
+msgid "Delete"
+msgstr "Изтриване"
+
+msgid "Refresh"
+msgstr "Обновяване"
+
+#, c-format
+msgid "Partition %u"
+msgstr "Дял %u"
+
+msgid "Whole-device filesystem"
+msgstr "Файлова система върху цялото устройство"
+
+msgid "Unformatted"
+msgstr "Неформатиран"
+
+msgid "Unallocated space"
+msgstr "Неразпределено пространство"
+
+msgid "GPT repair needed"
+msgstr "Необходима е поправка на GPT"
+
+msgid "Missing partition table"
+msgstr "Липсва таблица на дяловете"
+
+msgid "Repair layout"
+msgstr "Поправка на подредбата"
+
+msgid "This device is read-only."
+msgstr "Това устройство е само за четене."
+
+msgid "Unaddressed space"
+msgstr "Неадресируемо пространство"
+
+msgid "Repair GPT to use this space."
+msgstr "Поправете GPT, за да използвате това пространство."
+
+msgid "Available for a new partition"
+msgstr "Достъпно за нов дял"
+
+msgid "Create a partition table to add partitions."
+msgstr "Създайте таблица на дяловете, за да добавите дялове."
+
+msgid "Unpartitioned"
+msgstr "Без дялове"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "Дялове: %u · Разпределени: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "%s неразпределени"
+
+msgid "Existing partitions stay in place."
+msgstr "Съществуващите дялове остават на мястото си."
+
+msgid "Create a partition here to make room for your files."
+msgstr "Създайте тук дял за вашите файлове."
+
+msgid "Device"
+msgstr "Устройство"
+
+msgid "Status"
+msgstr "Състояние"
+
+msgid "Not mounted"
+msgstr "Не е монтиран"
+
+msgid "In use"
+msgstr "Използва се"
+
+msgid "Mounted"
+msgstr "Монтиран"
+
+msgid "Will be created"
+msgstr "Ще бъде създаден"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "Файлова система: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "Устройства с чакащи промени: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "Няма чакащи промени. Дисковете ви не са променени."
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "Сесия само за четене. Стартирайте като администратор, за да приложите промените."
+
+msgid "Resize new partition"
+msgstr "Промяна на размера на новия дял"
+
+msgid "Resize partition"
+msgstr "Промяна на размера на дяла"
+
+msgid "Format partition"
+msgstr "Форматиране на дял"
+
+msgid "Change volume label"
+msgstr "Промяна на етикета на тома"
+
+msgid "Rename GPT partition"
+msgstr "Преименуване на GPT дял"
+
+#, c-format
+msgid "Resize %s"
+msgstr "Промяна на размера на %s"
+
+msgid "Add format to plan"
+msgstr "Добавяне на форматирането към плана"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "Всички файлове на %s ще бъдат изтрити."
+
+msgid "The other partitions will be kept."
+msgstr "Останалите дялове ще бъдат запазени."
+
+msgid "Grow into the available space"
+msgstr "Разширяване в наличното пространство"
+
+msgid "Choose your partition size"
+msgstr "Изберете размера на дяла"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "Плъзнете десния край, за да разширите дяла. Началото остава на място."
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "Плъзнете някой от краищата, за да промените размера. Плъзнете средата, за да преместите дяла."
+
+msgid "Formatting creates an empty filesystem."
+msgstr "Форматирането създава празна файлова система."
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "Изберете файлова система, за да можете да записвате файлове в новия дял."
+
+msgid "Volume label"
+msgstr "Етикет на тома"
+
+msgid "GPT partition name"
+msgstr "Име на GPT дяла"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s ще се разшири заедно с дяла."
+
+msgid "The unformatted partition will grow."
+msgstr "Неформатираният дял ще бъде разширен."
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "Файловете ви остават на място. Съществуващите дялове не се преместват."
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "Приемам риска от промяна на устройства, които се използват."
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "Това заменя всички съществуващи дялове на избраното устройство."
+
+msgid "GPT — Modern systems"
+msgstr "GPT — Съвременни системи"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — По-стари системи"
+
+msgid "Discard pending changes?"
+msgstr "Да се отхвърлят ли чакащите промени?"
+
+msgid "Keep editing"
+msgstr "Продължаване на редактирането"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "Чакащият план ще бъде отхвърлен. Дисковете ви ще останат непроменени."
+
+msgid "Discard and close"
+msgstr "Отхвърляне и затваряне"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "Създаване на таблица на дяловете %s. Всички съществуващи дялове ще бъдат премахнати.\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "Поправка на GPT, за да се използва целият капацитет на диска.\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "Изтриване на дял %u (%s).\n"
+
+msgid "Untitled"
+msgstr "Без име"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "Създаване на дял %u: %s (%s).\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "Разширяване на дял %u до %s.\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "Промяна на GPT името на дял %u на „%s“.\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "Форматиране на дял %u като %s. Съществуващите файлове в този дял ще бъдат изтрити.\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "Разширяване на файловата система %s на дял %u.\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "дял %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "Задаване на етикет на тома на %s на „%s“.\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "Изчистване на етикета на тома на %s.\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "Планираните промени са готови за прилагане."
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "Демонтирайте файловата система, преди да промените етикета на тома."
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "Планът засяга устройство в употреба. Прилагането на промените може да повреди данни или да наложи рестартиране."
+
+msgid "Check again"
+msgstr "Повторна проверка"
+
+msgid "Unmounting partitions safely…"
+msgstr "Дяловете се демонтират безопасно…"
+
+msgid "Checking disk use…"
+msgstr "Проверява се дали дискът се използва…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "Промените се прилагат. Не изключвайте диска…"
+
+msgid "Applying changes"
+msgstr "Прилагане на промените"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "Не изключвайте диска до приключване на операцията."
+
+msgid "Changes written — restart required"
+msgstr "Промените са записани — необходимо е рестартиране"
+
+msgid "Changes applied"
+msgstr "Промените са приложени"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "Подредбата на диска е променена. Linux все още използва някои предишни записи за дяловете. Рестартирайте, преди да използвате променените дялове."
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "Заявените промени по диска и файловата система са завършени."
+
+msgid "Disk operations stopped"
+msgstr "Операциите с диска са спрени"
+
+msgid "Backing up partition table"
+msgstr "Създаване на резервно копие на таблицата на дяловете"
+
+msgid "Writing partition table"
+msgstr "Записване на таблицата на дяловете"
+
+msgid "Verifying partition table"
+msgstr "Проверка на таблицата на дяловете"
+
+msgid "Changes complete"
+msgstr "Промените са завършени"
+
+#, c-format
+msgid "Growing %s"
+msgstr "Разширяване на %s"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "Форматиране на %s"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "Промяна на етикета на тома на %s"

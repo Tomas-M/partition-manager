@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: partition-manager\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: Slax contributors\n"
+"Language-Team: Latvian\n"
+"Language: lv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);\n"
+
+msgid "Partition Manager"
+msgstr "Nodalījumu pārvaldnieks"
+
+msgid "DEVICES"
+msgstr "IERĪCES"
+
+msgid "Refresh devices"
+msgstr "Atsvaidzināt ierīču sarakstu"
+
+msgid "Select a disk, then a partition or an unallocated area."
+msgstr "Izvēlieties disku, tad nodalījumu vai nepiešķirtu apgabalu."
+
+msgid "Reading disks…"
+msgstr "Notiek disku nolasīšana…"
+
+msgid "No disks were found."
+msgstr "Nav atrasts neviens disks."
+
+msgid "Select a device to begin."
+msgstr "Vispirms izvēlieties ierīci."
+
+msgid "Check"
+msgstr "Pārbaudīt"
+
+msgid "New partition"
+msgstr "Jauns nodalījums"
+
+msgid "Resize"
+msgstr "Mainīt izmēru"
+
+msgid "Format"
+msgstr "Formatēt"
+
+msgid "New table…"
+msgstr "Jauna tabula…"
+
+msgid "Partition"
+msgstr "Nodalījums"
+
+msgid "Filesystem"
+msgstr "Failu sistēma"
+
+msgid "Size"
+msgstr "Izmērs"
+
+msgid "Undo"
+msgstr "Atsaukt"
+
+msgid "Review changes"
+msgstr "Pārskatīt izmaiņas"
+
+msgid "Apply changes"
+msgstr "Lietot izmaiņas"
+
+msgid "Add to plan"
+msgstr "Pievienot plānam"
+
+msgid "Use all space"
+msgstr "Izmantot visu vietu"
+
+msgid "Unmount affected partitions"
+msgstr "Atmontēt skartos nodalījumus"
+
+msgid "Disk properties"
+msgstr "Diska rekvizīti"
+
+msgid "New partition table"
+msgstr "Jauna nodalījumu tabula"
+
+msgid "Save partition layout"
+msgstr "Saglabāt nodalījumu izkārtojumu"
+
+msgid "Checking device"
+msgstr "Notiek ierīces pārbaude"
+
+msgid "Cancel"
+msgstr "Atcelt"
+
+msgid "Close"
+msgstr "Aizvērt"
+
+msgid "Save"
+msgstr "Saglabāt"
+
+msgid "Rename"
+msgstr "Pārdēvēt"
+
+msgid "Delete"
+msgstr "Dzēst"
+
+msgid "Refresh"
+msgstr "Atsvaidzināt"
+
+#, c-format
+msgid "Partition %u"
+msgstr "Nodalījums %u"
+
+msgid "Whole-device filesystem"
+msgstr "Failu sistēma visā ierīcē"
+
+msgid "Unformatted"
+msgstr "Neformatēts"
+
+msgid "Unallocated space"
+msgstr "Nepiešķirta vieta"
+
+msgid "GPT repair needed"
+msgstr "GPT jālabo"
+
+msgid "Missing partition table"
+msgstr "Nav nodalījumu tabulas"
+
+msgid "Repair layout"
+msgstr "Labot izkārtojumu"
+
+msgid "This device is read-only."
+msgstr "Šī ierīce ir tikai lasāma."
+
+msgid "Unaddressed space"
+msgstr "Neadresējama vieta"
+
+msgid "Repair GPT to use this space."
+msgstr "Lai izmantotu šo vietu, salabojiet GPT."
+
+msgid "Available for a new partition"
+msgstr "Pieejama jaunam nodalījumam"
+
+msgid "Create a partition table to add partitions."
+msgstr "Lai pievienotu nodalījumus, izveidojiet nodalījumu tabulu."
+
+msgid "Unpartitioned"
+msgstr "Bez nodalījumiem"
+
+#, c-format
+msgid "Partitions: %u · Allocated: %s"
+msgstr "Nodalījumi: %u · Piešķirts: %s"
+
+#, c-format
+msgid "%s unallocated"
+msgstr "%s nepiešķirti"
+
+msgid "Existing partitions stay in place."
+msgstr "Esošie nodalījumi paliks savā vietā."
+
+msgid "Create a partition here to make room for your files."
+msgstr "Izveidojiet šeit nodalījumu saviem failiem."
+
+msgid "Device"
+msgstr "Ierīce"
+
+msgid "Status"
+msgstr "Statuss"
+
+msgid "Not mounted"
+msgstr "Nav piemontēts"
+
+msgid "In use"
+msgstr "Tiek izmantots"
+
+msgid "Mounted"
+msgstr "Piemontēts"
+
+msgid "Will be created"
+msgstr "Tiks izveidots"
+
+#, c-format
+msgid "Filesystem: %s"
+msgstr "Failu sistēma: %s"
+
+#, c-format
+msgid "Devices with pending changes: %u"
+msgstr "Ierīces ar plānotām izmaiņām: %u"
+
+msgid "No pending changes. Your disks are unchanged."
+msgstr "Nav plānotu izmaiņu. Diski nav mainīti."
+
+msgid "Read-only session. Run as administrator to apply changes."
+msgstr "Tikai lasīšanas sesija. Lietojiet administratora tiesības, lai veiktu izmaiņas."
+
+msgid "Resize new partition"
+msgstr "Mainīt jaunā nodalījuma izmēru"
+
+msgid "Resize partition"
+msgstr "Mainīt nodalījuma izmēru"
+
+msgid "Format partition"
+msgstr "Formatēt nodalījumu"
+
+msgid "Change volume label"
+msgstr "Mainīt sējuma etiķeti"
+
+msgid "Rename GPT partition"
+msgstr "Pārdēvēt GPT nodalījumu"
+
+#, c-format
+msgid "Resize %s"
+msgstr "Mainīt %s izmēru"
+
+msgid "Add format to plan"
+msgstr "Pievienot formatēšanu plānam"
+
+#, c-format
+msgid "All files on %s will be erased."
+msgstr "Visi faili nodalījumā %s tiks dzēsti."
+
+msgid "The other partitions will be kept."
+msgstr "Pārējie nodalījumi tiks saglabāti."
+
+msgid "Grow into the available space"
+msgstr "Paplašināt līdz pieejamās vietas beigām"
+
+msgid "Choose your partition size"
+msgstr "Izvēlieties nodalījuma izmēru"
+
+msgid "Drag the right edge to grow. The start stays fixed."
+msgstr "Velciet labo malu, lai paplašinātu. Sākums paliek vietā."
+
+msgid "Drag either edge to resize. Drag the middle to move."
+msgstr "Velciet kādu no malām, lai mainītu izmēru. Velciet vidusdaļu, lai pārvietotu."
+
+msgid "Formatting creates an empty filesystem."
+msgstr "Formatēšana izveido tukšu failu sistēmu."
+
+msgid "Choose a filesystem to make the new partition ready for your files."
+msgstr "Izvēlieties failu sistēmu, lai jaunajā nodalījumā varētu glabāt failus."
+
+msgid "Volume label"
+msgstr "Sējuma etiķete"
+
+msgid "GPT partition name"
+msgstr "GPT nodalījuma nosaukums"
+
+#, c-format
+msgid "%s will grow with the partition."
+msgstr "%s tiks paplašināta līdz ar nodalījumu."
+
+msgid "The unformatted partition will grow."
+msgstr "Neformatētais nodalījums tiks paplašināts."
+
+msgid "Your files stay in place. Existing partitions are never moved."
+msgstr "Faili paliks savā vietā. Esošie nodalījumi netiek pārvietoti."
+
+msgid "I accept the risk of changing devices that are in use."
+msgstr "Uzņemos risku, ko rada izmantoto ierīču mainīšana."
+
+msgid "This replaces all existing partitions on the selected device."
+msgstr "Šī darbība aizstās visus esošos nodalījumus izvēlētajā ierīcē."
+
+msgid "GPT — Modern systems"
+msgstr "GPT — Mūsdienu sistēmām"
+
+msgid "MBR — Legacy systems"
+msgstr "MBR — Vecākām sistēmām"
+
+msgid "Discard pending changes?"
+msgstr "Atmest plānotās izmaiņas?"
+
+msgid "Keep editing"
+msgstr "Turpināt rediģēt"
+
+msgid "The pending plan will be discarded. Your disks will remain unchanged."
+msgstr "Plānotās izmaiņas tiks atmestas. Diski paliks nemainīgi."
+
+msgid "Discard and close"
+msgstr "Atmest un aizvērt"
+
+#, c-format
+msgid "Create %s partition table. All existing partitions will be removed.\n"
+msgstr "Izveidot %s nodalījumu tabulu. Visi esošie nodalījumi tiks dzēsti.\n"
+
+msgid "Repair GPT to use the full disk capacity.\n"
+msgstr "Salabot GPT, lai izmantotu visu diska ietilpību.\n"
+
+#, c-format
+msgid "Delete partition %u (%s).\n"
+msgstr "Dzēst nodalījumu %u (%s).\n"
+
+msgid "Untitled"
+msgstr "Bez nosaukuma"
+
+#, c-format
+msgid "Create partition %u: %s (%s).\n"
+msgstr "Izveidot nodalījumu %u: %s (%s).\n"
+
+#, c-format
+msgid "Grow partition %u to %s.\n"
+msgstr "Paplašināt nodalījumu %u līdz %s.\n"
+
+#, c-format
+msgid "Change GPT name of partition %u to “%s”.\n"
+msgstr "Mainīt GPT nodalījuma %u nosaukumu uz „%s”.\n"
+
+#, c-format
+msgid "Format partition %u as %s. Existing files on this partition will be erased.\n"
+msgstr "Formatēt nodalījumu %u kā %s. Visi tajā esošie faili tiks dzēsti.\n"
+
+#, c-format
+msgid "Grow the %s filesystem on partition %u.\n"
+msgstr "Paplašināt %s failu sistēmu nodalījumā %u.\n"
+
+#, c-format
+msgid "partition %u"
+msgstr "nodalījumu %u"
+
+#, c-format
+msgid "Set volume label on %s to “%s”.\n"
+msgstr "Iestatīt sējuma etiķeti ierīcē %s uz „%s”.\n"
+
+#, c-format
+msgid "Clear volume label on %s.\n"
+msgstr "Notīrīt sējuma etiķeti ierīcē %s.\n"
+
+msgid "The planned changes are ready to apply."
+msgstr "Plānotās izmaiņas ir gatavas lietošanai."
+
+msgid "Unmount the filesystem before changing its volume label."
+msgstr "Pirms sējuma etiķetes maiņas atmontējiet failu sistēmu."
+
+msgid "The plan affects a device in use. Applying changes can damage data or require a restart."
+msgstr "Plāns skar ierīci, kura tiek izmantota. Izmaiņas var bojāt datus vai prasīt sistēmas pārstartēšanu."
+
+msgid "Check again"
+msgstr "Pārbaudīt vēlreiz"
+
+msgid "Unmounting partitions safely…"
+msgstr "Notiek droša nodalījumu atmontēšana…"
+
+msgid "Checking disk use…"
+msgstr "Notiek diska izmantošanas pārbaude…"
+
+msgid "Applying changes. Keep the disk connected…"
+msgstr "Notiek izmaiņu lietošana. Neatvienojiet disku…"
+
+msgid "Applying changes"
+msgstr "Notiek izmaiņu lietošana"
+
+msgid "Keep the disk connected until the operation finishes."
+msgstr "Neatvienojiet disku, līdz darbība ir pabeigta."
+
+msgid "Changes written — restart required"
+msgstr "Izmaiņas ierakstītas — jāpārstartē sistēma"
+
+msgid "Changes applied"
+msgstr "Izmaiņas ir lietotas"
+
+msgid "The on-disk layout has changed. Linux still uses some previous partition entries. Restart before using the changed partitions."
+msgstr "Diska izkārtojums ir mainīts. Linux joprojām izmanto dažus iepriekšējos nodalījumu ierakstus. Pārstartējiet sistēmu, pirms lietojat mainītos nodalījumus."
+
+msgid "The requested disk and filesystem changes are complete."
+msgstr "Pieprasītās diska un failu sistēmas izmaiņas ir pabeigtas."
+
+msgid "Disk operations stopped"
+msgstr "Diska darbības ir apturētas"
+
+msgid "Backing up partition table"
+msgstr "Notiek nodalījumu tabulas dublēšana"
+
+msgid "Writing partition table"
+msgstr "Notiek nodalījumu tabulas ierakstīšana"
+
+msgid "Verifying partition table"
+msgstr "Notiek nodalījumu tabulas pārbaude"
+
+msgid "Changes complete"
+msgstr "Izmaiņas ir pabeigtas"
+
+#, c-format
+msgid "Growing %s"
+msgstr "Notiek %s paplašināšana"
+
+#, c-format
+msgid "Formatting %s"
+msgstr "Notiek %s formatēšana"
+
+#, c-format
+msgid "Changing volume label on %s"
+msgstr "Notiek sējuma etiķetes maiņa ierīcē %s"
